@@ -93,5 +93,5 @@ class LongspanModelTests(unittest.TestCase):
             weapons = (out / "waffen.html").read_text()
             self.assertIn('href="sheets/VA01.dc.html"', weapons)
             self.assertIn('href="sheets/BA01.dc.html"', weapons)
-            self.assertIn('<option value="A">A · Baseline</option>', weapons)
-            self.assertIn('<option value="VA01">VA01 · Longspan</option>', weapons)
+            self.assertIn('<option value="basic-A">A · Baseline</option>', weapons)      # Linienfilter, 0.60.1
+            self.assertIn('<option value="kit-VA01">Longspan</option>', weapons)
