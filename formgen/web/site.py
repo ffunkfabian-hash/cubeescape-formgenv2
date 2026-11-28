@@ -31,6 +31,13 @@ WEB_FILES = {'site.css': 'site.css', 'site.js': 'site.js', 'viewer3d.js': 'viewe
 PAGES = {'index.html': 'start', 'waffen.html': 'waffen', 'roboter.html': 'roboter', '3d.html': 'modell'}
 NAV = (('index.html', 'Start', 'start'), ('waffen.html', 'Waffen', 'waffen'), ('roboter.html', 'Roboter', 'roboter'))
 esc = html.escape
+# Kategorien der Waffenseite nach Einsatz; Schlüssel = BASIC-Typnummer (Volt-NN folgt der Nummer seines Typs)
+CATEGORIES = (('gewehre', 'Gewehre', ('01', '02', '03', '09')),
+              ('handwaffen', 'Handwaffen', ('04', '05', '06')),
+              ('energie', 'Energiewaffen', ('10', '11', '12')),
+              ('schwer', 'Schwere Waffen', ('08', '13', '14', '15')),
+              ('bogen-nahkampf', 'Bogen und Nahkampf', ('07', '16', '17')))
+FAMILIES = {'basic': ('BASIC-Linien', 0), 'volt': ('Volt-Serie', 1), 'kit': ('Kit-Modelle', 2)}   # Anzeige, Reihenfolge
 
 
 def robot_spec(doc: dict) -> dict:
@@ -92,19 +99,25 @@ def collect(out) -> list[dict]:
             found.append({'id': sid, 'kind': 'weapon', 'name': spec['name_de'], 'has_3d': has_3d, 'labels': part_labels(spec),
                           'variant': v['letter'], 'variant_name': v['name'], 'skin_id': v.get('skin'), 'swatches': swatches(v.get('skin'), palettes),
                           'group': f"BASIC-{t['num']} · {t['type_de']} ({t['type_en']})",
-                          'note': f"{v['letter']} · {v['name']} · {spec['dimensions_mm']['length']:.0f} mm"})
+                          'note': f"{spec['dimensions_mm']['length']:.0f} mm",
+                          'type_num': t['num'], 'type_de': t['type_de'], 'type_en': t['type_en'], 'family': 'basic',
+                          'line': f"basic-{v['letter']}", 'line_name': f"{v['letter']} · {v['name']}"})
         elif sid in AUTHORED and spec.get('format') == 'cubeescape-design/weapon-spec':
             model_spec.validate(spec)
             sheet = spec['sheet']
             if sheet['id'] != sid:
                 raise ValueError(f"Blatt und Spec widersprechen sich: {sid} / {sheet['id']}")
+            series = next((name for name, ids in SERIES.items() if sid in ids), '')
             labels = {p['source_id']: p['label'] for p in spec['parts']}
             assemblies = {p['assembly']: p['assembly'] for p in spec['parts']}
             found.append({'id': sid, 'kind': 'weapon', 'name': sheet['nick'], 'has_3d': has_3d,
                           'labels': {'parts': labels, 'assemblies': assemblies, 'families': [], 'order': []},
                           'variant': sid, 'variant_name': sheet['nick'], 'skin_id': 'standard',
-                          'swatches': swatches('standard', palettes), 'group': next((name for name, ids in SERIES.items() if sid in ids), spec['weapon']['name_de']),
-                          'note': f"{spec['dimensions_m']['with_sight']['length'] * 1000:.0f} mm"})
+                          'swatches': swatches('standard', palettes), 'group': series or spec['weapon']['name_de'],
+                          'note': f"{spec['dimensions_m']['with_sight']['length'] * 1000:.0f} mm",
+                          'type_num': sheet['number'], 'type_de': spec['weapon']['name_de'], 'type_en': '', 'family': 'volt' if series else 'kit',
+                          'line': f'volt-{sid[0]}' if series else f'kit-{sid}',   # Linie = Kennbuchstabe der Blatt-ID; sheet.variant ist bei K leer
+                          'line_name': sheet['nick'].removeprefix(series).strip() if series else sheet['nick']})
         elif spec.get('format') == ROBOT_FORMAT:
             spec = robot_spec(spec)
             found.append({'id': sid, 'kind': 'robot', 'name': spec['name_de'], 'has_3d': has_3d, 'labels': part_labels(spec),
@@ -112,7 +125,7 @@ def collect(out) -> list[dict]:
                           'swatches': swatches(spec['skin'], palettes), 'skin': spec.get('skin_de', spec['skin']), 'dimensions_mm': spec['dimensions_mm'],
                           'parts': count(spec['parts']), 'assemblies': spec['assemblies'], 'groups': spec['groups'],
                           'variants': [v for v in spec.get('variants', []) if v['letter'] != 'A']})     # 0.14: Wahl je Einzelteil, nur Abwandlungen
-    weapons = sorted((i for i in found if i['kind'] == 'weapon'), key=lambda i: (i['group'], i['variant']))
+    weapons = sorted((i for i in found if i['kind'] == 'weapon'), key=weapon_order)   # Reihenfolge der Waffenseite, auch fürs Blättern in 3D
     return weapons + sorted((i for i in found if i['kind'] == 'robot'), key=lambda i: (i['letter'] or '~', i['line'], i['id']))
 
 
@@ -157,23 +170,66 @@ def dots(item: dict, label: str = 'Farben des Skins') -> str:
     return f'<p class="swatches" aria-label="{label}">{colors}</p>' if colors else ''
 
 
+def weapon_category(num: str) -> tuple[int, str, str]:
+    return next(((n, key, name) for n, (key, name, nums) in enumerate(CATEGORIES) if num in nums), (len(CATEGORIES), 'weitere', 'Weitere'))
+
+
+def weapon_order(item: dict) -> tuple:
+    """Kategorie, Waffenart, Familie, Linie: die Reihenfolge der Waffenseite."""
+    return (weapon_category(item['type_num'])[0], item['type_num'], FAMILIES.get(item['family'], ('', 9))[1], item['line'], item['id'])
+
+
 def weapons_page(items: list[dict]) -> str:
-    weapons = [i for i in items if i['kind'] == 'weapon']
-    groups = {}
+    """Waffen nach Kategorie und Waffenart; Filter für Kategorie, Familie, Linie und Suche (web/site.js)."""
+    weapons = sorted((i for i in items if i['kind'] == 'weapon'), key=weapon_order)
+    types, lines, cats = {}, {}, {}
     for item in weapons:
-        groups.setdefault(item['group'], []).append(item)
-    names = {i['variant']: i['variant_name'] for i in weapons}
-    sections = []
-    for group, entries in groups.items():
-        cards = ''.join(f'<article class="card" data-variant="{esc(i["variant"])}">{shot(i)}<div><b>{esc(i["id"])}</b>'
-                        f'<span>{esc(i["name"])}</span><em>{esc(i["note"])}</em>{dots(i)}{actions(i)}</div></article>' for i in entries)
-        sections.append(f'<section><h2>{esc(group)}<small>{len(entries)} Blätter</small></h2><div class="grid">{cards}</div></section>')
-    options = '<option value="">alle Varianten</option>' + ''.join(
-        f'<option value="{esc(v)}">{esc(v)} · {esc(names[v])}</option>' for v in sorted(names))
-    return page('Waffen', 'waffen', f'<header><h1>Waffen</h1><p>BASIC-Varianten und eigenständige Kit-Modelle.</p>'
-                f'<p>{len(weapons)} Konzeptblätter · {len(names)} Varianten · lokal verfügbar</p>'
-                '<div class="tools"><input type="search" aria-label="Blätter filtern" placeholder="Name, Typ oder Kennung …">'
-                f'<select aria-label="Variante">{options}</select></div></header><main>{"".join(sections)}</main>',
+        types.setdefault(item['type_num'], []).append(item)
+        lines.setdefault(item['family'], {}).setdefault(item['line'], item['line_name'])
+        cats.setdefault(weapon_category(item['type_num'])[1:], []).append(item['type_num'])
+    type_de = {num: next(i['type_de'] for i in entries) for num, entries in types.items()}
+    type_en = {num: next((i['type_en'] for i in entries if i['type_en']), '') for num, entries in types.items()}
+
+    def card(i):
+        key = weapon_category(i['type_num'])[1]
+        family = FAMILIES.get(i['family'], (i['family'], 9))[0]
+        return (f'<article class="card" data-variant="{esc(i["variant"])}" data-family="{esc(i["family"])}" data-line="{esc(i["line"])}" data-cat="{esc(key)}">'
+                f'{shot(i)}<div><p class="tag"><b>{esc(i["id"])}</b><small>{esc(family)} · {esc(i["line_name"])}</small></p>'
+                f'<span>{esc(i["name"])}</span><em>{esc(i["note"])}</em>{dots(i)}{actions(i)}</div></article>')
+
+    sections, toc = [], []
+    for (key, name), nums in cats.items():
+        nums = list(dict.fromkeys(nums))
+        total = sum(len(types[n]) for n in nums)
+        blocks, links = [], []
+        for num in nums:
+            entries = types[num]
+            en = f'{type_en[num]} · ' if type_en[num] else ''
+            blocks.append(f'<details class="type" id="typ-{esc(num)}" open><summary><span>{esc(type_de[num])}</span>'
+                          f'<small>{esc(en)}<span data-n>{len(entries)}</span> Blätter</small></summary>'
+                          f'<div class="grid">{"".join(card(i) for i in entries)}</div></details>')
+            links.append(f'<li><a href="#typ-{esc(num)}">{esc(type_de[num])} <small data-n>{len(entries)}</small></a></li>')
+        sections.append(f'<section class="cat" id="kat-{esc(key)}" data-cat="{esc(key)}"><h2>{esc(name)}<small>'
+                        f'<span data-n>{total}</span> Blätter · <span data-t>{len(nums)}</span> Waffenarten</small></h2>{"".join(blocks)}</section>')
+        toc.append(f'<li data-cat="{esc(key)}"><a href="#kat-{esc(key)}"><b>{esc(name)}</b></a><ul>{"".join(links)}</ul></li>')
+    chips = '<button type="button" data-cat-chip="" aria-pressed="true">Alle</button>' + ''.join(
+        f'<button type="button" data-cat-chip="{esc(key)}" aria-pressed="false">{esc(name)} <small>{sum(len(types[n]) for n in dict.fromkeys(nums))}</small></button>'
+        for (key, name), nums in cats.items())
+    family_count = {f: sum(1 for i in weapons if i['family'] == f) for f in lines}
+    families = '<option value="">alle Familien</option>' + ''.join(
+        f'<option value="{esc(f)}">{esc(FAMILIES.get(f, (f, 9))[0])} ({family_count[f]})</option>' for f in sorted(lines, key=lambda f: FAMILIES.get(f, ('', 9))[1]))
+    line_options = '<option value="">alle Linien</option>' + ''.join(
+        f'<optgroup label="{esc(FAMILIES.get(f, (f, 9))[0])}">' + ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in sorted(lines[f].items())) + '</optgroup>'
+        for f in sorted(lines, key=lambda f: FAMILIES.get(f, ('', 9))[1]))
+    tools = ('<div class="tools"><input type="search" aria-label="Blätter filtern" placeholder="Name, Waffenart, Linie oder Kennung …">'
+             f'<select aria-label="Familie" data-filter="family">{families}</select>'
+             f'<select aria-label="Linie" data-filter="line">{line_options}</select></div>'
+             f'<div class="chips cats" role="group" aria-label="Kategorie">{chips}</div>'
+             f'<p class="count" data-count>{len(weapons)} von {len(weapons)} Blättern</p>')
+    return page('Waffen', 'waffen', f'<header><h1>Waffen</h1><p>{len(weapons)} Konzeptblätter in {len(cats)} Kategorien und {len(types)} Waffenarten, '
+                f'aus {len(lines)} Familien mit {sum(len(v) for v in lines.values())} Linien.</p>{tools}</header>'
+                f'<div class="library" data-weapons><nav class="toc" aria-label="Waffenarten"><ul>{"".join(toc)}</ul></nav>'
+                f'<main>{"".join(sections)}<p class="note" data-empty hidden>Kein Blatt passt zu diesem Filter.</p></main></div>',
                 footer='Maße, Herkunft (BALLON-Commit und Quellhash) und Generatorschritte stehen in Blatt und Spec.')
 
 

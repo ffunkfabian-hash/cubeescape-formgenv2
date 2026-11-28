@@ -351,6 +351,30 @@ class ReleaseTests(Fixture):
             for sid in members:
                 self.assertEqual(json.loads(archive.read(f'specs/{sid}.spec.json'))['sheet']['id'], sid)
 
+    def test_weapon_page_sorts_by_category_type_family_and_line(self):
+        from formgen import geom, model, spec
+        from formgen.models.weapons import volt01, volt04
+
+        for sid, entry in (volt01.SHEETS | volt04.SHEETS).items():
+            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(entry.author(None)))), glb=False)
+        hand = {**weapon('BA04', 'A', 'Baseline'), 'type': {'num': '04', 'type_de': 'Handfeuerwaffe', 'type_en': 'Hand Cannon'}}
+        sheet(self.out, 'BA04', hand)
+        self.prepare()
+        weapons = [i for i in site.collect(self.out) if i['kind'] == 'weapon']
+        self.assertEqual([i['id'] for i in weapons], ['BA01', 'BB01', 'K01', 'L01', 'M01', 'N01', 'BA04', 'K04', 'L04', 'M04', 'N04'])
+        self.assertEqual({i['line'] for i in weapons if i['family'] == 'volt'}, {'volt-K', 'volt-L', 'volt-M', 'volt-N'})   # K trägt keine sheet.variant
+        text = self.page('waffen.html')
+        self.assertLess(text.index('id="kat-gewehre"'), text.index('id="typ-01"'))
+        self.assertLess(text.index('id="typ-01"'), text.index('id="kat-handwaffen"'))
+        self.assertLess(text.index('id="kat-handwaffen"'), text.index('id="typ-04"'))
+        self.assertNotIn('kat-energie', text)                                   # leere Kategorien fehlen
+        self.assertIn('data-cat-chip="handwaffen"', text)
+        self.assertIn('<option value="volt">Volt-Serie (8)</option>', text)
+        self.assertEqual(text.count('<option value="volt-K">'), 1)
+        self.assertRegex(text, r'<article class="card" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen">')
+        self.assertEqual([i['id'] for i in json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))['items']
+                          if i['kind'] == 'weapon'], [i['id'] for i in weapons])   # 3D blättert in der Reihenfolge der Seite
+
     def test_main_zip_follows_the_pages_without_3d_data(self):
         self.prepare()
         result = release_assets.package(self.out, self.path/'release')

@@ -5,13 +5,20 @@ Einstieg ist `out/index.html`, offline per `file://`, ohne node, ohne Netz, ohne
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Start mit Navigation und Einstieg in beide Bereiche |
-| `waffen.html` | Waffen nach BASIC-Typ, Suche und Variantenfilter; je Karte Blatt und 3D |
+| `waffen.html` | Waffen nach Kategorie und Waffenart ([Waffenseite](#waffenseite)); Suche, Filter für Kategorie, Familie und Linie; je Karte Blatt und 3D |
 | `roboter.html` | Roboter nach Linie (`line`, sortiert nach Kennbuchstabe), Maße, Baugruppen, Farbpunkte des Skins; Suche und Linienfilter ab zwei Linien |
 | `3d.html?id=<ID>` | Eine Seite für alle 3D-Ansichten, optional `&baugruppe=<id>` (Baugruppe oder Einzelteil) |
 | `web/` | CSS, Skripte, `catalog.js`, Three.js und Lizenz |
 | `models3d/<ID>.js` | GLB als Base64, je Blatt per `<script>` nachgeladen |
 
 Es erscheinen nur Blätter mit Vorschau und Spec-Format `formgenv2/weapon-sheet-spec` oder `formgenv2/robot-sheet-spec`. R01, R02, W01, KG02, VS02 fehlen bewusst; die Blätter selbst bleiben unverändert. Neuere Spec-Versionen brechen den Bau ab.
+
+## Waffenseite
+
+Fünf Kategorien nach Einsatz, je Kategorie die Waffenarten als aufklappbare Abschnitte (`CATEGORIES` in `site.py`, Schlüssel = BASIC-Typnummer):
+Gewehre (01, 02, 03, 09), Handwaffen (04, 05, 06), Energiewaffen (10, 11, 12), Schwere Waffen (08, 13, 14, 15), Bogen und Nahkampf (07, 16, 17).
+Ein Volt-Blatt steht bei der Waffenart seiner Nummer (Volt-04 = Handfeuerwaffe). In einer Waffenart folgen BASIC-Linien, Volt-Serie und Kit-Modelle (`FAMILIES`), darin die Linien nach Kennbuchstabe; die Volt-Linie ist der Kennbuchstabe der Blatt-ID (K–N).
+Links eine Inhaltsleiste mit Zählern; Filter für Kategorie (Knöpfe), Familie, Linie und Suchtext, Zähler und leere Abschnitte ziehen mit. Der Filter steht in der Adresse (`waffen.html#kat=handwaffen&familie=volt&linie=volt-K&q=…`). Die 3D-Seite blättert in derselben Reihenfolge.
 
 ## Bau
 

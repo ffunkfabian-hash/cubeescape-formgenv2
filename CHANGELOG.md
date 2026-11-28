@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.60.1 Patch website-kategorien
+
+- Waffenseite nach fünf Kategorien und 17 Waffenarten (aufklappbar, Inhaltsleiste), Filter für Kategorie, Familie (BASIC, Volt, Kit) und Linie; Volt-Blätter stehen bei ihrer Waffenart.
+- Volt-Linie aus dem Kennbuchstaben der Blatt-ID (K trägt keine `sheet.variant`); 3D blättert in der Reihenfolge der Seite.
+
 ## 0.60.0 Gantry — Linie T (0.24–0.40) als ein Block nach main
 
 - Die 14 Versionen der Linie T (BT01–BT13, Blatt-Spec 4) kommen unverändert in einem Merge, ihre Einträge unten behalten die Nummer.
