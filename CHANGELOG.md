@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.61.0 Showcase — EXTENDED als Blätter und Serie auf der Website
+
+- EXTENDED EA01–EA17 und die Linien EB–EN (221 Blätter) laufen als Kit-Modelle durch `formgen.pipeline` (`formgen/models/weapons/extended_sheets.py`, Register `AUTHORED`); Form wie die Rasterskizze, Skin der Linie; Auswahl `--series EXTENDED` oder `--series EXTENDED-<Linie>`.
+- Website: neue Serie „EXTENDED-Reihe“ (Linien A Grundform bis N Salt Flat) in beiden Ansichten, Karten „Waffentyp · Modell [Linie]“; hebt die Ausnahme von der Viewer-Regel vom 25.11.2026 auf (Nutzer-Ja 29.11.2026).
+- Kit-Modell VA01 „Longspan“ nicht mehr auf der Website und im Release-Zip (`site.HIDDEN`); Modell, Test und ID bleiben.
+
 ## 0.60.1 Patch website-kategorien
 
 - Waffenseite nach fünf Kategorien und 17 Waffenarten (aufklappbar, Inhaltsleiste), Volt-Blätter stehen bei ihrer Waffenart.

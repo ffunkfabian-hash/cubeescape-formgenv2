@@ -384,6 +384,39 @@ class ReleaseTests(Fixture):
         self.assertEqual([i['id'] for i in json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))['items']
                           if i['kind'] == 'weapon'], [i['id'] for i in weapons])   # 3D blättert in der Reihenfolge der Seite
 
+    def test_extended_sheets_form_their_own_series(self):   # 0.61 Showcase
+        from formgen import ballon, geom, model, spec
+        from formgen.models.weapons.authored import AUTHORED
+        try:
+            snap = ballon.snapshot()
+        except ballon.BallonError as error:
+            self.skipTest(str(error))
+        for sid in ('EA04', 'EB04'):
+            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(AUTHORED[sid].author(snap)))), glb=False)
+        hand = {**weapon('BA04', 'A', 'Baseline'), 'type': {'num': '04', 'type_de': 'Handfeuerwaffe', 'type_en': 'Hand Cannon'}}
+        sheet(self.out, 'BA04', hand)
+        self.prepare()
+        weapons = {i['id']: i for i in site.collect(self.out) if i['kind'] == 'weapon'}
+        self.assertEqual([s for s in weapons if s.endswith('04')], ['BA04', 'EA04', 'EB04'])     # BASIC, dann EXTENDED
+        self.assertEqual({k: weapons['EB04'][k] for k in ('family', 'line', 'line_name', 'name', 'skin_id', 'type_num')},
+                         {'family': 'extended', 'line': 'extended-B', 'line_name': 'B · Plumb Line', 'name': 'Handfeuerwaffe · Sledge Plumb Line',
+                          'skin_id': 'titan', 'type_num': '04'})
+        self.assertEqual(weapons['EA04']['line_name'], 'A · Grundform')
+        text = self.page('waffen.html')
+        self.assertIn('data-family-chip="extended" aria-pressed="false">EXTENDED-Reihe <small>2</small>', text)
+        self.assertIn('<optgroup label="EXTENDED-Reihe"><option value="extended-A">A · Grundform</option><option value="extended-B">B · Plumb Line</option>', text)
+        series = text[text.index('data-view="serie" hidden'):]
+        self.assertLess(series.index('id="serie-basic"'), series.index('id="serie-extended"'))
+        self.assertIn('id="linie-extended-B" open><summary><span>B · Plumb Line</span>', series)
+
+    def test_hidden_kit_model_is_neither_on_the_page_nor_in_the_release(self):   # 0.61: VA01 „kann praktisch weg“
+        sheet(self.out, 'VA01', {'format': 'cubeescape-design/weapon-spec', 'sheet': {'id': 'VA01'}}, glb=False)
+        self.prepare()
+        self.assertNotIn('VA01', [i['id'] for i in site.collect(self.out)])
+        self.assertNotIn('VA01', self.page('waffen.html'))
+        self.assertNotIn('VA01', release_assets._default_ids(self.out))
+        self.assertEqual(release_assets.package(self.out, self.path/'release')['models'], ['BA01', 'BB01', 'RA01'])
+
     def test_main_zip_follows_the_pages_without_3d_data(self):
         self.prepare()
         result = release_assets.package(self.out, self.path/'release')

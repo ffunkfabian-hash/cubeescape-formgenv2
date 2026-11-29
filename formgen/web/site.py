@@ -14,7 +14,7 @@ import tomllib
 from pathlib import Path
 
 from .. import spec as model_spec, wspec
-from ..models.weapons.authored import AUTHORED, SERIES
+from ..models.weapons.authored import AUTHORED, EXTENDED, SERIES
 from ..cache import Artifact, canonical, file_hash, run_artifacts
 from ..versions import VIEWER
 
@@ -37,7 +37,8 @@ CATEGORIES = (('gewehre', 'Gewehre', ('01', '02', '03', '09')),
               ('energie', 'Energiewaffen', ('10', '11', '12')),
               ('schwer', 'Schwere Waffen', ('08', '13', '14', '15')),
               ('bogen-nahkampf', 'Bogen und Nahkampf', ('07', '16', '17')))
-FAMILIES = {'basic': ('BASIC-Linien', 0), 'volt': ('Volt-Serie', 1), 'kit': ('Kit-Modelle', 2)}   # Anzeige, Reihenfolge
+HIDDEN = frozenset({'VA01'})   # 0.61: Kit-Modell Longspan nicht auf der Website (Nutzer 29.11.2026: „kann praktisch weg“); Modell und ID bleiben
+FAMILIES = {'basic': ('BASIC-Linien', 0), 'extended': ('EXTENDED-Reihe', 1), 'volt': ('Volt-Serie', 2), 'kit': ('Kit-Modelle', 3)}   # Anzeige, Reihenfolge
 
 
 def robot_spec(doc: dict) -> dict:
@@ -102,6 +103,8 @@ def collect(out) -> list[dict]:
                           'note': f"{spec['dimensions_mm']['length']:.0f} mm",
                           'type_num': t['num'], 'type_de': t['type_de'], 'type_en': t['type_en'], 'family': 'basic',
                           'line': f"basic-{v['letter']}", 'line_name': f"{v['letter']} · {v['name']}"})
+        elif sid in HIDDEN:
+            continue
         elif sid in AUTHORED and spec.get('format') == 'cubeescape-design/weapon-spec':
             model_spec.validate(spec)
             sheet = spec['sheet']
@@ -110,16 +113,22 @@ def collect(out) -> list[dict]:
             series = next((name for name, ids in SERIES.items() if sid in ids), '')
             labels = {p['source_id']: p['label'] for p in spec['parts']}
             assemblies = {p['assembly']: p['assembly'] for p in spec['parts']}
-            line_name = sheet['nick'].removeprefix(series).strip() if series else sheet['nick']
-            found.append({'id': sid, 'kind': 'weapon', 'has_3d': has_3d, 'nick': sheet['nick'],
-                          'name': f"{spec['weapon']['name_de']} · {line_name}" if series else sheet['nick'],   # Volt wie BASIC: Waffentyp · Linie
+            type_de, skin = spec['weapon']['name_de'], getattr(AUTHORED[sid], 'skin', 'standard')
+            if series:      # Volt wie BASIC: Waffentyp · Linie; Linie = Kennbuchstabe der Blatt-ID (sheet.variant ist bei K leer)
+                family, line, line_name = 'volt', f'volt-{sid[0]}', sheet['nick'].removeprefix(series).strip()
+                name = f'{type_de} · {line_name}'
+            elif sid in EXTENDED:   # 0.61: Linie A–N aus der Blatt-ID, Name Waffentyp · Modell [Linie]
+                family, line, line_name = 'extended', f'extended-{sid[1]}', f'{sid[1]} · {AUTHORED[sid].line_name}'
+                name = f"{type_de} · {sheet['nick']}"
+            else:
+                family, line, line_name, name = 'kit', f'kit-{sid}', sheet['nick'], sheet['nick']
+            found.append({'id': sid, 'kind': 'weapon', 'has_3d': has_3d, 'nick': sheet['nick'], 'name': name,
                           'labels': {'parts': labels, 'assemblies': assemblies, 'families': [], 'order': []},
-                          'variant': sid, 'variant_name': sheet['nick'], 'skin_id': 'standard',
-                          'swatches': swatches('standard', palettes), 'group': series or spec['weapon']['name_de'],
+                          'variant': sid, 'variant_name': sheet['nick'], 'skin_id': skin,
+                          'swatches': swatches(skin, palettes), 'group': series or type_de,
                           'note': f"{spec['dimensions_m']['with_sight']['length'] * 1000:.0f} mm",
-                          'type_num': sheet['number'], 'type_de': spec['weapon']['name_de'], 'type_en': '', 'family': 'volt' if series else 'kit',
-                          'line': f'volt-{sid[0]}' if series else f'kit-{sid}',   # Linie = Kennbuchstabe der Blatt-ID; sheet.variant ist bei K leer
-                          'line_name': line_name})
+                          'type_num': sheet['number'], 'type_de': type_de, 'type_en': '', 'family': family,
+                          'line': line, 'line_name': line_name})
         elif spec.get('format') == ROBOT_FORMAT:
             spec = robot_spec(spec)
             found.append({'id': sid, 'kind': 'robot', 'name': spec['name_de'], 'has_3d': has_3d, 'labels': part_labels(spec),

@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 from . import ballon, build, variants, versions
-from .models.weapons.authored import AUTHORED, SERIES
+from .models.weapons.authored import AUTHORED, EXTENDED, SERIES
 from .cache import Artifact, canonical, file_hash, run_artifacts
 
 ROOT = build.ROOT
@@ -152,10 +152,15 @@ def downstream(stage, ids, out, selection):
     return _with(build.downstream_plan(ids, out, stage), stage)
 
 
+# --series: Volt-Serien, die ganze EXTENDED-Reihe (221 Blätter) oder eine EXTENDED-Linie (EXTENDED-A = EA01–EA17), 0.61
+CHOICES = {**SERIES, "EXTENDED": EXTENDED,
+           **{f"EXTENDED-{letter}": tuple(s for s in EXTENDED if s[1] == letter) for letter in dict.fromkeys(s[1] for s in EXTENDED)}}
+
+
 def select(ids=(), letters=None, types=None, entries=None):
     sheets = variants.sheets(entries)
     if ids:
-        sheets.update({sid: {"num": sid[-2:], "variant": {"skin": "standard"}} for sid in AUTHORED})
+        sheets.update({sid: {"num": sid[-2:], "variant": {"skin": getattr(AUTHORED[sid], "skin", "standard")}} for sid in AUTHORED})   # 0.61: EXTENDED-Linien mit eigenem Skin
         unknown = [i for i in ids if i not in sheets]
         if unknown:
             raise SystemExit(f"Unbekannte Blatt-ID: {', '.join(unknown)}")
@@ -248,7 +253,7 @@ def run(selection, out, cache, stages=STAGES, jobs=1, force=False, log=print, sn
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ids", nargs="*", help="Blatt-IDs (BA01, VA01 …); ohne Angabe die BASIC-Serien")
-    p.add_argument("--series", choices=SERIES, help="Alle Blätter einer Autorenserie")
+    p.add_argument("--series", choices=CHOICES, help="Alle Blätter einer Autorenserie (Volt-NN, EXTENDED, EXTENDED-<Linie>)")
     p.add_argument("--variants", help="Kennbuchstaben, kommagetrennt")
     p.add_argument("--types", help="BASIC-Nummern 01–17, kommagetrennt")
     p.add_argument("--stages", help="Kommagetrennt aus " + ",".join(STAGES) + "; geometry läuft immer")
@@ -264,7 +269,7 @@ def main(argv=None) -> int:
         p.error("Unbekannte Stufe")
     if a.series and (a.ids or a.variants or a.types):
         p.error("--series wählt eine vollständige Serie und ist mit anderen Auswahlfiltern unvereinbar")
-    selection = select(SERIES[a.series] if a.series else a.ids, a.variants and a.variants.split(","), a.types and a.types.split(","))
+    selection = select(CHOICES[a.series] if a.series else a.ids, a.variants and a.variants.split(","), a.types and a.types.split(","))
     if a.stages and "asset" in stages and AUTHORED.keys() & selection.keys():
         p.error("Die GLB-Assetstufe gilt für BASIC-Serien. Kit-Modelle als Geometrie, Blatt und Vorschau bauen.")
     if not selection:

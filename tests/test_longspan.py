@@ -91,7 +91,7 @@ class LongspanModelTests(unittest.TestCase):
             for path in ("index.html", "previews/VA01.webp", "sheets/VA01.dc.html", "prompts/VA01.prompts.json"):
                 self.assertGreater((out / path).stat().st_size, 0)
             weapons = (out / "waffen.html").read_text()
-            self.assertIn('href="sheets/VA01.dc.html"', weapons)
             self.assertIn('href="sheets/BA01.dc.html"', weapons)
             self.assertIn('<option value="basic-A">A · Baseline</option>', weapons)      # Linienfilter, 0.60.1
-            self.assertIn('<option value="kit-VA01">Longspan</option>', weapons)
+            self.assertNotIn("VA01", weapons)                    # 0.61: Blatt wird gebaut, steht aber nicht auf der Website (site.HIDDEN)
+            self.assertNotIn('"VA01"', (out / "web/catalog.js").read_text())
