@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.65.0 Ridgeline
+
+- Die vier gewählten Maschinengewehre bilden die Serie Volt-15. Der Serienbau erstellt K15 bis N15.
+
 ## 0.64.0 Headland
 
 - Die vier gewählten Raketenwerfer bilden die Serie Volt-14. Der Serienbau erstellt K14 bis N14.
