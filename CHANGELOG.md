@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.63.0 Crest
+
+- Die vier gewählten Granatwerfer sind als Volt-13 registriert. Der Serienbau erstellt K13 bis N13.
+
 ## 0.62.0 Lucent
 
 - Die vier gewählten Spurgewehre bilden die Serie Volt-12. Der Serienbau erstellt K12 bis N12.
