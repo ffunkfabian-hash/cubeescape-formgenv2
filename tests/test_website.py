@@ -351,7 +351,7 @@ class ReleaseTests(Fixture):
             for sid in members:
                 self.assertEqual(json.loads(archive.read(f'specs/{sid}.spec.json'))['sheet']['id'], sid)
 
-    def test_weapon_page_sorts_by_category_type_family_and_line(self):
+    def test_weapon_page_sorts_by_category_type_family_and_line(self):   # 0.60.1: auch Serienansicht
         from formgen import geom, model, spec
         from formgen.models.weapons import volt01, volt04
 
@@ -369,9 +369,15 @@ class ReleaseTests(Fixture):
         self.assertLess(text.index('id="kat-handwaffen"'), text.index('id="typ-04"'))
         self.assertNotIn('kat-energie', text)                                   # leere Kategorien fehlen
         self.assertIn('data-cat-chip="handwaffen"', text)
-        self.assertIn('<option value="volt">Volt-Serie (8)</option>', text)
+        self.assertIn('<button type="button" data-family-chip="volt" aria-pressed="false">Volt-Serie <small>8</small></button>', text)
         self.assertEqual(text.count('<option value="volt-K">'), 1)
-        self.assertRegex(text, r'<article class="card" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen">')
+        self.assertRegex(text, r'<article class="card" data-id="K04" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen" ')
+        self.assertEqual(text.count('<article class="card"'), len(weapons))               # Karten nur einmal, auch mit Serienansicht
+        series = text[text.index('data-view="serie" hidden'):]
+        self.assertLess(series.index('id="serie-basic"'), series.index('id="linie-basic-A"'))
+        self.assertLess(series.index('id="linie-basic-B"'), series.index('id="serie-volt"'))
+        self.assertIn('id="linie-volt-K" open><summary><span>Service</span>', series)
+        self.assertEqual(re.findall(r'data-ids="([^"]*)"', series), ['BA01 BA04', 'BB01', 'K01 K04', 'L01 L04', 'M01 M04', 'N01 N04'])
         self.assertEqual([i['id'] for i in json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))['items']
                           if i['kind'] == 'weapon'], [i['id'] for i in weapons])   # 3D blättert in der Reihenfolge der Seite
 

@@ -5,7 +5,7 @@ Einstieg ist `out/index.html`, offline per `file://`, ohne node, ohne Netz, ohne
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Start mit Navigation und Einstieg in beide Bereiche |
-| `waffen.html` | Waffen nach Kategorie und Waffenart ([Waffenseite](#waffenseite)); Suche, Filter für Kategorie, Familie und Linie; je Karte Blatt und 3D |
+| `waffen.html` | Waffen nach Waffenart oder nach Serie ([Waffenseite](#waffenseite)); Suche, Filter für Kategorie, Serie und Linie; je Karte Blatt und 3D |
 | `roboter.html` | Roboter nach Linie (`line`, sortiert nach Kennbuchstabe), Maße, Baugruppen, Farbpunkte des Skins; Suche und Linienfilter ab zwei Linien |
 | `3d.html?id=<ID>` | Eine Seite für alle 3D-Ansichten, optional `&baugruppe=<id>` (Baugruppe oder Einzelteil) |
 | `web/` | CSS, Skripte, `catalog.js`, Three.js und Lizenz |
@@ -18,7 +18,8 @@ Es erscheinen nur Blätter mit Vorschau und Spec-Format `formgenv2/weapon-sheet-
 Fünf Kategorien nach Einsatz, je Kategorie die Waffenarten als aufklappbare Abschnitte (`CATEGORIES` in `site.py`, Schlüssel = BASIC-Typnummer):
 Gewehre (01, 02, 03, 09), Handwaffen (04, 05, 06), Energiewaffen (10, 11, 12), Schwere Waffen (08, 13, 14, 15), Bogen und Nahkampf (07, 16, 17).
 Ein Volt-Blatt steht bei der Waffenart seiner Nummer (Volt-04 = Handfeuerwaffe). In einer Waffenart folgen BASIC-Linien, Volt-Serie und Kit-Modelle (`FAMILIES`), darin die Linien nach Kennbuchstabe; die Volt-Linie ist der Kennbuchstabe der Blatt-ID (K–N).
-Links eine Inhaltsleiste mit Zählern; Filter für Kategorie (Knöpfe), Familie, Linie und Suchtext, Zähler und leere Abschnitte ziehen mit. Der Filter steht in der Adresse (`waffen.html#kat=handwaffen&familie=volt&linie=volt-K&q=…`). Die 3D-Seite blättert in derselben Reihenfolge.
+Zweite Ordnung „Nach Serie“: je Serie (BASIC-Linien, Volt-Serie, Kit-Modelle) die Linien als aufklappbare Abschnitte, darin die Blätter in der Reihenfolge der Waffenarten. Jede Karte steht nur einmal im HTML (in der Waffenartansicht); die Raster der Serienansicht tragen die Reihenfolge in `data-ids`, `site.js` hängt die Karten beim Umschalten um. Ohne Skript bleibt die Waffenartansicht.
+Links eine Inhaltsleiste mit Zählern; Knöpfe für Ansicht, Kategorie und Serie, dazu Linie und Suchtext (findet auch Waffenart und Serie); Zähler und leere Abschnitte ziehen mit. Der Stand steht in der Adresse (`waffen.html#ansicht=serie&kat=handwaffen&serie=volt&linie=volt-K&q=…`). Die 3D-Seite blättert in der Reihenfolge der Waffenartansicht.
 
 ## Bau
 

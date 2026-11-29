@@ -70,3 +70,5 @@ aside button:disabled,.stage-foot button:disabled{opacity:.45;cursor:default}
 .tag{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0}.tag small{color:#8f99a4;font-size:12px}
 .card .actions a,.card .actions span{font-size:13px;padding:5px 9px}
 @media(max-width:900px){.library{grid-template-columns:1fr;padding-left:0}.toc{display:none}.type{margin:12px 4vw 0}.library h2{padding-left:4vw}}
+.cats+.cats{margin-top:8px}.cats{align-items:center}.cats::before{content:attr(aria-label);color:#8f99a4;font-size:13px;min-width:92px}
+.views button{border-radius:6px}

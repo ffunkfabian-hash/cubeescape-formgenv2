@@ -179,57 +179,71 @@ def weapon_order(item: dict) -> tuple:
     return (weapon_category(item['type_num'])[0], item['type_num'], FAMILIES.get(item['family'], ('', 9))[1], item['line'], item['id'])
 
 
+def series_order(item: dict) -> tuple:
+    """Serienansicht: Familie, Linie, dann wie die Waffenartansicht."""
+    return (FAMILIES.get(item['family'], ('', 9))[1], item['line'], *weapon_order(item))
+
+
 def weapons_page(items: list[dict]) -> str:
-    """Waffen nach Kategorie und Waffenart; Filter für Kategorie, Familie, Linie und Suche (web/site.js)."""
+    """Waffen nach Waffenart (Kategorie → Art) oder nach Serie (Familie → Linie); Filter in web/site.js."""
     weapons = sorted((i for i in items if i['kind'] == 'weapon'), key=weapon_order)
-    types, lines, cats = {}, {}, {}
+    types, lines, cats, by_line = {}, {}, {}, {}
     for item in weapons:
         types.setdefault(item['type_num'], []).append(item)
         lines.setdefault(item['family'], {}).setdefault(item['line'], item['line_name'])
         cats.setdefault(weapon_category(item['type_num'])[1:], []).append(item['type_num'])
+    for item in sorted(weapons, key=series_order):
+        by_line.setdefault(item['line'], []).append(item)
     type_de = {num: next(i['type_de'] for i in entries) for num, entries in types.items()}
     type_en = {num: next((i['type_en'] for i in entries if i['type_en']), '') for num, entries in types.items()}
+    family_name = lambda f: FAMILIES.get(f, (f, 9))[0]
+    families = sorted(lines, key=lambda f: FAMILIES.get(f, ('', 9))[1])
 
     def card(i):
         key = weapon_category(i['type_num'])[1]
-        family = FAMILIES.get(i['family'], (i['family'], 9))[0]
-        return (f'<article class="card" data-variant="{esc(i["variant"])}" data-family="{esc(i["family"])}" data-line="{esc(i["line"])}" data-cat="{esc(key)}">'
-                f'{shot(i)}<div><p class="tag"><b>{esc(i["id"])}</b><small>{esc(family)} · {esc(i["line_name"])}</small></p>'
+        find = ' '.join(filter(None, (i['type_de'], i['type_en'], family_name(i['family']), i['line_name'])))
+        return (f'<article class="card" data-id="{esc(i["id"])}" data-variant="{esc(i["variant"])}" data-family="{esc(i["family"])}" data-line="{esc(i["line"])}" data-cat="{esc(key)}" '
+                f'data-find="{esc(find)}">{shot(i)}<div><p class="tag"><b>{esc(i["id"])}</b><small>{esc(family_name(i["family"]))} · {esc(i["line_name"])}</small></p>'
                 f'<span>{esc(i["name"])}</span><em>{esc(i["note"])}</em>{dots(i)}{actions(i)}</div></article>')
 
-    sections, toc = [], []
-    for (key, name), nums in cats.items():
-        nums = list(dict.fromkeys(nums))
-        total = sum(len(types[n]) for n in nums)
-        blocks, links = [], []
-        for num in nums:
-            entries = types[num]
-            en = f'{type_en[num]} · ' if type_en[num] else ''
-            blocks.append(f'<details class="type" id="typ-{esc(num)}" open><summary><span>{esc(type_de[num])}</span>'
-                          f'<small>{esc(en)}<span data-n>{len(entries)}</span> Blätter</small></summary>'
-                          f'<div class="grid">{"".join(card(i) for i in entries)}</div></details>')
-            links.append(f'<li><a href="#typ-{esc(num)}">{esc(type_de[num])} <small data-n>{len(entries)}</small></a></li>')
-        sections.append(f'<section class="cat" id="kat-{esc(key)}" data-cat="{esc(key)}"><h2>{esc(name)}<small>'
-                        f'<span data-n>{total}</span> Blätter · <span data-t>{len(nums)}</span> Waffenarten</small></h2>{"".join(blocks)}</section>')
-        toc.append(f'<li data-cat="{esc(key)}"><a href="#kat-{esc(key)}"><b>{esc(name)}</b></a><ul>{"".join(links)}</ul></li>')
-    chips = '<button type="button" data-cat-chip="" aria-pressed="true">Alle</button>' + ''.join(
+    def shelf(view, label, unit, groups, hidden=False):
+        """groups: (Anker, Titel, [(Anker, Titel, Untertitel, Blätter)]) → Inhaltsleiste und Abschnitte einer Ansicht.
+        Karten stehen nur in der sichtbaren Ansicht; data-ids trägt die Reihenfolge, site.js hängt die Karten beim Umschalten um."""
+        sections, toc = [], []
+        for gid, name, blocks in groups:
+            body = ''.join(f'<details class="type" id="{esc(bid)}" open><summary><span>{esc(title)}</span>'
+                           f'<small>{esc(sub)}<span data-n>{len(entries)}</span> Blätter</small></summary>'
+                           f'<div class="grid" data-ids="{esc(" ".join(i["id"] for i in entries))}">{"" if hidden else "".join(card(i) for i in entries)}</div></details>' for bid, title, sub, entries in blocks)
+            links = ''.join(f'<li><a href="#{esc(bid)}">{esc(title)} <small data-n>{len(entries)}</small></a></li>' for bid, title, _, entries in blocks)
+            sections.append(f'<section class="cat" id="{esc(gid)}"><h2>{esc(name)}<small><span data-n>{sum(len(b[3]) for b in blocks)}</span> Blätter · '
+                            f'<span data-t>{len(blocks)}</span> {unit}</small></h2>{body}</section>')
+            toc.append(f'<li data-group="{esc(gid)}"><a href="#{esc(gid)}"><b>{esc(name)}</b></a><ul>{links}</ul></li>')
+        return (f'<div class="library" data-view="{view}"{" hidden" if hidden else ""}><nav class="toc" aria-label="{label}"><ul>{"".join(toc)}</ul></nav>'
+                f'<main>{"".join(sections)}<p class="note" data-empty hidden>Kein Blatt passt zu diesem Filter.</p></main></div>')
+
+    by_type = [(f'kat-{key}', name, [(f'typ-{n}', type_de[n], f'{type_en[n]} · ' if type_en[n] else '', types[n]) for n in dict.fromkeys(nums)])
+               for (key, name), nums in cats.items()]
+    by_series = [(f'serie-{f}', family_name(f), [(f'linie-{k}', v, '', by_line[k]) for k, v in sorted(lines[f].items())]) for f in families]
+    views = ('<div class="chips cats views" role="group" aria-label="Ordnen nach">'
+             '<button type="button" data-view-chip="art" aria-pressed="true">Nach Waffenart</button>'
+             '<button type="button" data-view-chip="serie" aria-pressed="false">Nach Serie</button></div>')
+    cat_chips = '<button type="button" data-cat-chip="" aria-pressed="true">Alle Kategorien</button>' + ''.join(
         f'<button type="button" data-cat-chip="{esc(key)}" aria-pressed="false">{esc(name)} <small>{sum(len(types[n]) for n in dict.fromkeys(nums))}</small></button>'
         for (key, name), nums in cats.items())
-    family_count = {f: sum(1 for i in weapons if i['family'] == f) for f in lines}
-    families = '<option value="">alle Familien</option>' + ''.join(
-        f'<option value="{esc(f)}">{esc(FAMILIES.get(f, (f, 9))[0])} ({family_count[f]})</option>' for f in sorted(lines, key=lambda f: FAMILIES.get(f, ('', 9))[1]))
+    family_chips = '<button type="button" data-family-chip="" aria-pressed="true">Alle Serien</button>' + ''.join(
+        f'<button type="button" data-family-chip="{esc(f)}" aria-pressed="false">{esc(family_name(f))} <small>{sum(1 for i in weapons if i["family"] == f)}</small></button>'
+        for f in families)
     line_options = '<option value="">alle Linien</option>' + ''.join(
-        f'<optgroup label="{esc(FAMILIES.get(f, (f, 9))[0])}">' + ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in sorted(lines[f].items())) + '</optgroup>'
-        for f in sorted(lines, key=lambda f: FAMILIES.get(f, ('', 9))[1]))
-    tools = ('<div class="tools"><input type="search" aria-label="Blätter filtern" placeholder="Name, Waffenart, Linie oder Kennung …">'
-             f'<select aria-label="Familie" data-filter="family">{families}</select>'
-             f'<select aria-label="Linie" data-filter="line">{line_options}</select></div>'
-             f'<div class="chips cats" role="group" aria-label="Kategorie">{chips}</div>'
+        f'<optgroup label="{esc(family_name(f))}">' + ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in sorted(lines[f].items())) + '</optgroup>'
+        for f in families)
+    tools = ('<div class="tools"><input type="search" aria-label="Blätter filtern" placeholder="Name, Waffenart, Serie, Linie oder Kennung …">'
+             f'<select aria-label="Linie" data-filter="line">{line_options}</select></div>{views}'
+             f'<div class="chips cats" role="group" aria-label="Kategorie">{cat_chips}</div>'
+             f'<div class="chips cats" role="group" aria-label="Serie">{family_chips}</div>'
              f'<p class="count" data-count>{len(weapons)} von {len(weapons)} Blättern</p>')
     return page('Waffen', 'waffen', f'<header><h1>Waffen</h1><p>{len(weapons)} Konzeptblätter in {len(cats)} Kategorien und {len(types)} Waffenarten, '
-                f'aus {len(lines)} Familien mit {sum(len(v) for v in lines.values())} Linien.</p>{tools}</header>'
-                f'<div class="library" data-weapons><nav class="toc" aria-label="Waffenarten"><ul>{"".join(toc)}</ul></nav>'
-                f'<main>{"".join(sections)}<p class="note" data-empty hidden>Kein Blatt passt zu diesem Filter.</p></main></div>',
+                f'aus {len(lines)} Serien mit {sum(len(v) for v in lines.values())} Linien.</p>{tools}</header>'
+                f'<div data-weapons>{shelf("art", "Waffenarten", "Waffenarten", by_type)}{shelf("serie", "Serien", "Linien", by_series, hidden=True)}</div>',
                 footer='Maße, Herkunft (BALLON-Commit und Quellhash) und Generatorschritte stehen in Blatt und Spec.')
 
 
