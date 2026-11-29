@@ -363,6 +363,7 @@ class ReleaseTests(Fixture):
         weapons = [i for i in site.collect(self.out) if i['kind'] == 'weapon']
         self.assertEqual([i['id'] for i in weapons], ['BA01', 'BB01', 'K01', 'L01', 'M01', 'N01', 'BA04', 'K04', 'L04', 'M04', 'N04'])
         self.assertEqual({i['line'] for i in weapons if i['family'] == 'volt'}, {'volt-K', 'volt-L', 'volt-M', 'volt-N'})   # K trägt keine sheet.variant
+        self.assertEqual({i['id']: i['name'] for i in weapons if i['id'] in ('K01', 'N04')}, {'K01': 'Automatikgewehr · Service', 'N04': 'Handfeuerwaffe · Field'})   # Waffentyp statt Volt-Nummer
         text = self.page('waffen.html')
         self.assertLess(text.index('id="kat-gewehre"'), text.index('id="typ-01"'))
         self.assertLess(text.index('id="typ-01"'), text.index('id="kat-handwaffen"'))
@@ -372,6 +373,8 @@ class ReleaseTests(Fixture):
         self.assertIn('<button type="button" data-family-chip="volt" aria-pressed="false">Volt-Serie <small>8</small></button>', text)
         self.assertEqual(text.count('<option value="volt-K">'), 1)
         self.assertRegex(text, r'<article class="card" data-id="K04" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen" ')
+        self.assertIn('<span>Handfeuerwaffe · Service</span>', text)
+        self.assertIn('Volt-04 Service', text)                                   # alter Name bleibt suchbar
         self.assertEqual(text.count('<article class="card"'), len(weapons))               # Karten nur einmal, auch mit Serienansicht
         series = text[text.index('data-view="serie" hidden'):]
         self.assertLess(series.index('id="serie-basic"'), series.index('id="linie-basic-A"'))

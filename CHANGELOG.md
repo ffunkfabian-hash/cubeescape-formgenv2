@@ -5,6 +5,7 @@
 - Waffenseite nach fünf Kategorien und 17 Waffenarten (aufklappbar, Inhaltsleiste), Volt-Blätter stehen bei ihrer Waffenart.
 - Zweite Ordnung „Nach Serie“ (BASIC-Linien, Volt-Serie, Kit-Modelle → Linien); Knöpfe für Ansicht, Kategorie und Serie, Linienfilter, Stand in der Adresse; jede Karte nur einmal im HTML.
 - Volt-Linie aus dem Kennbuchstaben der Blatt-ID (K trägt keine `sheet.variant`); 3D blättert in der Reihenfolge der Seite.
+- Volt-Karten und 3D-Titel heißen nach Waffentyp und Linie wie BASIC („Handfeuerwaffe · Service“ statt „Volt-04 Service“); der Blattname bleibt suchbar, Modelldaten unverändert.
 
 ## 0.60.0 Gantry — Linie T (0.24–0.40) als ein Block nach main
 

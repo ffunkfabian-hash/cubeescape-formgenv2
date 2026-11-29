@@ -110,14 +110,16 @@ def collect(out) -> list[dict]:
             series = next((name for name, ids in SERIES.items() if sid in ids), '')
             labels = {p['source_id']: p['label'] for p in spec['parts']}
             assemblies = {p['assembly']: p['assembly'] for p in spec['parts']}
-            found.append({'id': sid, 'kind': 'weapon', 'name': sheet['nick'], 'has_3d': has_3d,
+            line_name = sheet['nick'].removeprefix(series).strip() if series else sheet['nick']
+            found.append({'id': sid, 'kind': 'weapon', 'has_3d': has_3d, 'nick': sheet['nick'],
+                          'name': f"{spec['weapon']['name_de']} · {line_name}" if series else sheet['nick'],   # Volt wie BASIC: Waffentyp · Linie
                           'labels': {'parts': labels, 'assemblies': assemblies, 'families': [], 'order': []},
                           'variant': sid, 'variant_name': sheet['nick'], 'skin_id': 'standard',
                           'swatches': swatches('standard', palettes), 'group': series or spec['weapon']['name_de'],
                           'note': f"{spec['dimensions_m']['with_sight']['length'] * 1000:.0f} mm",
                           'type_num': sheet['number'], 'type_de': spec['weapon']['name_de'], 'type_en': '', 'family': 'volt' if series else 'kit',
                           'line': f'volt-{sid[0]}' if series else f'kit-{sid}',   # Linie = Kennbuchstabe der Blatt-ID; sheet.variant ist bei K leer
-                          'line_name': sheet['nick'].removeprefix(series).strip() if series else sheet['nick']})
+                          'line_name': line_name})
         elif spec.get('format') == ROBOT_FORMAT:
             spec = robot_spec(spec)
             found.append({'id': sid, 'kind': 'robot', 'name': spec['name_de'], 'has_3d': has_3d, 'labels': part_labels(spec),
@@ -201,7 +203,7 @@ def weapons_page(items: list[dict]) -> str:
 
     def card(i):
         key = weapon_category(i['type_num'])[1]
-        find = ' '.join(filter(None, (i['type_de'], i['type_en'], family_name(i['family']), i['line_name'])))
+        find = ' '.join(filter(None, (i['type_de'], i['type_en'], family_name(i['family']), i['line_name'], i.get('nick', ''))))
         return (f'<article class="card" data-id="{esc(i["id"])}" data-variant="{esc(i["variant"])}" data-family="{esc(i["family"])}" data-line="{esc(i["line"])}" data-cat="{esc(key)}" '
                 f'data-find="{esc(find)}">{shot(i)}<div><p class="tag"><b>{esc(i["id"])}</b><small>{esc(family_name(i["family"]))} · {esc(i["line_name"])}</small></p>'
                 f'<span>{esc(i["name"])}</span><em>{esc(i["note"])}</em>{dots(i)}{actions(i)}</div></article>')
