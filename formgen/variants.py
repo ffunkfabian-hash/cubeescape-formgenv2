@@ -36,7 +36,7 @@ PRECISION = ("03", "09", "11")   # Vorgabe Auftrag 0.4: Zielfernrohr nur an Scou
 SERIES = ("facet", "bench", "block", "flow")   # Design-Serien (0.8, formgen/series.py): eigene Verkleidung über der Grundform
 CHOICES = {"sight": HOLO + SCOPES, "stock": ("S1", "S2"), "grip": ("v21",), "series": SERIES}
 BASES = ("pilot", "standard", "v21")   # pilot (0.6, Nutzerentscheid 242): neuester BALLON-Spielpilot, sonst Formstudie
-SCHEMA = 2
+SCHEMA = 3   # 0.61: `retired` (stillgelegte Linie); Mindestleser Formgen 0.61.0 – ältere Leser lehnen Schema 3 ab statt T wieder zu bauen
 TYPES = tuple(f"{n:02d}" for n in range(1, 18))
 
 
@@ -144,13 +144,24 @@ def _skins() -> set[str]:
         return {name for name, skin in tomllib.load(stream)["skins"].items() if not skin.get("robot")}   # Roboter-Skins nicht für Waffen
 
 
+def migrate(data: dict) -> list[dict]:
+    """Registerdaten → Einträge in Schema 3. Schema 2 → 3 (0.61) ist verlustfrei: Schema 2 kennt kein `retired`, jede Linie bleibt aktiv."""
+    schema = data.get("schema")
+    entries = data.get("variants", [])
+    if schema == 2:
+        if any("retired" in v for v in entries):
+            raise VariantError("Variantenregister: retired erst ab schema 3")
+        return entries
+    if schema != SCHEMA:
+        raise VariantError(f"Variantenregister: schema 2 oder {SCHEMA} erwartet")
+    return entries
+
+
 def load(path: Path = REGISTRY, retired: bool = False) -> list[dict]:
     """Aktive Linien in Registerreihenfolge; `retired=True` zusätzlich die stillgelegten (nur Buchstabe, Name, Idee – keine Blätter)."""
     with Path(path).open("rb") as stream:
         data = tomllib.load(stream)
-    if data.get("schema") != SCHEMA:
-        raise VariantError(f"Variantenregister: schema {SCHEMA} erwartet")
-    entries = data.get("variants", [])
+    entries = migrate(data)
     check(entries, _skins())
     if not retired:
         entries = [v for v in entries if "retired" not in v]

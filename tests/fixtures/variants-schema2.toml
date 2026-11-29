@@ -1,0 +1,20 @@
+# Variantenregister im Schema 2 (vor 0.61), Fixture für die Migration 2 → 3 (tests/test_pipeline.py).
+schema = 2
+
+[[variants]]
+letter = "A"
+name = "Baseline"
+idea = "Fixture: Grundform"
+since = "0.2"
+skin = "standard"
+[variants.params]
+
+[[variants]]
+letter = "B"
+name = "Long Reach"
+idea = "Fixture: lange Front"
+since = "0.3"
+skin = "standard"
+types = ["01", "02"]
+[variants.params]
+front = 1.1

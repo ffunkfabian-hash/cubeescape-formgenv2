@@ -31,6 +31,23 @@ class RegisterTests(unittest.TestCase):
         self.assertIn("BA01", sheets); self.assertIn("BC17", sheets)
         self.assertEqual(variants.parse_sheet("BB07"), ("B", "07"))
 
+    def test_register_schema_2_migrates_losslessly_and_others_are_rejected(self):
+        # 0.61: Schema 3 (retired). Schema 2 liest sich unverändert; Schema 3 mit retired lehnt ein Leser vor 0.61 wegen der Nummer ab.
+        fixture = Path(__file__).parent / "fixtures/variants-schema2.toml"
+        entries = variants.load(fixture)
+        self.assertEqual([v["letter"] for v in entries], ["A", "B"])
+        self.assertEqual(list(variants.sheets(entries))[:2], ["BA01", "BA02"])
+        self.assertEqual([s for s in variants.sheets(entries) if s.startswith("BB")], ["BB01", "BB02"])
+        self.assertEqual(variants.SCHEMA, 3)
+        self.assertIn("schema = 3\n", variants.REGISTRY.read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "variants.toml"
+            for text in ("schema = 1\n", "schema = 4\n",
+                         'schema = 2\n[[variants]]\nletter = "T"\nname = "Trestle"\nidea = "x"\nsince = "0.24"\nretired = "0.61"\n'):
+                path.write_text(text)
+                with self.subTest(text=text), self.assertRaises(variants.VariantError):
+                    variants.load(path)
+
     def test_retired_line_t_keeps_letter_and_name_but_has_no_sheets(self):
         # 0.61 (Nutzer 29.11.2026: „Die BT-Serie komplett entfernen“): Linie T stillgelegt, IDs bleiben vergeben.
         retired = [v for v in variants.load(retired=True) if "retired" in v]

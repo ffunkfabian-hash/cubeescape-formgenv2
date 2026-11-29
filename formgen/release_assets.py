@@ -138,7 +138,7 @@ def _default_ids(out):
     """Alle Specs; liegen Blätter der Website vor, nur diese: alte Formate (R01, KG02 …) stehen nicht mehr im Viewer."""
     specs = {p.name.removesuffix('.spec.json'):json.loads(p.read_bytes()).get('format') for p in (out/'specs').glob('*.spec.json')}
     current = [sid for sid,kind in specs.items() if sid not in site.HIDDEN and (kind in (wspec.FORMAT,site.ROBOT_FORMAT) or (sid in AUTHORED and kind == 'cubeescape-design/weapon-spec'))]
-    return sorted(current or specs)
+    return sorted(current or [sid for sid in specs if sid not in site.HIDDEN])   # Ausgeblendete auch im Rückfall nicht (0.61)
 
 
 def _write_zip(target, contents):

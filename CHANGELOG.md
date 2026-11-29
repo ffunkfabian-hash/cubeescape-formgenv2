@@ -5,7 +5,7 @@
 - EXTENDED EA01–EA17 und die Linien EB–EN (221 Blätter) laufen als Kit-Modelle durch `formgen.pipeline` (`formgen/models/weapons/extended_sheets.py`, Register `AUTHORED`); Form wie die Rasterskizze, Skin der Linie; Auswahl `--series EXTENDED` oder `--series EXTENDED-<Linie>`.
 - Website: neue Serie „EXTENDED-Serie“ (Linien A Grundform bis N Salt Flat) in beiden Ansichten; hebt die Ausnahme von der Viewer-Regel vom 25.11.2026 auf (Nutzer-Ja 29.11.2026).
 - Kit-Modell VA01 „Longspan“ nicht mehr auf der Website und im Release-Zip (`site.HIDDEN`); Modell, Test und ID bleiben.
-- Linie T gelöscht (BT01–BT13 samt EXTENDED-18 Trestle): Modellmodule, Generator-Architektur `trestle`, 3D-Sonderfälle, Specs, Prompts, Golden und die Tests nur dieser Modelle; T im Register `retired = "0.61"`, Buchstabe und Name bleiben vergeben.
+- Linie T gelöscht (BT01–BT13 samt EXTENDED-18 Trestle): Modellmodule, Generator-Architektur `trestle`, 3D-Sonderfälle, Specs, Prompts, Golden und die Tests nur dieser Modelle; T im Register `retired = "0.61"` (Registerschema 3, Migration aus 2), Buchstabe und Name bleiben vergeben.
 - Ein Namensstandard: BASIC-Serie, EXTENDED-Serie, VOLT-Serie, KIT-Serie; Linien überall „Buchstabe · Name“; Karten „Waffentyp · Linie“.
 
 ## 0.60.1 Patch website-kategorien

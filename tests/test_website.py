@@ -424,6 +424,10 @@ class ReleaseTests(Fixture):
         self.assertNotIn('VA01', self.page('waffen.html'))
         self.assertNotIn('VA01', release_assets._default_ids(self.out))
         self.assertEqual(release_assets.package(self.out, self.path/'release')['models'], ['BA01', 'BB01', 'RA01'])
+        for spec in (self.out/'specs').glob('*.spec.json'):          # Rückfall ohne aktuelle Specs: VA01 bleibt trotzdem draußen
+            if spec.name != 'VA01.spec.json':
+                spec.unlink()
+        self.assertEqual(release_assets._default_ids(self.out), [])
 
     def test_main_zip_follows_the_pages_without_3d_data(self):
         self.prepare()
