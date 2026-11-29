@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.64.0 Headland
+
+- Die vier gewählten Raketenwerfer bilden die Serie Volt-14. Der Serienbau erstellt K14 bis N14.
+
 ## 0.63.0 Crest
 
 - Die vier gewählten Granatwerfer sind als Volt-13 registriert. Der Serienbau erstellt K13 bis N13.
