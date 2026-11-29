@@ -252,7 +252,7 @@ Abnehmer ab **0.6.0**: `formgen.viewer` und `formgen.release_assets` lesen Versi
 Die Linie T „Trestle“ (BT01–BT13, 0.24–0.40, EXTENDED-18 = BT01) ist seit 0.61 gelöscht (Nutzer 29.11.2026: „Die BT-Serie komplett
 entfernen“). Weg sind die Modellmodule unter `formgen/models/weapons/`, die Architektur `trestle` im Generator, die 3D-Sonderfälle
 (Nachladeclip BT04/BT08) sowie die Specs, Prompts und Golden-Einträge der Blätter. Im Register `data/variants.toml` (seit 0.61 Schema 3, Mindestleser Formgen 0.61.0;
-Schema 2 liest `variants.migrate` verlustfrei) bleibt der Eintrag mit `retired = "0.61"` und ohne `types`/`params`: Buchstabe T und Name Trestle sind weiter vergeben, `variants.load()` und
+Schema 2 liest `variants.migrate`: aktive Linien unverändert, der alte T-Eintrag wird stillgelegt) bleibt der Eintrag mit `retired = "0.61"` und ohne `types`/`params`: Buchstabe T und Name Trestle sind weiter vergeben, `variants.load()` und
 `variants.sheets()` liefern ihn nicht mehr (`load(retired=True)` für die Namensprüfung). Die Blatt-Spec-Version 4 bleibt im Schema
 (`docs/schemas/weapon-sheet-spec-4.schema.json`), erzeugt wird sie nicht mehr. Die Versionsberichte 0.24–0.40 bleiben als Geschichte.
 

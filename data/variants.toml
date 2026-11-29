@@ -6,7 +6,8 @@
 # 0.6 (Nutzerentscheid 242): alle Linien auf `base = "pilot"` = neuester BALLON-Spielpilot basic/pilot/wNN_*_vK.py; ohne Piloten
 # (BASIC-16/17) bleibt die Formstudie, im Blatt als „Formstudie – kein Pilot“ gekennzeichnet.
 # Schema 3 (0.61): `retired = "<Version>"` legt eine Linie still (ohne types/params, keine Blätter); Buchstabe und Name bleiben
-# vergeben. Mindestleser Formgen 0.61.0; Schema-2-Dateien liest `variants.migrate` verlustfrei.
+# vergeben. Mindestleser Formgen 0.61.0; Schema 2 liest `variants.migrate` (aktive Linien unverändert,
+# der alte T-Eintrag mit architecture "trestle" wird stillgelegt).
 schema = 3
 
 [[variants]]

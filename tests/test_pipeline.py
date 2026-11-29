@@ -32,7 +32,7 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(variants.parse_sheet("BB07"), ("B", "07"))
 
     def test_register_schema_2_migrates_losslessly_and_others_are_rejected(self):
-        # 0.61: Schema 3 (retired). Schema 2 liest sich unverändert; Schema 3 mit retired lehnt ein Leser vor 0.61 wegen der Nummer ab.
+        # 0.61: Schema 3 (retired). Schema 2: aktive Linien unverändert, der alte T-Eintrag wird stillgelegt; Schema 3 mit retired lehnt ein Leser vor 0.61 wegen der Nummer ab.
         fixture = Path(__file__).parent / "fixtures/variants-schema2.toml"
         entries = variants.load(fixture)
         self.assertEqual([v["letter"] for v in entries], ["A", "B"])
