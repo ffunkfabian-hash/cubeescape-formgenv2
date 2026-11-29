@@ -182,8 +182,5 @@ letter = "T"
 name = "Trestle"
 idea = "Die offene Rückenbrücke überspannt zwei versetzte Keilschalen. Ein kurzer, facettierter Bug und eine geneigte Kassette schließen die Silhouette ab."
 since = "0.24"
-skin = "standard"
-base = "pilot"
-types = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
-[variants.params]
-architecture = "trestle"
+# 0.61 (Nutzer 29.11.2026: „Die BT-Serie komplett entfernen“): Modelle und Blätter BT01–BT13 gelöscht; Buchstabe und Name bleiben vergeben.
+retired = "0.61"

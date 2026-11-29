@@ -38,7 +38,8 @@ CATEGORIES = (('gewehre', 'Gewehre', ('01', '02', '03', '09')),
               ('schwer', 'Schwere Waffen', ('08', '13', '14', '15')),
               ('bogen-nahkampf', 'Bogen und Nahkampf', ('07', '16', '17')))
 HIDDEN = frozenset({'VA01'})   # 0.61: Kit-Modell Longspan nicht auf der Website (Nutzer 29.11.2026: „kann praktisch weg“); Modell und ID bleiben
-FAMILIES = {'basic': ('BASIC-Linien', 0), 'extended': ('EXTENDED-Reihe', 1), 'volt': ('Volt-Serie', 2), 'kit': ('Kit-Modelle', 3)}   # Anzeige, Reihenfolge
+# Anzeige und Reihenfolge; ein Standard für alle Serien (Nutzer 29.11.2026): „<NAME>-Serie“, Linie „<Buchstabe> · <Name>“, Karte „Waffentyp · Linie“
+FAMILIES = {'basic': ('BASIC-Serie', 0), 'extended': ('EXTENDED-Serie', 1), 'volt': ('VOLT-Serie', 2), 'kit': ('KIT-Serie', 3)}
 
 
 def robot_spec(doc: dict) -> dict:
@@ -114,12 +115,12 @@ def collect(out) -> list[dict]:
             labels = {p['source_id']: p['label'] for p in spec['parts']}
             assemblies = {p['assembly']: p['assembly'] for p in spec['parts']}
             type_de, skin = spec['weapon']['name_de'], getattr(AUTHORED[sid], 'skin', 'standard')
-            if series:      # Volt wie BASIC: Waffentyp · Linie; Linie = Kennbuchstabe der Blatt-ID (sheet.variant ist bei K leer)
-                family, line, line_name = 'volt', f'volt-{sid[0]}', sheet['nick'].removeprefix(series).strip()
-                name = f'{type_de} · {line_name}'
-            elif sid in EXTENDED:   # 0.61: Linie A–N aus der Blatt-ID, Name Waffentyp · Modell [Linie]
-                family, line, line_name = 'extended', f'extended-{sid[1]}', f'{sid[1]} · {AUTHORED[sid].line_name}'
-                name = f"{type_de} · {sheet['nick']}"
+            if series:      # Volt wie BASIC: Linie = Kennbuchstabe der Blatt-ID (sheet.variant ist bei K leer) und Name aus dem Kurznamen
+                letter, word = sid[0], sheet['nick'].removeprefix(series).strip()
+                family, line, line_name, name = 'volt', f'volt-{letter}', f'{letter} · {word}', f'{type_de} · {word}'
+            elif sid in EXTENDED:   # 0.61: Linie A–N aus der Blatt-ID; Modellname nur auf dem Blatt und in der Suche (nick)
+                word = AUTHORED[sid].line_name
+                family, line, line_name, name = 'extended', f'extended-{sid[1]}', f'{sid[1]} · {word}', f'{type_de} · {word}'
             else:
                 family, line, line_name, name = 'kit', f'kit-{sid}', sheet['nick'], sheet['nick']
             found.append({'id': sid, 'kind': 'weapon', 'has_3d': has_3d, 'nick': sheet['nick'], 'name': name,

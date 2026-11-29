@@ -36,8 +36,6 @@ PRECISION = ("03", "09", "11")   # Vorgabe Auftrag 0.4: Zielfernrohr nur an Scou
 SERIES = ("facet", "bench", "block", "flow")   # Design-Serien (0.8, formgen/series.py): eigene Verkleidung über der Grundform
 CHOICES = {"sight": HOLO + SCOPES, "stock": ("S1", "S2"), "grip": ("v21",), "series": SERIES}
 BASES = ("pilot", "standard", "v21")   # pilot (0.6, Nutzerentscheid 242): neuester BALLON-Spielpilot, sonst Formstudie
-TRESTLE_EXTENDED_ID = "EXTENDED-18"
-TRESTLE_NAMES = {"01": "Trestle", "02": "Vesper", "03": "Heron", "04": "Cairn", "05": "Swift", "06": "Tern", "07": "Lark", "08": "Skiff", "09": "Avocet", "10": "Calyx", "11": "Plover", "12": "Filament", "13": "Moraine"}
 SCHEMA = 2
 TYPES = tuple(f"{n:02d}" for n in range(1, 18))
 
@@ -59,6 +57,10 @@ def check(entries: list[dict], skins: set[str] | None = None) -> None:
         letters.add(letter); names.add(name.lower())
         if not v.get("idea") or not v.get("since"):
             raise VariantError(f"{letter}: idea und since sind Pflicht")
+        if "retired" in v:   # 0.61: stillgelegte Linie (T) – Buchstabe und Name bleiben vergeben, es gibt keine Blätter mehr
+            if not isinstance(v["retired"], str) or not v["retired"] or v.keys() & {"types", "params"}:
+                raise VariantError(f"{letter}: stillgelegt nur mit retired = \"<Version>\", ohne types und params")
+            continue
         if skins is not None and v.get("skin", "standard") not in skins:
             raise VariantError(f"{letter}: unbekannter Skin {v.get('skin')}")
         if v.get("base", "standard") not in BASES:
@@ -68,8 +70,6 @@ def check(entries: list[dict], skins: set[str] | None = None) -> None:
         types = v.get("types", list(TYPES))
         if not isinstance(types, list) or not types or any(t not in TYPES for t in types) or len(set(types)) != len(types):
             raise VariantError(f"{letter}: types nur aus 01–17")
-        if "architecture" in v.get("params", {}) and (set(types).difference(TRESTLE_NAMES) or set(v["params"]) != {"architecture"}):
-            raise VariantError("Trestle unterstützt nur die eigenständigen Entwürfe für Typ 01 bis 13")
 
 
 def _number(x) -> bool:
@@ -77,10 +77,7 @@ def _number(x) -> bool:
 
 
 def _check_param(letter, key, value):
-    if key == "architecture":
-        if value != "trestle":
-            raise VariantError(f"{letter}: unbekannte Architektur {value!r}")
-    elif key == "drop":
+    if key == "drop":
         if not (isinstance(value, list) and value and all(isinstance(x, str) and x for x in value)):
             raise VariantError(f"{letter}: drop muss eine Liste von Teil-ID-Mustern sein")
     elif key in PARAMS or key in INTS:
@@ -147,14 +144,17 @@ def _skins() -> set[str]:
         return {name for name, skin in tomllib.load(stream)["skins"].items() if not skin.get("robot")}   # Roboter-Skins nicht für Waffen
 
 
-def load(path: Path = REGISTRY) -> list[dict]:
+def load(path: Path = REGISTRY, retired: bool = False) -> list[dict]:
+    """Aktive Linien in Registerreihenfolge; `retired=True` zusätzlich die stillgelegten (nur Buchstabe, Name, Idee – keine Blätter)."""
     with Path(path).open("rb") as stream:
         data = tomllib.load(stream)
     if data.get("schema") != SCHEMA:
         raise VariantError(f"Variantenregister: schema {SCHEMA} erwartet")
     entries = data.get("variants", [])
     check(entries, _skins())
-    for v in entries:
+    if not retired:
+        entries = [v for v in entries if "retired" not in v]
+    for v in (v for v in entries if "retired" not in v):
         v.setdefault("skin", "standard"); v.setdefault("params", {}); v.setdefault("types", list(TYPES))
         v.setdefault("base", "standard")
     return entries
@@ -167,7 +167,8 @@ def sheet_id(letter: str, num: str) -> str:
 def sheets(entries: list[dict] | None = None) -> dict[str, dict]:
     """Sheet ID → {variant, num} for every registered variant and type, in register order."""
     entries = load() if entries is None else entries
-    return {sheet_id(v["letter"], num): {"variant": v, "num": num} for v in entries for num in v.get("types", TYPES)}
+    return {sheet_id(v["letter"], num): {"variant": v, "num": num} for v in entries if "retired" not in v
+            for num in v.get("types", TYPES)}
 
 
 def parse_sheet(sid: str) -> tuple[str, str]:
@@ -186,7 +187,7 @@ def _toml(value):
 
 
 def new(letter, name, idea, since, skin="standard", params=None, path: Path = REGISTRY, base="pilot", types=None) -> dict:
-    entries = load(path)
+    entries = load(path, retired=True)   # stillgelegte Buchstaben und Namen bleiben vergeben
     entry = {"letter": letter, "name": name, "idea": idea, "since": since, "skin": skin, "base": base, "params": params or {}}
     if types is not None:
         entry["types"] = types

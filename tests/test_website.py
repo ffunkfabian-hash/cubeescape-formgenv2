@@ -370,7 +370,7 @@ class ReleaseTests(Fixture):
         self.assertLess(text.index('id="kat-handwaffen"'), text.index('id="typ-04"'))
         self.assertNotIn('kat-energie', text)                                   # leere Kategorien fehlen
         self.assertIn('data-cat-chip="handwaffen"', text)
-        self.assertIn('<button type="button" data-family-chip="volt" aria-pressed="false">Volt-Serie <small>8</small></button>', text)
+        self.assertIn('<button type="button" data-family-chip="volt" aria-pressed="false">VOLT-Serie <small>8</small></button>', text)
         self.assertEqual(text.count('<option value="volt-K">'), 1)
         self.assertRegex(text, r'<article class="card" data-id="K04" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen" ')
         self.assertIn('<span>Handfeuerwaffe · Service</span>', text)
@@ -379,7 +379,8 @@ class ReleaseTests(Fixture):
         series = text[text.index('data-view="serie" hidden'):]
         self.assertLess(series.index('id="serie-basic"'), series.index('id="linie-basic-A"'))
         self.assertLess(series.index('id="linie-basic-B"'), series.index('id="serie-volt"'))
-        self.assertIn('id="linie-volt-K" open><summary><span>Service</span>', series)
+        self.assertIn('id="linie-volt-K" open><summary><span>K · Service</span>', series)
+        self.assertEqual({i['line_name'] for i in weapons}, {'A · Baseline', 'B · Long Reach', 'K · Service', 'L · Patrol', 'M · Ranger', 'N · Field'})
         self.assertEqual(re.findall(r'data-ids="([^"]*)"', series), ['BA01 BA04', 'BB01', 'K01 K04', 'L01 L04', 'M01 M04', 'N01 N04'])
         self.assertEqual([i['id'] for i in json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))['items']
                           if i['kind'] == 'weapon'], [i['id'] for i in weapons])   # 3D blättert in der Reihenfolge der Seite
@@ -399,15 +400,22 @@ class ReleaseTests(Fixture):
         weapons = {i['id']: i for i in site.collect(self.out) if i['kind'] == 'weapon'}
         self.assertEqual([s for s in weapons if s.endswith('04')], ['BA04', 'EA04', 'EB04'])     # BASIC, dann EXTENDED
         self.assertEqual({k: weapons['EB04'][k] for k in ('family', 'line', 'line_name', 'name', 'skin_id', 'type_num')},
-                         {'family': 'extended', 'line': 'extended-B', 'line_name': 'B · Plumb Line', 'name': 'Handfeuerwaffe · Sledge Plumb Line',
+                         {'family': 'extended', 'line': 'extended-B', 'line_name': 'B · Plumb Line', 'name': 'Handfeuerwaffe · Plumb Line',
                           'skin_id': 'titan', 'type_num': '04'})
-        self.assertEqual(weapons['EA04']['line_name'], 'A · Grundform')
+        self.assertEqual((weapons['EA04']['line_name'], weapons['EA04']['name']), ('A · Grundform', 'Handfeuerwaffe · Grundform'))
+        self.assertEqual(weapons['EB04']['nick'], 'Sledge Plumb Line')                              # Modellname bleibt suchbar
         text = self.page('waffen.html')
-        self.assertIn('data-family-chip="extended" aria-pressed="false">EXTENDED-Reihe <small>2</small>', text)
-        self.assertIn('<optgroup label="EXTENDED-Reihe"><option value="extended-A">A · Grundform</option><option value="extended-B">B · Plumb Line</option>', text)
+        self.assertIn('data-family-chip="extended" aria-pressed="false">EXTENDED-Serie <small>2</small>', text)
+        self.assertIn('<optgroup label="EXTENDED-Serie"><option value="extended-A">A · Grundform</option><option value="extended-B">B · Plumb Line</option>', text)
         series = text[text.index('data-view="serie" hidden'):]
         self.assertLess(series.index('id="serie-basic"'), series.index('id="serie-extended"'))
         self.assertIn('id="linie-extended-B" open><summary><span>B · Plumb Line</span>', series)
+
+    def test_every_series_follows_one_naming_standard(self):   # Nutzer 29.11.2026: „alles auf einen Standard ziehen“
+        self.assertEqual([name for name, _ in sorted(site.FAMILIES.values(), key=lambda f: f[1])],
+                         ['BASIC-Serie', 'EXTENDED-Serie', 'VOLT-Serie', 'KIT-Serie'])
+        for name, _ in site.FAMILIES.values():
+            self.assertRegex(name, r'^[A-Z]+-Serie$')
 
     def test_hidden_kit_model_is_neither_on_the_page_nor_in_the_release(self):   # 0.61: VA01 „kann praktisch weg“
         sheet(self.out, 'VA01', {'format': 'cubeescape-design/weapon-spec', 'sheet': {'id': 'VA01'}}, glb=False)

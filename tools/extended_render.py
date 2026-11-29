@@ -280,7 +280,7 @@ def compare_ref(key, a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("key", choices=sorted(extended.MODELS.keys() | extended.PIPELINE_SHEETS.keys()))
+    p.add_argument("key", choices=sorted(extended.MODELS))
     p.add_argument("--tag", required=True, help="Runde, z. B. r1")
     p.add_argument("--samples", type=int, default=96)
     p.add_argument("--res", type=int, default=1600)

@@ -30,9 +30,8 @@ Linie A ist die Grundform, NN die EXTENDED-Nummer, spätere Linien folgen als `E
 `SHEETS` und in `META.sheet_id`. Seit 0.61 „Showcase“ laufen alle Blätter (EA und die Linien EB–EN) als Kit-Modelle durch `formgen.pipeline` und stehen auf der
 Website ([Blätter](#blätter-061-showcase)).
 
-TRESTLE belegt EXTENDED-18. Sein vorhandenes Blatt `BT01` gehört zur registrierten Linie T.
-`extended.PIPELINE_SHEETS["e18"]` verweist auf dieses Blatt. Der AAA-Bau mit `tools/extended_render.py e18`
-verwendet denselben Kit-Datensatz wie der GLB-Export. Vesper, Heron, Cairn und Swift behalten ihre eigenen Blatt-IDs.
+EXTENDED-18 „Trestle“ lief seit 0.24 als Blatt `BT01` der Linie T; mit der Linie T ist es seit 0.61 gelöscht
+(Nutzer 29.11.2026, [Generator](generator.md#linie-t-stillgelegt-061)). Die Nummer e18 bleibt unvergeben.
 
 ## Werkzeuge
 
@@ -871,6 +870,6 @@ python -m formgen.pipeline --series EXTENDED-C          # eine Linie (EC01 … E
 python -m formgen.pipeline EB04 EA12                    # einzelne Blätter
 ```
 
-Der Standardlauf ohne Auswahl bleibt BASIC. EXTENDED-18 „Trestle“ bleibt das BASIC-Blatt `BT01`. 3D (GLB) für EXTENDED gibt es auf
+Der Standardlauf ohne Auswahl bleibt BASIC. 3D (GLB) für EXTENDED gibt es auf
 der Website noch nicht, wie bei Volt; AAA-Bilder weiter über `tools/extended_render.py`. Auf der Website bilden die Blätter die Serie
-„EXTENDED-Reihe“ mit den Linien A–N ([Website](website.md#waffenseite)). Test: `tests/test_extended_sheets.py`.
+„EXTENDED-Serie“ mit den Linien A–N ([Website](website.md#waffenseite)). Test: `tests/test_extended_sheets.py`.

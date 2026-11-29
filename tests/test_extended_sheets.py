@@ -17,7 +17,7 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(EXTENDED[:17], tuple(extended.SHEETS[k] for k in extended_lines.KEYS))   # Linie A = vergebene IDs EA01 … EA17
         self.assertEqual(set(EXTENDED), set(extended_lines.sheets()) | set(EXTENDED[:17]))
         self.assertFalse(set(EXTENDED) & {sid for ids in SERIES.values() for sid in ids})
-        self.assertNotIn("EA18", EXTENDED)                                                          # Trestle bleibt BT01
+        self.assertNotIn("EA18", EXTENDED)                                                          # e18 Trestle mit Linie T gelöscht (0.61)
 
     def test_sheet_skin_is_the_line_skin(self):
         lines = {e["letter"]: e["skin"] for e in extended_lines.load()}

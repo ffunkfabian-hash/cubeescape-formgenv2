@@ -152,7 +152,7 @@ def downstream(stage, ids, out, selection):
     return _with(build.downstream_plan(ids, out, stage), stage)
 
 
-# --series: Volt-Serien, die ganze EXTENDED-Reihe (221 Blätter) oder eine EXTENDED-Linie (EXTENDED-A = EA01–EA17), 0.61
+# --series: Volt-Serien, die ganze EXTENDED-Serie (221 Blätter) oder eine EXTENDED-Linie (EXTENDED-A = EA01–EA17), 0.61
 CHOICES = {**SERIES, "EXTENDED": EXTENDED,
            **{f"EXTENDED-{letter}": tuple(s for s in EXTENDED if s[1] == letter) for letter in dict.fromkeys(s[1] for s in EXTENDED)}}
 
