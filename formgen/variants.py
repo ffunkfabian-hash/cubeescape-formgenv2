@@ -145,13 +145,15 @@ def _skins() -> set[str]:
 
 
 def migrate(data: dict) -> list[dict]:
-    """Registerdaten → Einträge in Schema 3. Schema 2 → 3 (0.61) ist verlustfrei: Schema 2 kennt kein `retired`, jede Linie bleibt aktiv."""
+    """Registerdaten → Einträge in Schema 3. Schema 2 → 3 (0.61): Schema 2 kennt kein `retired`; jede Linie bleibt aktiv, außer der
+    Linie mit `architecture = "trestle"` (T, gelöscht 0.61) – sie wird stillgelegt, Buchstabe, Name, Idee und since bleiben."""
     schema = data.get("schema")
     entries = data.get("variants", [])
     if schema == 2:
         if any("retired" in v for v in entries):
             raise VariantError("Variantenregister: retired erst ab schema 3")
-        return entries
+        return [{k: v[k] for k in ("letter", "name", "idea", "since") if k in v} | {"retired": "0.61"}
+                if v.get("params", {}).get("architecture") == "trestle" else v for v in entries]
     if schema != SCHEMA:
         raise VariantError(f"Variantenregister: schema 2 oder {SCHEMA} erwartet")
     return entries

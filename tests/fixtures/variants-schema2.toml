@@ -18,3 +18,15 @@ skin = "standard"
 types = ["01", "02"]
 [variants.params]
 front = 1.1
+
+# Linie T wie im Register bis 0.60: wird bei der Migration stillgelegt (retired = "0.61").
+[[variants]]
+letter = "T"
+name = "Trestle"
+idea = "Die offene Rückenbrücke überspannt zwei versetzte Keilschalen. Ein kurzer, facettierter Bug und eine geneigte Kassette schließen die Silhouette ab."
+since = "0.24"
+skin = "standard"
+base = "pilot"
+types = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
+[variants.params]
+architecture = "trestle"

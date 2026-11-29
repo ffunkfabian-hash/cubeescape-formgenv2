@@ -36,6 +36,15 @@ class RegisterTests(unittest.TestCase):
         fixture = Path(__file__).parent / "fixtures/variants-schema2.toml"
         entries = variants.load(fixture)
         self.assertEqual([v["letter"] for v in entries], ["A", "B"])
+        old = [v for v in variants.load(fixture, retired=True) if v["letter"] == "T"]   # Linie T wie bis 0.60 → stillgelegt
+        self.assertEqual(old, [{"letter": "T", "name": "Trestle", "since": "0.24", "retired": "0.61",
+                                "idea": variants.load(retired=True)[-1]["idea"]}])
+        self.assertFalse([s for s in variants.sheets(variants.load(fixture, retired=True)) if s.startswith("BT")])
+        with tempfile.TemporaryDirectory() as tmp:   # Neuanlage in einer Schema-2-Datei: T und Trestle bleiben vergeben
+            path = Path(tmp) / "variants.toml"
+            path.write_text(fixture.read_text())
+            with self.assertRaises(variants.VariantError):
+                variants.new("T", "Probe Line", "Probe", "0.61", path=path)
         self.assertEqual(list(variants.sheets(entries))[:2], ["BA01", "BA02"])
         self.assertEqual([s for s in variants.sheets(entries) if s.startswith("BB")], ["BB01", "BB02"])
         self.assertEqual(variants.SCHEMA, 3)
