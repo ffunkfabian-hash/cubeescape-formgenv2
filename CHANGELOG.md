@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.62.0 Lucent
+
+- Die vier gewählten Spurgewehre bilden die Serie Volt-12. Der Serienbau erstellt K12 bis N12.
+
 ## 0.60.0 Gantry — Linie T (0.24–0.40) als ein Block nach main
 
 - Die 14 Versionen der Linie T (BT01–BT13, Blatt-Spec 4) kommen unverändert in einem Merge, ihre Einträge unten behalten die Nummer.
