@@ -1,0 +1,32 @@
+# Variantenregister im Schema 2 (vor 0.61), Fixture für die Migration 2 → 3 (tests/test_pipeline.py).
+schema = 2
+
+[[variants]]
+letter = "A"
+name = "Baseline"
+idea = "Fixture: Grundform"
+since = "0.2"
+skin = "standard"
+[variants.params]
+
+[[variants]]
+letter = "B"
+name = "Long Reach"
+idea = "Fixture: lange Front"
+since = "0.3"
+skin = "standard"
+types = ["01", "02"]
+[variants.params]
+front = 1.1
+
+# Linie T wie im Register bis 0.60: wird bei der Migration stillgelegt (retired = "0.61").
+[[variants]]
+letter = "T"
+name = "Trestle"
+idea = "Die offene Rückenbrücke überspannt zwei versetzte Keilschalen. Ein kurzer, facettierter Bug und eine geneigte Kassette schließen die Silhouette ab."
+since = "0.24"
+skin = "standard"
+base = "pilot"
+types = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
+[variants.params]
+architecture = "trestle"

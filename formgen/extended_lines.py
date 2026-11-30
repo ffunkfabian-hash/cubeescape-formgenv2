@@ -57,7 +57,7 @@ def check(entries: list[dict], known: set[str] | None = None) -> None:
         variants.check([{**e, "params": {k: v for k, v in e.get("params", {}).items() if k in OPS}} for e in entries], known)
     except variants.VariantError as error:
         raise LineError(str(error)) from None
-    basic = {v["name"].lower() for v in variants.load()}
+    basic = {v["name"].lower() for v in variants.load(retired=True)}   # auch stillgelegte (T Trestle)
     for e in entries:
         if e["letter"] == "A":
             raise LineError("A ist das EXTENDED-Modell selbst (EA01 … EA17), keine Linie")

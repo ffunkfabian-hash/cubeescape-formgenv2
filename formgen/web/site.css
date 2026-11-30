@@ -51,3 +51,24 @@ aside button:disabled,.stage-foot button:disabled{opacity:.45;cursor:default}
 @media(max-width:800px){.workspace,.robot{grid-template-columns:1fr}.robot>div{padding:16px 18px}.stage{height:50vh;min-height:260px}h1{font-size:32px}}
 
 .swatches{display:flex;gap:6px;margin:6px 0 10px}.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid #3e4853;display:block}
+
+/* Waffenseite: Kategorien, Inhaltsleiste, aufklappbare Waffenarten */
+.cats{margin-top:16px}.cats button{font:inherit;font-size:14px;padding:7px 12px;background:#1d232b;color:#eee9df;border:1px solid #3e4853;border-radius:999px;cursor:pointer}
+.cats button small{color:#8f99a4;margin-left:4px}.cats button:hover{border-color:#dc8d50}
+.cats button[aria-pressed=true]{background:#4a3524;border-color:#ed9857;color:#ffd9bb}
+.count{font-size:14px}
+.library{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 8px;padding-left:6vw}
+.library main{min-width:0}.library h2,.library .grid,.library .note{padding-left:12px}
+.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 70px);overflow:auto;padding:24px 0;font-size:14px}
+.toc ul{list-style:none;margin:0;padding:0}.toc>ul>li{margin-bottom:14px}.toc a{text-decoration:none;display:block;padding:3px 8px;border-radius:5px}
+.toc a:hover{background:#252d36;color:#ed9857}.toc b{color:#ed9857}.toc li li a{color:#cbd0d5}.toc small{color:#8f99a4;float:right}
+.cat{scroll-margin-top:62px}.cat h2{padding-top:32px}
+.type{scroll-margin-top:62px;margin:14px 6vw 0 12px;border:1px solid #3e4853;border-radius:10px;background:#1b2128}
+.type summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.type summary small{color:#aab3bd;font-weight:400}.type summary:hover{color:#ed9857}
+.library .type .grid{padding:4px 16px 16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tag{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0}.tag small{color:#8f99a4;font-size:12px}
+.card .actions a,.card .actions span{font-size:13px;padding:5px 9px}
+@media(max-width:900px){.library{grid-template-columns:1fr;padding-left:0}.toc{display:none}.type{margin:12px 4vw 0}.library h2{padding-left:4vw}}
+.cats+.cats{margin-top:8px}.cats{align-items:center}.cats::before{content:attr(aria-label);color:#8f99a4;font-size:13px;min-width:92px}
+.views button{border-radius:6px}

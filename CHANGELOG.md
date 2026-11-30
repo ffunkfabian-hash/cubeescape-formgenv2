@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.61.0 Showcase — EXTENDED als Blätter und Serie auf der Website, Linie T gelöscht, ein Namensstandard
+
+- EXTENDED EA01–EA17 und die Linien EB–EN (221 Blätter) laufen als Kit-Modelle durch `formgen.pipeline` (`formgen/models/weapons/extended_sheets.py`, Register `AUTHORED`); Form wie die Rasterskizze, Skin der Linie; Auswahl `--series EXTENDED` oder `--series EXTENDED-<Linie>`.
+- Website: neue Serie „EXTENDED-Serie“ (Linien A Grundform bis N Salt Flat) in beiden Ansichten; hebt die Ausnahme von der Viewer-Regel vom 25.11.2026 auf (Nutzer-Ja 29.11.2026).
+- Kit-Modell VA01 „Longspan“ nicht mehr auf der Website und im Release-Zip (`site.HIDDEN`); Modell, Test und ID bleiben.
+- Linie T gelöscht (BT01–BT13 samt EXTENDED-18 Trestle): Modellmodule, Generator-Architektur `trestle`, 3D-Sonderfälle, Specs, Prompts, Golden und die Tests nur dieser Modelle; T im Register `retired = "0.61"` (Registerschema 3, Migration aus 2), Buchstabe und Name bleiben vergeben.
+- Ein Namensstandard: BASIC-Serie, EXTENDED-Serie, VOLT-Serie, KIT-Serie; Linien überall „Buchstabe · Name“; Karten „Waffentyp · Linie“.
+
+## 0.60.1 Patch website-kategorien
+
+- Waffenseite nach fünf Kategorien und 17 Waffenarten (aufklappbar, Inhaltsleiste), Volt-Blätter stehen bei ihrer Waffenart.
+- Zweite Ordnung „Nach Serie“ (BASIC-Linien, Volt-Serie, Kit-Modelle → Linien); Knöpfe für Ansicht, Kategorie und Serie, Linienfilter, Stand in der Adresse; jede Karte nur einmal im HTML.
+- Volt-Linie aus dem Kennbuchstaben der Blatt-ID (K trägt keine `sheet.variant`); 3D blättert in der Reihenfolge der Seite.
+- Volt-Karten und 3D-Titel heißen nach Waffentyp und Linie wie BASIC („Handfeuerwaffe · Service“ statt „Volt-04 Service“); der Blattname bleibt suchbar, Modelldaten unverändert.
+
 ## 0.60.0 Gantry — Linie T (0.24–0.40) als ein Block nach main
 
 - Die 14 Versionen der Linie T (BT01–BT13, Blatt-Spec 4) kommen unverändert in einem Merge, ihre Einträge unten behalten die Nummer.

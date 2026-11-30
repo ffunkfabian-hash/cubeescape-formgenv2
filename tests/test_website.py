@@ -351,6 +351,84 @@ class ReleaseTests(Fixture):
             for sid in members:
                 self.assertEqual(json.loads(archive.read(f'specs/{sid}.spec.json'))['sheet']['id'], sid)
 
+    def test_weapon_page_sorts_by_category_type_family_and_line(self):   # 0.60.1: auch Serienansicht
+        from formgen import geom, model, spec
+        from formgen.models.weapons import volt01, volt04
+
+        for sid, entry in (volt01.SHEETS | volt04.SHEETS).items():
+            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(entry.author(None)))), glb=False)
+        hand = {**weapon('BA04', 'A', 'Baseline'), 'type': {'num': '04', 'type_de': 'Handfeuerwaffe', 'type_en': 'Hand Cannon'}}
+        sheet(self.out, 'BA04', hand)
+        self.prepare()
+        weapons = [i for i in site.collect(self.out) if i['kind'] == 'weapon']
+        self.assertEqual([i['id'] for i in weapons], ['BA01', 'BB01', 'K01', 'L01', 'M01', 'N01', 'BA04', 'K04', 'L04', 'M04', 'N04'])
+        self.assertEqual({i['line'] for i in weapons if i['family'] == 'volt'}, {'volt-K', 'volt-L', 'volt-M', 'volt-N'})   # K trägt keine sheet.variant
+        self.assertEqual({i['id']: i['name'] for i in weapons if i['id'] in ('K01', 'N04')}, {'K01': 'Automatikgewehr · Service', 'N04': 'Handfeuerwaffe · Field'})   # Waffentyp statt Volt-Nummer
+        text = self.page('waffen.html')
+        self.assertLess(text.index('id="kat-gewehre"'), text.index('id="typ-01"'))
+        self.assertLess(text.index('id="typ-01"'), text.index('id="kat-handwaffen"'))
+        self.assertLess(text.index('id="kat-handwaffen"'), text.index('id="typ-04"'))
+        self.assertNotIn('kat-energie', text)                                   # leere Kategorien fehlen
+        self.assertIn('data-cat-chip="handwaffen"', text)
+        self.assertIn('<button type="button" data-family-chip="volt" aria-pressed="false">VOLT-Serie <small>8</small></button>', text)
+        self.assertEqual(text.count('<option value="volt-K">'), 1)
+        self.assertRegex(text, r'<article class="card" data-id="K04" data-variant="K04" data-family="volt" data-line="volt-K" data-cat="handwaffen" ')
+        self.assertIn('<span>Handfeuerwaffe · Service</span>', text)
+        self.assertIn('Volt-04 Service', text)                                   # alter Name bleibt suchbar
+        self.assertEqual(text.count('<article class="card"'), len(weapons))               # Karten nur einmal, auch mit Serienansicht
+        series = text[text.index('data-view="serie" hidden'):]
+        self.assertLess(series.index('id="serie-basic"'), series.index('id="linie-basic-A"'))
+        self.assertLess(series.index('id="linie-basic-B"'), series.index('id="serie-volt"'))
+        self.assertIn('id="linie-volt-K" open><summary><span>K · Service</span>', series)
+        self.assertEqual({i['line_name'] for i in weapons}, {'A · Baseline', 'B · Long Reach', 'K · Service', 'L · Patrol', 'M · Ranger', 'N · Field'})
+        self.assertEqual(re.findall(r'data-ids="([^"]*)"', series), ['BA01 BA04', 'BB01', 'K01 K04', 'L01 L04', 'M01 M04', 'N01 N04'])
+        self.assertEqual([i['id'] for i in json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))['items']
+                          if i['kind'] == 'weapon'], [i['id'] for i in weapons])   # 3D blättert in der Reihenfolge der Seite
+
+    def test_extended_sheets_form_their_own_series(self):   # 0.61 Showcase
+        from formgen import ballon, geom, model, spec
+        from formgen.models.weapons.authored import AUTHORED
+        try:
+            snap = ballon.snapshot()
+        except ballon.BallonError as error:
+            self.skipTest(str(error))
+        for sid in ('EA04', 'EB04'):
+            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(AUTHORED[sid].author(snap)))), glb=False)
+        hand = {**weapon('BA04', 'A', 'Baseline'), 'type': {'num': '04', 'type_de': 'Handfeuerwaffe', 'type_en': 'Hand Cannon'}}
+        sheet(self.out, 'BA04', hand)
+        self.prepare()
+        weapons = {i['id']: i for i in site.collect(self.out) if i['kind'] == 'weapon'}
+        self.assertEqual([s for s in weapons if s.endswith('04')], ['BA04', 'EA04', 'EB04'])     # BASIC, dann EXTENDED
+        self.assertEqual({k: weapons['EB04'][k] for k in ('family', 'line', 'line_name', 'name', 'skin_id', 'type_num')},
+                         {'family': 'extended', 'line': 'extended-B', 'line_name': 'B · Plumb Line', 'name': 'Handfeuerwaffe · Plumb Line',
+                          'skin_id': 'titan', 'type_num': '04'})
+        self.assertEqual((weapons['EA04']['line_name'], weapons['EA04']['name']), ('A · Grundform', 'Handfeuerwaffe · Grundform'))
+        self.assertEqual(weapons['EB04']['nick'], 'Sledge Plumb Line')                              # Modellname bleibt suchbar
+        text = self.page('waffen.html')
+        self.assertIn('data-family-chip="extended" aria-pressed="false">EXTENDED-Serie <small>2</small>', text)
+        self.assertIn('<optgroup label="EXTENDED-Serie"><option value="extended-A">A · Grundform</option><option value="extended-B">B · Plumb Line</option>', text)
+        series = text[text.index('data-view="serie" hidden'):]
+        self.assertLess(series.index('id="serie-basic"'), series.index('id="serie-extended"'))
+        self.assertIn('id="linie-extended-B" open><summary><span>B · Plumb Line</span>', series)
+
+    def test_every_series_follows_one_naming_standard(self):   # Nutzer 29.11.2026: „alles auf einen Standard ziehen“
+        self.assertEqual([name for name, _ in sorted(site.FAMILIES.values(), key=lambda f: f[1])],
+                         ['BASIC-Serie', 'EXTENDED-Serie', 'VOLT-Serie', 'KIT-Serie'])
+        for name, _ in site.FAMILIES.values():
+            self.assertRegex(name, r'^[A-Z]+-Serie$')
+
+    def test_hidden_kit_model_is_neither_on_the_page_nor_in_the_release(self):   # 0.61: VA01 „kann praktisch weg“
+        sheet(self.out, 'VA01', {'format': 'cubeescape-design/weapon-spec', 'sheet': {'id': 'VA01'}}, glb=False)
+        self.prepare()
+        self.assertNotIn('VA01', [i['id'] for i in site.collect(self.out)])
+        self.assertNotIn('VA01', self.page('waffen.html'))
+        self.assertNotIn('VA01', release_assets._default_ids(self.out))
+        self.assertEqual(release_assets.package(self.out, self.path/'release')['models'], ['BA01', 'BB01', 'RA01'])
+        for spec in (self.out/'specs').glob('*.spec.json'):          # Rückfall ohne aktuelle Specs: VA01 bleibt trotzdem draußen
+            if spec.name != 'VA01.spec.json':
+                spec.unlink()
+        self.assertEqual(release_assets._default_ids(self.out), [])
+
     def test_main_zip_follows_the_pages_without_3d_data(self):
         self.prepare()
         result = release_assets.package(self.out, self.path/'release')

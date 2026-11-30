@@ -27,12 +27,11 @@ Schiene BRI-22, Feuerwahlhebel und Ladehebel-Form, Schraubenköpfe sowie die Hil
 
 IDs sind ewig. Die Blatt-ID folgt dem Schema `E<Linie><NN>` (Nutzerentscheid vom 23.11.2026), analog zu `BA01` und `RA01`:
 Linie A ist die Grundform, NN die EXTENDED-Nummer, spätere Linien folgen als `EB01` usw. Sie steht in `formgen/extended.py` ›
-`SHEETS` und in `META.sheet_id`. Vergeben ist bisher nur die ID; ein Blattweg über `formgen.pipeline` und die Aufnahme auf die
-Website folgen in einer eigenen Version.
+`SHEETS` und in `META.sheet_id`. Seit 0.61 „Showcase“ laufen alle Blätter (EA und die Linien EB–EN) als Kit-Modelle durch `formgen.pipeline` und stehen auf der
+Website ([Blätter](#blätter-061-showcase)).
 
-TRESTLE belegt EXTENDED-18. Sein vorhandenes Blatt `BT01` gehört zur registrierten Linie T.
-`extended.PIPELINE_SHEETS["e18"]` verweist auf dieses Blatt. Der AAA-Bau mit `tools/extended_render.py e18`
-verwendet denselben Kit-Datensatz wie der GLB-Export. Vesper, Heron, Cairn und Swift behalten ihre eigenen Blatt-IDs.
+EXTENDED-18 „Trestle“ lief seit 0.24 als Blatt `BT01` der Linie T; mit der Linie T ist es seit 0.61 gelöscht
+(Nutzer 29.11.2026, [Generator](generator.md#linie-t-stillgelegt-061)). Die Nummer e18 bleibt unvergeben.
 
 ## Werkzeuge
 
@@ -854,4 +853,23 @@ Nutzerentscheid 25.11.2026: EXTENDED bekommt wie BASIC eigene Formlinien, 12 St�
 
 - Bogen (nur Wurfarme), Schwert und Glefe (nur Front, an der Glefe dazu Leuchtstreifen) haben wenige Hebel. Ihre Linien unterscheiden
   sich vor allem in Länge und Skin.
-- Für die Linien gibt es keinen Blattweg und keine Website-Aufnahme, wie bei EA. Das ist eine Ausnahme von der Viewer-Regel nach Nutzerentscheid vom 25.11.2026 („Ja, Ausnahme“, [Entscheidungen](ENTSCHEIDUNGEN.md)); gesichtet wird über die Rasterskizze.
+- Bis 0.60 gab es für EA und die Linien keinen Blattweg und keine Website-Aufnahme (Ausnahme von der Viewer-Regel vom 25.11.2026). 0.61 hebt die Ausnahme auf (Nutzer-Ja 29.11.2026), siehe [Blätter](#blätter-061-showcase).
+
+## Blätter (0.61 „Showcase“)
+
+Jedes EXTENDED-Blatt ist ein Eintrag in `formgen/models/weapons/extended_sheets.py` und steht im Register `AUTHORED`
+(`formgen/models/weapons/authored.py`), wie Volt und VA01. `make` ist `extended_lines.vary` (dieselbe Form wie die Rasterskizze),
+`author` ist `extended_lines.author`, ergänzt um Nummer (`num` = EXTENDED-Nummer), Typ, Linie (`variant`), Kurzname (`nick`:
+Modellname, ab Linie B mit Linienname, etwa „Sledge Plumb Line“) und `source_id` (`EXTENDED-NN`). Der Skin des Blatts ist der Skin
+der Linie aus `data/extended_lines.toml` (A: standard). Die Quellangabe der Spec ist die Modelldatei; der Geometrie-Schlüssel ist der
+Hash des ganzen Autorenmodells, eine Änderung an Linie oder Generator baut also nur betroffene Blätter neu.
+
+```
+python -m formgen.pipeline --series EXTENDED            # alle 221 Blätter (EA01 … EN17)
+python -m formgen.pipeline --series EXTENDED-C          # eine Linie (EC01 … EC17)
+python -m formgen.pipeline EB04 EA12                    # einzelne Blätter
+```
+
+Der Standardlauf ohne Auswahl bleibt BASIC. 3D (GLB) für EXTENDED gibt es auf
+der Website noch nicht, wie bei Volt; AAA-Bilder weiter über `tools/extended_render.py`. Auf der Website bilden die Blätter die Serie
+„EXTENDED-Serie“ mit den Linien A–N ([Website](website.md#waffenseite)). Test: `tests/test_extended_sheets.py`.

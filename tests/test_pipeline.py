@@ -27,9 +27,55 @@ class RegisterTests(unittest.TestCase):
     def test_registered_variants_follow_rule_and_ids(self):
         entries = variants.load()
         sheets = variants.sheets(entries)
-        self.assertEqual(set(sheets), {f"B{letter}{num}" for letter in "ABCDEFGHJKLM" for num in variants.TYPES} | {"BT01", "BT02", "BT03", "BT04", "BT05", "BT06", "BT07", "BT08", "BT09", "BT10", "BT11", "BT12", "BT13"})
+        self.assertEqual(set(sheets), {f"B{letter}{num}" for letter in "ABCDEFGHJKLM" for num in variants.TYPES})
         self.assertIn("BA01", sheets); self.assertIn("BC17", sheets)
         self.assertEqual(variants.parse_sheet("BB07"), ("B", "07"))
+
+    def test_register_schema_2_migrates_losslessly_and_others_are_rejected(self):
+        # 0.61: Schema 3 (retired). Schema 2: aktive Linien unverändert, der alte T-Eintrag wird stillgelegt; Schema 3 mit retired lehnt ein Leser vor 0.61 wegen der Nummer ab.
+        fixture = Path(__file__).parent / "fixtures/variants-schema2.toml"
+        entries = variants.load(fixture)
+        self.assertEqual([v["letter"] for v in entries], ["A", "B"])
+        old = [v for v in variants.load(fixture, retired=True) if v["letter"] == "T"]   # Linie T wie bis 0.60 → stillgelegt
+        self.assertEqual(old, [{"letter": "T", "name": "Trestle", "since": "0.24", "retired": "0.61",
+                                "idea": variants.load(retired=True)[-1]["idea"]}])
+        self.assertFalse([s for s in variants.sheets(variants.load(fixture, retired=True)) if s.startswith("BT")])
+        with tempfile.TemporaryDirectory() as tmp:   # Neuanlage in einer Schema-2-Datei: T und Trestle bleiben vergeben
+            path = Path(tmp) / "variants.toml"
+            path.write_text(fixture.read_text())
+            with self.assertRaises(variants.VariantError):
+                variants.new("T", "Probe Line", "Probe", "0.61", path=path)
+        self.assertEqual(list(variants.sheets(entries))[:2], ["BA01", "BA02"])
+        self.assertEqual([s for s in variants.sheets(entries) if s.startswith("BB")], ["BB01", "BB02"])
+        self.assertEqual(variants.SCHEMA, 3)
+        self.assertIn("schema = 3\n", variants.REGISTRY.read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "variants.toml"
+            for text in ("schema = 1\n", "schema = 4\n",
+                         'schema = 2\n[[variants]]\nletter = "T"\nname = "Trestle"\nidea = "x"\nsince = "0.24"\nretired = "0.61"\n'):
+                path.write_text(text)
+                with self.subTest(text=text), self.assertRaises(variants.VariantError):
+                    variants.load(path)
+
+    def test_retired_line_t_keeps_letter_and_name_but_has_no_sheets(self):
+        # 0.61 (Nutzer 29.11.2026: „Die BT-Serie komplett entfernen“): Linie T stillgelegt, IDs bleiben vergeben.
+        retired = [v for v in variants.load(retired=True) if "retired" in v]
+        self.assertEqual([(v["letter"], v["name"], v["retired"]) for v in retired], [("T", "Trestle", "0.61")])
+        self.assertNotIn("T", {v["letter"] for v in variants.load()})
+        self.assertFalse([sid for sid in variants.sheets() if sid.startswith("BT")])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "variants.toml"
+            path.write_text(variants.REGISTRY.read_text())
+            for letter, name in (("T", "Probe Line"), ("Z", "Trestle")):
+                with self.subTest(letter=letter, name=name), self.assertRaises(variants.VariantError):
+                    variants.new(letter, name, "Probe", "0.61", path=path)
+            self.assertEqual(path.read_text(), variants.REGISTRY.read_text())
+        entry = dict(retired[0])
+        for extra in ({"types": ["01"]}, {"params": {"front": 1.1}}, {"retired": ""}):
+            with self.subTest(extra=extra), self.assertRaises(variants.VariantError):
+                variants.check([{**entry, **extra}])
+        with self.assertRaises(variants.VariantError):   # Architektur „trestle“ gibt es nicht mehr
+            variants.check([{"letter": "Z", "name": "Probe Line", "idea": "x", "since": "0.61", "params": {"architecture": "trestle"}}])
 
     def test_rule_rejects_bad_entries(self):
         bad = [dict(ENTRY, name="glass fang"), dict(ENTRY, name="Very Long Name Here"), dict(ENTRY, name="One Two Three Four"),
@@ -47,25 +93,6 @@ class RegisterTests(unittest.TestCase):
             variants.check([ENTRY, dict(ENTRY, name="Other")])         # Buchstabe doppelt
         with self.assertRaises(variants.VariantError):
             variants.check([dict(ENTRY, skin="neon")], {"standard"})
-
-    def test_architecture_cli_roundtrip_and_invalid_combinations(self):
-        from functools import partial
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "variants.toml"
-            path.write_text("schema = 2\n")
-            write_here = partial(variants.new, path=path)
-            args = ["new", "T", "Trestle", "Probe", "--types", "01", "--param", 'architecture="trestle"']
-            with mock.patch.object(variants, "new", write_here):
-                self.assertEqual(variants.main(args), 0)
-            entries = variants.load(path)
-            self.assertEqual(list(variants.sheets(entries)), ["BT01"])
-            self.assertEqual(entries[0]["params"], {"architecture": "trestle"})
-            variants.check([dict(entries[0], types=["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"])])
-            for values in ({"types": ["14"]}, {"types": ["01", "14"]},
-                           {"params": {"architecture": "unknown"}},
-                           {"params": {"architecture": "trestle", "front": 1.1}}):
-                with self.subTest(values=values), self.assertRaises(variants.VariantError):
-                    variants.check([dict(entries[0], **values)])
 
     def test_new_appends_and_rejects_without_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
