@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.66.0 Pennon
+
+- Die vier gewählten Schwerter bilden die Serie Volt-16. Der Serienbau erstellt K16 bis N16.
+
 ## 0.65.0 Ridgeline
 
 - Die vier gewählten Maschinengewehre bilden die Serie Volt-15. Der Serienbau erstellt K15 bis N15.
