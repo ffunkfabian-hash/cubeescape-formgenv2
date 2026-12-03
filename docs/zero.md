@@ -16,7 +16,7 @@ IDs sind ewig. Die Blatt-ID folgt dem Schema `Z<Linie><NN>` analog zu `EA01`: Li
 ist NN die laufende ZERO-Nummer und nicht die BASIC-Typnummer (ZA02 ist ein Automatikgewehr). `kanon.klasse` ordnet ZA01 und ZA02
 beide der Klasse Langwaffe zu, wie die Typen 01 und 02. Das Muster
 `extended.SHEET_PATTERN` nimmt seit 0.46 die Reihen E und Z an; die Kollisionsprüfung gegen Waffen-, Roboter- und EXTENDED-Blätter gilt
-weiter. Ein Linienregister, einen Blattweg über `formgen.pipeline` und die Website-Aufnahme hat ZERO noch nicht.
+weiter. Die drei Grundformen erscheinen als ZERO-Serie im Waffenkatalog. Der Serienbau läuft mit `python -m formgen.pipeline --series ZERO`.
 
 ## Werkzeuge
 
@@ -287,7 +287,7 @@ und `z03_reload_empty.mp4` (480p). Endstand als Rasteransicht: `…/0.49/belege/
 
 ## Grenzen
 
-- ZERO hat kein Linienregister, keinen Blattweg (`formgen.pipeline`) und keine Website-Aufnahme.
+- ZERO führt die drei Grundformen. Ein eigenständiges Register für weitere Linien steht aus.
 - Der Kanon-Messblock und `extended_lines.KEYS` umfassen weiter nur BASIC und EXTENDED.
 - [Stilprüfung](kanon-stilpruefung.md) durch ein zweites Modell (Opus, high): Runde 1 Nachbessern (Nr. 2, 4, 8), Runde 2 Freigabe. Offen
   mit Schwere niedrig: In der Schrägsicht von oben verdeckt der Bügel den Steg, das Kreuz liest sich dort als umgedrehtes „T“. Der Einzug

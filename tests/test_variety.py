@@ -223,8 +223,9 @@ class RegisterVarietyTests(unittest.TestCase):
         self.assertEqual([v["name"] for v in self.entries[:3]], ["Baseline", "Long Reach", "Close Quarters"])
         # 0.38: Skins der EXTENDED-Linien (titan … eisgrau) gehören zu data/extended_lines.toml; kein Skin ohne Linie, keine Linie ohne Skin
         # 0.52: dazu die Signature-Skins der Serie DaVinci (formgen.davinci.SKINS)
+        from formgen.models.weapons import swift_series
         from formgen import davinci, extended_lines
-        self.assertEqual({v["skin"] for v in self.entries} | {e["skin"] for e in extended_lines.load()} | set(davinci.SKINS.values()),
+        self.assertEqual({v["skin"] for v in self.entries} | {e["skin"] for e in extended_lines.load()} | set(davinci.SKINS.values()) | {s.skin for s in swift_series.SHEETS.values()},
                          set(variants._skins()), "alle Skins im Einsatz")
         self.assertLessEqual({v["skin"] for v in self.entries}, set(variants._skins()))
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.67.0 Swift
+
+- Die acht ausgewählten Automatikgewehre Spindle, Reed, Sundown, Tollgate, Wayfarer, Scrip, Switchyard und Kestrel bilden die Swift-Serie SA01–SH01. Serienbau, Konzeptblätter und 3D-Ansicht verwenden die gewählten Außenformen und Farben. Die vier Holzmodelle tragen ihre Maserung auch im GLB. Der gemeinsame Katalog enthält Volt-12 bis Volt-17, ZERO und DaVinci. Alle aktiven Waffen sind zusammen mit `--all-weapons` baubar. [Versionsbericht](docs/versions/0.67.md)
+
+## 0.66.0 Pennon
+
+- Die vier gewählten Schwerter bilden die Serie Volt-16. Der Serienbau erstellt K16 bis N16.
+
+## 0.65.0 Ridgeline
+
+- Die vier gewählten Maschinengewehre bilden die Serie Volt-15. Der Serienbau erstellt K15 bis N15.
+
+## 0.64.0 Headland
+
+- Die vier gewählten Raketenwerfer bilden die Serie Volt-14. Der Serienbau erstellt K14 bis N14.
+
+## 0.63.0 Crest
+
+- Die vier gewählten Granatwerfer sind als Volt-13 registriert. Der Serienbau erstellt K13 bis N13.
+
+## 0.62.0 Lucent
+
+- Die vier gewählten Spurgewehre bilden die Serie Volt-12. Der Serienbau erstellt K12 bis N12.
+
 ## 0.61.0 Showcase — EXTENDED als Blätter und Serie auf der Website, Linie T gelöscht, ein Namensstandard
 
 - EXTENDED EA01–EA17 und die Linien EB–EN (221 Blätter) laufen als Kit-Modelle durch `formgen.pipeline` (`formgen/models/weapons/extended_sheets.py`, Register `AUTHORED`); Form wie die Rasterskizze, Skin der Linie; Auswahl `--series EXTENDED` oder `--series EXTENDED-<Linie>`.

@@ -61,7 +61,7 @@ def split_normals(vertices, faces, sharp_deg=SHARP_DEG, soft=()):
     return v[f.ravel()[first]], normals[first], inverse.reshape(-1, 3)
 
 
-def build(document, skin: str) -> bytes:
+def build(document, skin: str, *, shell_texture=None) -> bytes:
     roles = sorted({p['role'] for p in document['parts']})
     material = {r: i for i, r in enumerate(roles)}
     blob, views, accessors, meshes, nodes = bytearray(), [], [], [], []
@@ -90,6 +90,10 @@ def build(document, skin: str) -> bytes:
         prim = dict(attributes=dict(POSITION=add(to_gltf(v).astype('<f4'), 5126, 'VEC3', 34962),
                                     NORMAL=add(to_gltf(n).astype('<f4'), 5126, 'VEC3', 34962)),
                     indices=add(t.astype('<u4').ravel(), 5125, 'SCALAR', 34963), material=material[part['role']])
+        if shell_texture and part['role'] == 'shell':
+            from .. import wood
+            uv = np.column_stack(wood.coordinates(v)).astype('<f4')
+            prim['attributes']['TEXCOORD_0'] = add(uv, 5126, 'VEC2', 34962)
         meshes.append(dict(name=part['id'], primitives=[prim]))
         nodes.append(dict(name=part['id'], mesh=len(meshes) - 1,
                           extras=dict(basic_part=part['id'], basic_assembly=part['assembly'], basic_group=family[part['assembly']], basic_label=part.get('label', part['id']),
@@ -105,6 +109,17 @@ def build(document, skin: str) -> bytes:
     nodes.append(dict(name=document['info']['id'], children=children, extras=dict(basic_model=document['info']['id'], units='m', skin=skin)))
     gltf = dict(asset=dict(version='2.0', generator='formgen.robot.glb'), scene=0, scenes=[dict(nodes=[len(nodes) - 1])], nodes=nodes, meshes=meshes,
                 materials=materials(skin, roles), accessors=accessors, bufferViews=views, buffers=[dict(byteLength=len(blob))])
+    if shell_texture:
+        blob.extend(bytes(-len(blob) % 4))
+        image_view = len(views)
+        views.append(dict(buffer=0, byteOffset=len(blob), byteLength=len(shell_texture)))
+        blob.extend(shell_texture)
+        gltf['buffers'][0]['byteLength'] = len(blob)
+        gltf['images'] = [dict(name='Swift-Furnier', mimeType='image/png', bufferView=image_view)]
+        gltf['textures'] = [dict(source=0)]
+        shell = gltf['materials'][material['shell']]
+        shell['extras'] = {'formgenWood': True}
+        shell['pbrMetallicRoughness'].update(baseColorFactor=[1, 1, 1, 1], baseColorTexture={'index': 0})
     head = json.dumps(gltf, separators=(',', ':'), ensure_ascii=False).encode()
     head += b' ' * (-len(head) % 4)
     while len(blob) % 4:

@@ -11,15 +11,15 @@ Einstieg ist `out/index.html`, offline per `file://`, ohne node, ohne Netz, ohne
 | `web/` | CSS, Skripte, `catalog.js`, Three.js und Lizenz |
 | `models3d/<ID>.js` | GLB als Base64, je Blatt per `<script>` nachgeladen |
 
-Es erscheinen nur Blätter mit Vorschau und Spec-Format `formgenv2/weapon-sheet-spec` oder `formgenv2/robot-sheet-spec`. R01, R02, W01, KG02, VS02 und seit 0.61 das Kit-Modell VA01 (`site.HIDDEN`, Nutzer 29.11.2026) fehlen bewusst, auch im Release-Zip; die Blätter selbst bleiben unverändert. Neuere Spec-Versionen brechen den Bau ab.
+Die Website benötigt je Blatt eine Vorschau und die zugehörige Spec. BASIC nutzt `formgenv2/weapon-sheet-spec`, registrierte Autorenwaffen nutzen `cubeescape-design/weapon-spec` und Roboter nutzen `formgenv2/robot-sheet-spec`. R01, R02, W01, KG02, VS02 und seit 0.61 das Kit-Modell VA01 (`site.HIDDEN`, Nutzer 29.11.2026) fehlen bewusst, auch im Release-Zip; die Blätter selbst bleiben unverändert. Neuere Spec-Versionen brechen den Bau ab.
 
 ## Waffenseite
 
 Fünf Kategorien nach Einsatz, je Kategorie die Waffenarten als aufklappbare Abschnitte (`CATEGORIES` in `site.py`, Schlüssel = BASIC-Typnummer):
 Gewehre (01, 02, 03, 09), Handwaffen (04, 05, 06), Energiewaffen (10, 11, 12), Schwere Waffen (08, 13, 14, 15), Bogen und Nahkampf (07, 16, 17).
-Ein Volt-Blatt steht bei der Waffenart seiner Nummer (Volt-04 = Handfeuerwaffe). In einer Waffenart folgen BASIC-Serie, EXTENDED-Serie (0.61, Linie A–N aus der Blatt-ID, Farbpunkte des Linienskins), VOLT-Serie und KIT-Serie (`FAMILIES`), darin die Linien nach Kennbuchstabe; die Volt-Linie ist der Kennbuchstabe der Blatt-ID (K–N).
+Ein Volt-Blatt steht bei der Waffenart seiner Nummer (Volt-04 = Handfeuerwaffe). In einer Waffenart folgen BASIC-Serie, EXTENDED-Serie (0.61, Linie A–N aus der Blatt-ID, Farbpunkte des Linienskins), VOLT-, SWIFT-, ZERO-, DAVINCI- und KIT-Serie (`FAMILIES`), darin die Linien nach Kennbuchstabe; die Volt-Linie ist der Kennbuchstabe der Blatt-ID (K–N).
 Ein Standard für alle Serien (0.61, Nutzer 29.11.2026): Serie „<NAME>-Serie“, Linie „<Buchstabe> · <Name>“ (A · Baseline, B · Plumb Line, K · Service), Karte und 3D-Titel „Waffentyp · Linie“ (EB04 = „Handfeuerwaffe · Plumb Line“, K04 = „Handfeuerwaffe · Service“). Modell- und Blattnamen aus den Modelldaten („Sledge Plumb Line“, „Volt-04 Service“) bleiben auf dem Blatt und in der Suche. Test `test_every_series_follows_one_naming_standard`.
-Zweite Ordnung „Nach Serie“: je Serie (BASIC-Serie, EXTENDED-Serie, VOLT-Serie, KIT-Serie) die Linien als aufklappbare Abschnitte, darin die Blätter in der Reihenfolge der Waffenarten. Jede Karte steht nur einmal im HTML (in der Waffenartansicht); die Raster der Serienansicht tragen die Reihenfolge in `data-ids`, `site.js` hängt die Karten beim Umschalten um. Ohne Skript bleibt die Waffenartansicht.
+Zweite Ordnung „Nach Serie“: je Serie (BASIC-Serie, EXTENDED-Serie, VOLT-Serie, SWIFT-Serie, ZERO-Serie, DAVINCI-Serie, KIT-Serie) die Linien als aufklappbare Abschnitte, darin die Blätter in der Reihenfolge der Waffenarten. Jede Karte steht nur einmal im HTML (in der Waffenartansicht); die Raster der Serienansicht tragen die Reihenfolge in `data-ids`, `site.js` hängt die Karten beim Umschalten um. Ohne Skript bleibt die Waffenartansicht.
 Links eine Inhaltsleiste mit Zählern; Knöpfe für Ansicht, Kategorie und Serie, dazu Linie und Suchtext (findet auch Waffenart und Serie); Zähler und leere Abschnitte ziehen mit. Der Stand steht in der Adresse (`waffen.html#ansicht=serie&kat=handwaffen&serie=volt&linie=volt-K&q=…`). Die 3D-Seite blättert in der Reihenfolge der Waffenartansicht.
 
 ## Bau

@@ -135,7 +135,8 @@ def header(document, kind):
 
 def line_skin(document) -> str | None:
     """Haupt-Skin der Variante; Blätter ohne Variantenlinie (Importe, Visiere) haben keinen."""
-    return ((document.get('generator') or {}).get('variant') or {}).get('skin')
+    return (((document.get('generator') or {}).get('variant') or {}).get('skin')
+            or document.get('info', {}).get('signature_skin'))
 
 
 def sheet_skins(document) -> tuple[str, ...]:
@@ -154,7 +155,8 @@ def materials_html(document):
     with (Path(__file__).resolve().parents[1] / 'skins.toml').open('rb') as stream:
         catalogue = tomllib.load(stream)
     roles = catalogue['roles']
-    skin = catalogue['skins'].get(document.get('info', {}).get('skin'), {})    # nur Roboter tragen info.skin
+    info = document.get('info', {})
+    skin = catalogue['skins'].get(info.get('signature_skin') or info.get('skin'), {})
     used = {}
     for part in document.get('parts', []):
         role = part.get('role', 'shell')
