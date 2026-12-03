@@ -154,6 +154,27 @@ class BuiltGlbSkinTests(unittest.TestCase):
                     for got, want in zip(material["pbrMetallicRoughness"]["baseColorFactor"], asset.linear_rgb(color)):
                         self.assertAlmostEqual(got, want, places=4, msg=f"{sid} {material['name']}")
                     checked += 1
+        # Ein Serienbau kann ausschließlich Autorenkits in denselben Asset-Index schreiben.
+        from formgen import kit_asset
+        palette = raster.palette()
+        for sid, sheet in kit_asset.SHEETS.items():
+            path = OUT / f"assets/{sid}.glb"
+            if not path.is_file():
+                continue
+            doc = asset.glb_json(path)
+            skin = palette["skins"][sheet.skin]
+            for material in doc["materials"]:
+                role = material["name"]
+                color = skin.get("roles", {}).get(role, palette["roles"][role]["color"])
+                pbr = material["pbrMetallicRoughness"]
+                if role == "shell" and skin.get("wood_grain"):
+                    self.assertIn("baseColorTexture", pbr, sid)
+                    self.assertTrue(doc["images"], sid)
+                    self.assertEqual(pbr["baseColorFactor"], [1, 1, 1, 1], sid)
+                else:
+                    for got, want in zip(pbr["baseColorFactor"], asset.linear_rgb(color)):
+                        self.assertAlmostEqual(got, want, places=4, msg=f"{sid} {role}")
+                checked += 1
         self.assertGreater(checked, 0)
 
 
