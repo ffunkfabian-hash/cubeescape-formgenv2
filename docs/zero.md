@@ -16,7 +16,7 @@ IDs sind ewig. Die Blatt-ID folgt dem Schema `Z<Linie><NN>` analog zu `EA01`: Li
 ist NN die laufende ZERO-Nummer und nicht die BASIC-Typnummer (ZA02 ist ein Automatikgewehr). `kanon.klasse` ordnet ZA01 und ZA02
 beide der Klasse Langwaffe zu, wie die Typen 01 und 02. Das Muster
 `extended.SHEET_PATTERN` nimmt seit 0.46 die Reihen E und Z an; die Kollisionsprüfung gegen Waffen-, Roboter- und EXTENDED-Blätter gilt
-weiter. Ein Linienregister, einen Blattweg über `formgen.pipeline` und die Website-Aufnahme hat ZERO noch nicht.
+weiter. Die drei Grundformen erscheinen als ZERO-Serie im Waffenkatalog. Der Serienbau läuft mit `python -m formgen.pipeline --series ZERO`.
 
 ## Werkzeuge
 

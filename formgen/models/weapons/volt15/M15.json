@@ -1,0 +1,226 @@
+{
+  "INFO": {
+    "id": "M15",
+    "kind": "weapon",
+    "name_de": "Volt-15 Ranger",
+    "name_en": "Volt-15 Ranger",
+    "summary": "Statische Formstudie Volt-15 Ranger",
+    "provenance": {
+      "kind": "Annahme",
+      "source": "Eigene Silhouetten im Kit-Vokabular der Spielfamilie BA15 und EA15."
+    },
+    "facts": [
+      [
+        "Serie",
+        "Volt-15"
+      ],
+      [
+        "Formvariante",
+        "Ranger"
+      ],
+      [
+        "Typ",
+        "Maschinengewehr"
+      ]
+    ],
+    "source_id": "M15",
+    "num": "15",
+    "variant": "M",
+    "type": "machine_gun",
+    "type_de": "Maschinengewehr",
+    "nick": "Volt-15 Ranger"
+  },
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "support",
+      "de": "Stützbereich",
+      "en": "Support"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    },
+    {
+      "id": "mechanism",
+      "de": "Bewegliche Mechanik",
+      "en": "Moving mechanism"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "part": "grip",
+      "note": "Haupthand, auf der Griffachse"
+    },
+    "Socket_SupportHand": {
+      "at": [
+        344.6666666666667,
+        73.0,
+        0
+      ],
+      "part": "pad",
+      "note": "Griffpolster unter dem Laufmantel"
+    },
+    "Socket_Muzzle": {
+      "at": [
+        694,
+        106,
+        0
+      ],
+      "part": "face",
+      "note": "Stirn der Mündungskrone auf der Laufachse"
+    },
+    "Socket_FeedCover": {
+      "at": [
+        25,
+        136,
+        0
+      ],
+      "part": "feed_cover",
+      "note": "Griffpunkt zum Öffnen"
+    },
+    "Socket_AmmoBox": {
+      "at": [
+        148,
+        10,
+        0
+      ],
+      "part": "ammo_box",
+      "note": "Markierung am äußeren Speichermodul"
+    },
+    "Socket_Charge": {
+      "at": [
+        -110,
+        110,
+        26.0
+      ],
+      "part": "charging_handle",
+      "note": "Markierung auf der Gehäuseseite"
+    },
+    "Socket_Sight": {
+      "at": [
+        -25,
+        172.0,
+        0
+      ],
+      "part": "sight_body"
+    },
+    "Socket_Reticle": {
+      "at": [
+        14.4,
+        172.0,
+        0
+      ],
+      "part": "sight_glass"
+    },
+    "Socket_Eye": {
+      "at": [
+        -75.6,
+        172.0,
+        0
+      ],
+      "part": "sight_frame",
+      "sight_type": "reflex",
+      "std": true,
+      "note": "Augenpunkt beim Zielen (Visier-Standard: 90 mm hinter dem Glas)"
+    }
+  },
+  "PARTS": [
+    {"id": "rail", "de": "Schiene", "asm": "receiver", "shape": "box", "mat": "anodized", "bevel": 1.5, "f0": -30, "f1": 60, "u0": 137.5, "u1": 146, "w": 22, "parent_part": "feed_cover", "cuts": [{"shape": "box", "f0": -24, "f1": -18, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": -12, "f1": -6, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": 0, "f1": 6, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": 12, "f1": 18, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": 24, "f1": 30, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": 36, "f1": 42, "u0": 142, "u1": 147, "w": 30, "x": 0.0}, {"shape": "box", "f0": 48, "f1": 54, "u0": 142, "u1": 147, "w": 30, "x": 0.0}], "name_en": "Top rail", "func": "Schiene", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_mount", "de": "Visier-Klemmfuß", "asm": "sight", "shape": "multi", "mat": "sight_anod", "bevel": 1.5, "items": [{"shape": "box", "f0": -26, "f1": 20.0, "u0": 146.5, "u1": 149.5, "w": 23}, {"shape": "box", "f0": -24, "f1": 18.0, "u0": 149, "u1": 152, "w": 18}], "parent_part": "feed_cover", "name_en": "Sight mount", "func": "Visier-Klemmfuß", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_clamp", "de": "Klemmhebel", "asm": "sight", "shape": "prof", "mat": "accent", "bevel": 0.8, "parent_part": "sight_mount", "pts": [[-14.0, 146.8], [6.0, 146.8], [8.0, 149.2], [-14.0, 149.6]], "w": 1.8, "x": 12.4, "name_en": "Clamp lever", "func": "Klemmhebel", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_body", "de": "Visiergehäuse", "asm": "sight", "shape": "prof", "mat": "sight_anod", "bevel": 1.5, "pts": [[-25, 151.5], [4.0, 151.5], [4.0, 155.5], [-8.0, 155.5], [-12.0, 158], [-25, 158]], "w": 16, "parent_part": "sight_mount", "name_en": "Sight housing", "func": "Visiergehäuse", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_base", "de": "Haubensockel", "asm": "sight", "shape": "prof", "mat": "sight_anod", "bevel": 0.8, "parent_part": "sight_mount", "pts": [[3.0, 151.5], [20.6, 151.5], [20.6, 158.6], [7.0, 158.6]], "w": 21.325483399593907, "name_en": "Hood base", "func": "Haubensockel", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_knob_w", "de": "Seitenverstellung", "asm": "sight", "shape": "cyl", "mat": "trim", "bevel": 0.8, "axis": "x", "c": [-2.0, 153.8], "a0": -7.5, "a1": -10, "r": 2.4, "parent_part": "sight_mount", "segs": 16, "name_en": "Windage knob", "func": "Seitenverstellung", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_battery", "de": "Batteriedeckel", "asm": "sight", "shape": "cyl", "mat": "sight_anod", "bevel": 0.8, "axis": "x", "c": [-2.0, 153.8], "a0": 7.5, "a1": 10, "r": 3.2, "parent_part": "sight_mount", "segs": 16, "name_en": "Battery cap", "func": "Batteriedeckel", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_emitter", "de": "Emitter", "asm": "sight", "shape": "box", "mat": "energy", "bevel": 0.3, "f0": -10.5, "f1": -8.5, "u0": 155.6, "u1": 157.4, "w": 6, "parent_part": "sight_mount", "name_en": "Reticle emitter", "func": "Emitter", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_frame", "de": "Haube", "asm": "sight", "shape": "xprof", "mat": "sight_anod", "bevel": 0, "f0": 8, "f1": 20, "cu": 172.0, "pts": [[18.6, -6.6627416997969515], [18.6, 6.6627416997969515], [10.662741699796953, 14.6], [-10.662741699796953, 14.6], [-18.6, 6.6627416997969515], [-18.6, -6.6627416997969515], [-10.662741699796953, -14.6], [10.662741699796953, -14.6]], "cuts": [{"shape": "xprof", "f0": 7, "f1": 21, "cu": 172.0, "pts": [[17.0, -6.0], [17.0, 6.0], [10.0, 13.0], [-10.0, 13.0], [-17.0, 6.0], [-17.0, -6.0], [-10.0, -13.0], [10.0, -13.0]]}], "parent_part": "sight_mount", "name_en": "Sight hood", "func": "Haube", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_frame_trim", "de": "Stirnkante", "asm": "sight", "shape": "xprof", "mat": "trim", "bevel": 0, "f0": 19.6, "f1": 20.6, "cu": 172.0, "pts": [[18.6, -6.6627416997969515], [18.6, 6.6627416997969515], [10.662741699796953, 14.6], [-10.662741699796953, 14.6], [-18.6, 6.6627416997969515], [-18.6, -6.6627416997969515], [-10.662741699796953, -14.6], [10.662741699796953, -14.6]], "cuts": [{"shape": "xprof", "f0": 18.6, "f1": 21.6, "cu": 172.0, "pts": [[17.0, -6.0], [17.0, 6.0], [10.0, 13.0], [-10.0, 13.0], [-17.0, 6.0], [-17.0, -6.0], [-10.0, -13.0], [10.0, -13.0]]}], "parent_part": "sight_mount", "name_en": "Hood trim", "func": "Stirnkante", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_facet_0", "de": "Fasenfläche", "asm": "sight", "shape": "xprof", "mat": "trim", "bevel": 0, "f0": 9.5, "f1": 20.4, "cu": 172.0, "pts": [[17.892893218813455, 7.228427124746189], [11.228427124746192, 13.892893218813452], [11.617335854398792, 14.281801948466052], [18.281801948466057, 7.617335854398791]], "cuts": [], "parent_part": "sight_mount", "name_en": "Chamfer facet", "func": "Fasenfläche", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_facet_1", "de": "Fasenfläche", "asm": "sight", "shape": "xprof", "mat": "trim", "bevel": 0, "f0": 9.5, "f1": 20.4, "cu": 172.0, "pts": [[-17.892893218813455, 7.228427124746189], [-11.228427124746192, 13.892893218813452], [-11.617335854398792, 14.281801948466052], [-18.281801948466057, 7.617335854398791]], "cuts": [], "parent_part": "sight_mount", "name_en": "Chamfer facet", "func": "Fasenfläche", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_facet_2", "de": "Fasenfläche", "asm": "sight", "shape": "xprof", "mat": "trim", "bevel": 0, "f0": 9.5, "f1": 20.4, "cu": 172.0, "pts": [[17.892893218813455, -7.228427124746189], [11.228427124746192, -13.892893218813452], [11.617335854398792, -14.281801948466052], [18.281801948466057, -7.617335854398791]], "cuts": [], "parent_part": "sight_mount", "name_en": "Chamfer facet", "func": "Fasenfläche", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_facet_3", "de": "Fasenfläche", "asm": "sight", "shape": "xprof", "mat": "trim", "bevel": 0, "f0": 9.5, "f1": 20.4, "cu": 172.0, "pts": [[-17.892893218813455, -7.228427124746189], [-11.228427124746192, -13.892893218813452], [-11.617335854398792, -14.281801948466052], [-18.281801948466057, -7.617335854398791]], "cuts": [], "parent_part": "sight_mount", "name_en": "Chamfer facet", "func": "Fasenfläche", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_glass", "de": "Visierglas", "asm": "sight", "shape": "xprof", "mat": "glass_scope", "bevel": 0, "f0": 14, "f1": 14.8, "cu": 172.0, "pts": [[17.0, -6.0], [17.0, 6.0], [10.0, 13.0], [-10.0, 13.0], [-17.0, 6.0], [-17.0, -6.0], [-10.0, -13.0], [10.0, -13.0]], "cuts": [], "parent_part": "sight_mount", "name_en": "Sight glass", "func": "Visierglas", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "sight_reticle", "de": "Absehen Ring mit Punkt", "asm": "sight", "shape": "multi", "mat": "reticle_cyan", "bevel": 0, "parent_part": "sight_mount", "drawn": {"kind": "ring_dot", "share_h": 0.032, "dist_mm": 89.6}, "items": [{"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[1.046992357201749, 0.0], [1.2375449662124673, 0.0], [1.2269575974703766, 0.16153203214080575], [1.038035192445327, 0.1366599256690404]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[1.038035192445327, 0.1366599256690404], [1.2269575974703766, 0.16153203214080575], [1.1953766440586546, 0.3203002064265421], [1.0113169577484387, 0.270981562120594]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[1.0113169577484387, 0.270981562120594], [1.1953766440586546, 0.3203002064265421], [1.1433424648460704, 0.4735879553763261], [0.967294809514442, 0.4006666289139814]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.967294809514442, 0.4006666289139814], [1.1433424648460704, 0.4735879553763261], [1.0717453790655516, 0.6187724831062336], [0.9067219789048659, 0.5234961786008744]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.9067219789048659, 0.5234961786008744], [1.0717453790655516, 0.6187724831062336], [0.9818104327052647, 0.7533696420940506], [0.8306348838454016, 0.6373685635313456]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.8306348838454016, 0.6373685635313456], [0.9818104327052647, 0.7533696420940506], [0.8750764376321125, 0.8750764376321124], [0.7403353956278448, 0.7403353956278447]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.7403353956278448, 0.7403353956278447], [0.8750764376321125, 0.8750764376321124], [0.7533696420940506, 0.9818104327052647], [0.6373685635313456, 0.8306348838454016]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.6373685635313456, 0.8306348838454016], [0.7533696420940506, 0.9818104327052647], [0.6187724831062338, 1.0717453790655516], [0.5234961786008746, 0.9067219789048658]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.5234961786008746, 0.9067219789048658], [0.6187724831062338, 1.0717453790655516], [0.47358795537632614, 1.1433424648460704], [0.40066662891398147, 0.967294809514442]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.40066662891398147, 0.967294809514442], [0.47358795537632614, 1.1433424648460704], [0.3203002064265421, 1.1953766440586546], [0.270981562120594, 1.0113169577484387]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.270981562120594, 1.0113169577484387], [0.3203002064265421, 1.1953766440586546], [0.16153203214080591, 1.2269575974703766], [0.13665992566904053, 1.038035192445327]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.13665992566904053, 1.038035192445327], [0.16153203214080591, 1.2269575974703766], [7.577777408365088e-17, 1.2375449662124673], [6.410979194894321e-17, 1.046992357201749]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[6.410979194894321e-17, 1.046992357201749], [7.577777408365088e-17, 1.2375449662124673], [-0.16153203214080578, 1.2269575974703766], [-0.13665992566904042, 1.038035192445327]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.13665992566904042, 1.038035192445327], [-0.16153203214080578, 1.2269575974703766], [-0.32030020642654194, 1.1953766440586546], [-0.2709815621205939, 1.0113169577484387]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.2709815621205939, 1.0113169577484387], [-0.32030020642654194, 1.1953766440586546], [-0.4735879553763257, 1.1433424648460706], [-0.40066662891398114, 0.9672948095144421]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.40066662891398114, 0.9672948095144421], [-0.4735879553763257, 1.1433424648460706], [-0.6187724831062335, 1.0717453790655516], [-0.5234961786008743, 0.9067219789048659]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.5234961786008743, 0.9067219789048659], [-0.6187724831062335, 1.0717453790655516], [-0.7533696420940506, 0.9818104327052647], [-0.6373685635313456, 0.8306348838454016]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.6373685635313456, 0.8306348838454016], [-0.7533696420940506, 0.9818104327052647], [-0.8750764376321124, 0.8750764376321125], [-0.7403353956278447, 0.7403353956278448]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.7403353956278447, 0.7403353956278448], [-0.8750764376321124, 0.8750764376321125], [-0.9818104327052646, 0.7533696420940508], [-0.8306348838454015, 0.6373685635313459]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.8306348838454015, 0.6373685635313459], [-0.9818104327052646, 0.7533696420940508], [-1.0717453790655516, 0.6187724831062336], [-0.9067219789048659, 0.5234961786008744]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.9067219789048659, 0.5234961786008744], [-1.0717453790655516, 0.6187724831062336], [-1.1433424648460704, 0.4735879553763262], [-0.967294809514442, 0.4006666289139815]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.967294809514442, 0.4006666289139815], [-1.1433424648460704, 0.4735879553763262], [-1.1953766440586544, 0.32030020642654244], [-1.0113169577484387, 0.27098156212059427]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.0113169577484387, 0.27098156212059427], [-1.1953766440586544, 0.32030020642654244], [-1.2269575974703766, 0.16153203214080625], [-1.038035192445327, 0.1366599256690408]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.038035192445327, 0.1366599256690408], [-1.2269575974703766, 0.16153203214080625], [-1.2375449662124673, 1.5155554816730176e-16], [-1.046992357201749, 1.2821958389788641e-16]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.046992357201749, 1.2821958389788641e-16], [-1.2375449662124673, 1.5155554816730176e-16], [-1.2269575974703766, -0.16153203214080597], [-1.038035192445327, -0.1366599256690406]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.038035192445327, -0.1366599256690406], [-1.2269575974703766, -0.16153203214080597], [-1.1953766440586546, -0.32030020642654217], [-1.0113169577484387, -0.27098156212059404]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.0113169577484387, -0.27098156212059404], [-1.1953766440586546, -0.32030020642654217], [-1.1433424648460706, -0.4735879553763259], [-0.9672948095144421, -0.4006666289139813]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.9672948095144421, -0.4006666289139813], [-1.1433424648460706, -0.4735879553763259], [-1.0717453790655518, -0.6187724831062335], [-0.906721978904866, -0.5234961786008743]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.906721978904866, -0.5234961786008743], [-1.0717453790655518, -0.6187724831062335], [-0.9818104327052647, -0.7533696420940506], [-0.8306348838454016, -0.6373685635313456]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.8306348838454016, -0.6373685635313456], [-0.9818104327052647, -0.7533696420940506], [-0.875076437632113, -0.875076437632112], [-0.7403353956278451, -0.7403353956278443]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.7403353956278451, -0.7403353956278443], [-0.875076437632113, -0.875076437632112], [-0.7533696420940508, -0.9818104327052645], [-0.6373685635313459, -0.8306348838454014]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.6373685635313459, -0.8306348838454014], [-0.7533696420940508, -0.9818104327052645], [-0.6187724831062342, -1.0717453790655511], [-0.5234961786008749, -0.9067219789048656]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.5234961786008749, -0.9067219789048656], [-0.6187724831062342, -1.0717453790655511], [-0.4735879553763257, -1.1433424648460706], [-0.40066662891398114, -0.9672948095144421]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.40066662891398114, -0.9672948095144421], [-0.4735879553763257, -1.1433424648460706], [-0.32030020642654194, -1.1953766440586546], [-0.2709815621205939, -1.0113169577484387]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.2709815621205939, -1.0113169577484387], [-0.32030020642654194, -1.1953766440586546], [-0.1615320321408058, -1.2269575974703766], [-0.13665992566904045, -1.038035192445327]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-0.13665992566904045, -1.038035192445327], [-0.1615320321408058, -1.2269575974703766], [-2.273333222509526e-16, -1.2375449662124673], [-1.923293758468296e-16, -1.046992357201749]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[-1.923293758468296e-16, -1.046992357201749], [-2.273333222509526e-16, -1.2375449662124673], [0.16153203214080536, -1.2269575974703766], [0.13665992566904006, -1.038035192445327]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.13665992566904006, -1.038035192445327], [0.16153203214080536, -1.2269575974703766], [0.32030020642654156, -1.1953766440586548], [0.2709815621205935, -1.0113169577484389]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.2709815621205935, -1.0113169577484389], [0.32030020642654156, -1.1953766440586548], [0.4735879553763253, -1.1433424648460708], [0.4006666289139808, -0.9672948095144422]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.4006666289139808, -0.9672948095144422], [0.4735879553763253, -1.1433424648460708], [0.6187724831062338, -1.0717453790655516], [0.5234961786008746, -0.9067219789048658]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.5234961786008746, -0.9067219789048658], [0.6187724831062338, -1.0717453790655516], [0.7533696420940496, -0.9818104327052655], [0.6373685635313449, -0.8306348838454022]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.6373685635313449, -0.8306348838454022], [0.7533696420940496, -0.9818104327052655], [0.8750764376321123, -0.8750764376321127], [0.7403353956278446, -0.7403353956278449]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.7403353956278446, -0.7403353956278449], [0.8750764376321123, -0.8750764376321127], [0.9818104327052645, -0.7533696420940508], [0.8306348838454014, -0.6373685635313459]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.8306348838454014, -0.6373685635313459], [0.9818104327052645, -0.7533696420940508], [1.0717453790655511, -0.6187724831062342], [0.9067219789048656, -0.5234961786008749]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.9067219789048656, -0.5234961786008749], [1.0717453790655511, -0.6187724831062342], [1.1433424648460706, -0.4735879553763258], [0.9672948095144421, -0.4006666289139812]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.9672948095144421, -0.4006666289139812], [1.1433424648460706, -0.4735879553763258], [1.1953766440586544, -0.3203002064265431], [1.0113169577484384, -0.2709815621205948]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[1.0113169577484384, -0.2709815621205948], [1.1953766440586544, -0.3203002064265431], [1.2269575974703766, -0.1615320321408059], [1.038035192445327, -0.1366599256690405]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[1.038035192445327, -0.1366599256690405], [1.2269575974703766, -0.1615320321408059], [1.2375449662124673, -3.031110963346035e-16], [1.046992357201749, -2.5643916779577283e-16]]}, {"shape": "xprof", "f0": 13.95, "f1": 14, "cu": 172.0, "pts": [[0.27640598230126173, 0.0], [0.26287771061057785, 0.0854141458779908], [0.22361713702862168, 0.162467360042096], [0.162467360042096, 0.22361713702862168], [0.08541414587799082, 0.26287771061057785], [1.6924985074521007e-17, 0.27640598230126173], [-0.08541414587799079, 0.26287771061057785], [-0.16246736004209597, 0.22361713702862168], [-0.22361713702862165, 0.16246736004209603], [-0.26287771061057785, 0.08541414587799084], [-0.27640598230126173, 3.3849970149042015e-17], [-0.26287771061057785, -0.08541414587799077], [-0.22361713702862168, -0.16246736004209597], [-0.16246736004209603, -0.22361713702862165], [-0.08541414587799086, -0.26287771061057785], [-5.077495522356302e-17, -0.27640598230126173], [0.08541414587799076, -0.26287771061057785], [0.16246736004209594, -0.2236171370286217], [0.22361713702862165, -0.16246736004209605], [0.26287771061057785, -0.08541414587799089]]}], "name_en": "Reticle Ring and dot", "func": "Absehen Ring mit Punkt", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "grip", "de": "Pistolengriff", "asm": "grip_controls", "shape": "prof", "mat": "rubber", "bevel": 6.5, "pts": [[-9.282032302755091, 43], [-19.784609690826528, 12], [-31.8948822334847, -22], [-35.93335800641838, -52], [-42.14874831559185, -64], [-41.82824023990308, -74], [-32.364138624765324, -76], [-4.364138624765324, -76], [4.2435565298214115, -70], [1.923048454132637, -60], [7.602540378443866, -50], [6.282032302755091, -40], [12.961524227066318, -30], [11.641016151377546, -20], [18.856406460551018, -8], [24.287187078897965, 16], [31.71796769724491, 43]], "w": 30, "name_en": "Pistol grip", "func": "Pistolengriff", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "trigger", "de": "Abzug", "asm": "grip_controls", "shape": "prof", "mat": "metal", "bevel": 0.8, "pts": [[42.71796769724491, 43], [48.71796769724491, 43], [50.71796769724491, 24], [47.71796769724491, 13], [43.71796769724491, 14], [45.71796769724491, 25]], "w": 7, "name_en": "Trigger", "func": "Abzug", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "trigger_guard", "de": "Abzugsbügel", "asm": "grip_controls", "shape": "prof", "mat": "anodized", "bevel": 1.5, "pts": [[17, 6], [82.71796769724492, 6], [82.71796769724492, 43], [75.71796769724492, 43], [75.71796769724492, 13], [17, 13]], "w": 12, "name_en": "Trigger guard", "func": "Abzugsbügel", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "grip_cap", "de": "Griffboden", "asm": "grip_controls", "shape": "prof", "mat": "anodized", "bevel": 1.5, "pts": [[-42.56029104747196, -73], [4.4397089525280435, -73], [0.8320137979413076, -79], [-42.16798620205869, -79]], "w": 32, "name_en": "Grip cap", "func": "Griffboden", "attach": "Außenform aus der BA15-Spielvorlage"},
+    {"id": "receiver", "de": "Hauptgehäuse", "asm": "receiver", "shape": "prof", "mat": "anodized", "func": "Hauptgehäuse", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-160, 92], [-141, 74], [-42, 74], [-23, 81], [48, 81], [73, 63], [148, 63], [171, 78], [208, 78], [229, 100], [212, 124], [89, 124], [72, 132], [-139, 132], [-160, 118]], "w": 52, "name_en": "Hauptgehäuse"},
+    {"id": "lower", "de": "Griffbrücke", "asm": "receiver", "shape": "prof", "mat": "dark_metal", "func": "Griffbrücke", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-89, 70], [-64, 40], [78, 40], [87, 33], [169, 33], [196, 53], [197, 76], [156, 85], [-65, 85]], "w": 45, "name_en": "Griffbrücke"},
+    {"id": "feed_cover", "de": "Oberes Rückenfeld", "asm": "mechanism", "shape": "prof", "mat": "graphite", "func": "Oberes Rückenfeld", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-70, 122], [132, 122], [137, 127], [137, 134], [132, 139], [-70, 139], [-75, 134], [-75, 127]], "w": 47, "name_en": "Oberes Rückenfeld"},
+    {"id": "charging_handle", "de": "Orange Plakette", "asm": "mechanism", "shape": "prof", "mat": "accent", "func": "Orange Plakette", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-119, 105], [-101, 105], [-99, 107], [-99, 112], [-101, 114], [-119, 114], [-121, 112], [-121, 107]], "w": 4, "x": 26.0, "name_en": "Orange Plakette"},
+    {"id": "stock", "de": "Schulterstück", "asm": "stock", "shape": "prof", "mat": "graphite", "func": "Schulterstück", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-348, 19], [-322, 19], [-264, 64], [-216, 64], [-195, 81], [-151, 81], [-144, 119], [-322, 119], [-348, 100]], "w": 38, "cuts": [{"shape": "prof", "pts": [[-326, 53], [-300, 53], [-269, 78], [-237, 78], [-213, 98], [-191, 98], [-187, 102], [-306, 102], [-326, 85]], "w": 55}], "name_en": "Schulterstück"},
+    {"id": "heel", "de": "Schulterpolster", "asm": "stock", "shape": "prof", "mat": "rubber", "func": "Schulterpolster", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-355, 26], [-341, 19], [-341, 100], [-355, 92]], "w": 43, "name_en": "Schulterpolster"},
+    {"id": "jacket", "de": "Vordergehäuse", "asm": "support", "shape": "prof", "mat": "shell", "func": "Vordergehäuse", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[193, 98], [215, 82], [260, 82], [277, 72], [405, 72], [427, 92], [473, 92], [494, 107], [482, 123], [226, 123], [193, 115]], "w": 47, "name_en": "Vordergehäuse"},
+    {"id": "pad", "de": "Handauflage", "asm": "support", "shape": "prof", "mat": "rubber", "func": "Handauflage", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[260, 85], [274, 62], [358, 62], [377, 72], [393, 72], [406, 85]], "w": 43, "name_en": "Handauflage"},
+    {"id": "tube", "de": "Sichtbarer Frontkörper", "asm": "barrel", "shape": "cyl", "mat": "dark_metal", "func": "Sichtbarer Frontkörper", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 462, "a1": 689, "r": 14, "segs": 24, "name_en": "Sichtbarer Frontkörper"},
+    {"id": "front", "de": "Frontmanschette", "asm": "barrel", "shape": "cyl", "mat": "anodized", "func": "Frontmanschette", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 643, "a1": 691, "r": 21, "segs": 24, "name_en": "Frontmanschette"},
+    {"id": "crown", "de": "Helle Stirnkante", "asm": "barrel", "shape": "cyl", "mat": "trim", "func": "Helle Stirnkante", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 690, "a1": 693, "r": 18, "segs": 24, "name_en": "Helle Stirnkante"},
+    {"id": "face", "de": "Geschlossene Stirnfläche", "asm": "barrel", "shape": "cyl", "mat": "graphite", "func": "Geschlossene Stirnfläche", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 692, "a1": 694, "r": 15.5, "segs": 24, "name_en": "Geschlossene Stirnfläche"},
+    {"id": "band0", "de": "Rohrband", "asm": "barrel", "shape": "cyl", "mat": "anodized", "func": "Rohrband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 504, "a1": 518, "r": 18, "segs": 24, "name_en": "Rohrband"},
+    {"id": "edge0", "de": "Schmale Bandkante", "asm": "barrel", "shape": "cyl", "mat": "trim", "func": "Schmale Bandkante", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 504.4, "a1": 506.5, "r": 19, "segs": 24, "name_en": "Schmale Bandkante"},
+    {"id": "band1", "de": "Rohrband", "asm": "barrel", "shape": "cyl", "mat": "anodized", "func": "Rohrband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 565, "a1": 574, "r": 18, "segs": 24, "name_en": "Rohrband"},
+    {"id": "edge1", "de": "Schmale Bandkante", "asm": "barrel", "shape": "cyl", "mat": "trim", "func": "Schmale Bandkante", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 565.4, "a1": 567.5, "r": 19, "segs": 24, "name_en": "Schmale Bandkante"},
+    {"id": "band2", "de": "Rohrband", "asm": "barrel", "shape": "cyl", "mat": "anodized", "func": "Rohrband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 608, "a1": 619, "r": 18, "segs": 24, "name_en": "Rohrband"},
+    {"id": "edge2", "de": "Schmale Bandkante", "asm": "barrel", "shape": "cyl", "mat": "trim", "func": "Schmale Bandkante", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [106, 0], "a0": 608.4, "a1": 610.5, "r": 19, "segs": 24, "name_en": "Schmale Bandkante"},
+    {"id": "ammo_box", "de": "Kastenmodul", "asm": "ammo", "shape": "prof", "mat": "dark_metal", "func": "Kastenmodul", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[92, 50], [101, 61], [187, 61], [204, 45], [204, 14], [175, -40], [162, -43], [111, -43], [93, -25], [93, -8]], "w": 84, "name_en": "Kastenmodul"},
+    {"id": "collar", "de": "Einfassung des Moduls", "asm": "ammo", "shape": "prof", "mat": "anodized", "func": "Einfassung des Moduls", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[100, 45], [189, 45], [194, 50], [194, 58], [189, 63], [100, 63], [95, 58], [95, 50]], "w": 80, "name_en": "Einfassung des Moduls"},
+    {"id": "panel_l", "de": "Gehäusewange", "asm": "receiver", "shape": "prof", "mat": "shell", "func": "Gehäusewange", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[-134, 96], [-117, 82], [-61, 82], [-39, 95], [44, 95], [68, 79], [99, 79], [116, 96], [101, 109], [70, 109], [55, 119], [-116, 119], [-134, 108]], "w": 4, "x": 26.0, "name_en": "Gehäusewange"},
+    {"id": "light_l", "de": "Statusanzeige", "asm": "receiver", "shape": "prof", "mat": "energy", "func": "Statusanzeige", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.3, "pts": [[40, 93], [59, 93], [61, 95], [61, 97], [59, 99], [40, 99], [38, 97], [38, 95]], "w": 2, "x": 28.0, "name_en": "Statusanzeige"},
+    {"id": "inset_l", "de": "Dunkles Mantelfeld", "asm": "support", "shape": "prof", "mat": "graphite", "func": "Dunkles Mantelfeld", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[267, 93], [418, 93], [425, 100], [425, 105], [418, 112], [267, 112], [260, 105], [260, 100]], "w": 3, "x": 23.5, "name_en": "Dunkles Mantelfeld"},
+    {"id": "stripe_l0", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[279, 96], [285, 96], [294, 109], [288, 109]], "w": 2, "x": 24.9, "name_en": "Mantelsteg"},
+    {"id": "stripe_l1", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[339, 96], [345, 96], [354, 109], [348, 109]], "w": 2, "x": 24.9, "name_en": "Mantelsteg"},
+    {"id": "stripe_l2", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[399, 96], [405, 96], [414, 109], [408, 109]], "w": 2, "x": 24.9, "name_en": "Mantelsteg"},
+    {"id": "cover_l", "de": "Modulwange", "asm": "ammo", "shape": "prof", "mat": "shell", "func": "Modulwange", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[103.54599999999999, 38.016], [110.476, 45.936], [176.696, 45.936], [189.786, 34.416], [189.786, 12.096], [167.456, -26.784000000000002], [157.446, -28.944], [118.176, -28.944], [104.316, -15.984000000000002], [104.316, -3.743999999999999]], "w": 3, "x": 42, "name_en": "Modulwange"},
+    {"id": "badge_l", "de": "Modulmarke", "asm": "ammo", "shape": "cyl", "mat": "brass", "func": "Modulmarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [142.2, 7.2], "a0": 43, "a1": 45, "r": 6, "segs": 24, "name_en": "Modulmarke"},
+    {"id": "module_pin_l0", "de": "Modulknopf", "asm": "ammo", "shape": "cyl", "mat": "dark_metal", "func": "Modulknopf", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [106, 12], "a0": 42.4, "a1": 44.4, "r": 3.5, "segs": 24, "name_en": "Modulknopf"},
+    {"id": "module_pin_l1", "de": "Modulknopf", "asm": "ammo", "shape": "cyl", "mat": "dark_metal", "func": "Modulknopf", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [164, -20], "a0": 42.4, "a1": 44.4, "r": 3.5, "segs": 24, "name_en": "Modulknopf"},
+    {"id": "heel_pin_l", "de": "Polstermarke", "asm": "stock", "shape": "cyl", "mat": "anodized", "func": "Polstermarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [-348, 45], "a0": 20.3, "a1": 22.5, "r": 3.5, "segs": 24, "name_en": "Polstermarke"},
+    {"id": "grip_pin_l", "de": "Griffmarke", "asm": "grip_controls", "shape": "cyl", "mat": "brass", "func": "Griffmarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [-13, -30], "a0": 14.5, "a1": 16.5, "r": 4, "segs": 24, "name_en": "Griffmarke"},
+    {"id": "panel_r", "de": "Gehäusewange", "asm": "receiver", "shape": "prof", "mat": "shell", "func": "Gehäusewange", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[-134, 96], [-117, 82], [-61, 82], [-39, 95], [44, 95], [68, 79], [99, 79], [116, 96], [101, 109], [70, 109], [55, 119], [-116, 119], [-134, 108]], "w": 4, "x": -26.0, "name_en": "Gehäusewange"},
+    {"id": "light_r", "de": "Statusanzeige", "asm": "receiver", "shape": "prof", "mat": "energy", "func": "Statusanzeige", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.3, "pts": [[40, 93], [59, 93], [61, 95], [61, 97], [59, 99], [40, 99], [38, 97], [38, 95]], "w": 2, "x": -28.0, "name_en": "Statusanzeige"},
+    {"id": "inset_r", "de": "Dunkles Mantelfeld", "asm": "support", "shape": "prof", "mat": "graphite", "func": "Dunkles Mantelfeld", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[267, 93], [418, 93], [425, 100], [425, 105], [418, 112], [267, 112], [260, 105], [260, 100]], "w": 3, "x": -23.5, "name_en": "Dunkles Mantelfeld"},
+    {"id": "stripe_r0", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[279, 96], [285, 96], [294, 109], [288, 109]], "w": 2, "x": -24.9, "name_en": "Mantelsteg"},
+    {"id": "stripe_r1", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[339, 96], [345, 96], [354, 109], [348, 109]], "w": 2, "x": -24.9, "name_en": "Mantelsteg"},
+    {"id": "stripe_r2", "de": "Mantelsteg", "asm": "support", "shape": "prof", "mat": "anodized", "func": "Mantelsteg", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[399, 96], [405, 96], [414, 109], [408, 109]], "w": 2, "x": -24.9, "name_en": "Mantelsteg"},
+    {"id": "cover_r", "de": "Modulwange", "asm": "ammo", "shape": "prof", "mat": "shell", "func": "Modulwange", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[103.54599999999999, 38.016], [110.476, 45.936], [176.696, 45.936], [189.786, 34.416], [189.786, 12.096], [167.456, -26.784000000000002], [157.446, -28.944], [118.176, -28.944], [104.316, -15.984000000000002], [104.316, -3.743999999999999]], "w": 3, "x": -42, "name_en": "Modulwange"},
+    {"id": "badge_r", "de": "Modulmarke", "asm": "ammo", "shape": "cyl", "mat": "brass", "func": "Modulmarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [142.2, 7.2], "a0": -43, "a1": -45, "r": 6, "segs": 24, "name_en": "Modulmarke"},
+    {"id": "module_pin_r0", "de": "Modulknopf", "asm": "ammo", "shape": "cyl", "mat": "dark_metal", "func": "Modulknopf", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [106, 12], "a0": -42.4, "a1": -44.4, "r": 3.5, "segs": 24, "name_en": "Modulknopf"},
+    {"id": "module_pin_r1", "de": "Modulknopf", "asm": "ammo", "shape": "cyl", "mat": "dark_metal", "func": "Modulknopf", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [164, -20], "a0": -42.4, "a1": -44.4, "r": 3.5, "segs": 24, "name_en": "Modulknopf"},
+    {"id": "heel_pin_r", "de": "Polstermarke", "asm": "stock", "shape": "cyl", "mat": "anodized", "func": "Polstermarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [-348, 45], "a0": -20.3, "a1": -22.5, "r": 3.5, "segs": 24, "name_en": "Polstermarke"},
+    {"id": "grip_pin_r", "de": "Griffmarke", "asm": "grip_controls", "shape": "cyl", "mat": "brass", "func": "Griffmarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [-13, -30], "a0": -14.5, "a1": -16.5, "r": 4, "segs": 24, "name_en": "Griffmarke"},
+    {"id": "panel_pins", "de": "Deckelschrauben", "asm": "receiver", "shape": "multi", "mat": "trim", "func": "Markieren die abnehmbare Abdeckung", "attach": "auf beiden Deckelflächen", "bevel": 0.25, "items": [{"shape": "cyl", "axis": "x", "c": [-99, 101], "a0": 27.099999999999998, "a1": 29.2, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [81, 96], "a0": 27.099999999999998, "a1": 29.2, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [-99, 101], "a0": -27.099999999999998, "a1": -29.2, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [81, 96], "a0": -27.099999999999998, "a1": -29.2, "r": 3, "segs": 12}], "name_en": "Cover fasteners"},
+    {"id": "front_marks", "de": "Deckelschrauben", "asm": "support", "shape": "multi", "mat": "trim", "func": "Markieren die abnehmbare Abdeckung", "attach": "auf beiden Deckelflächen", "bevel": 0.25, "items": [{"shape": "cyl", "axis": "x", "c": [272, 102.5], "a0": 24.299999999999997, "a1": 26.4, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [413, 102.5], "a0": 24.299999999999997, "a1": 26.4, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [272, 102.5], "a0": -24.299999999999997, "a1": -26.4, "r": 3, "segs": 12}, {"shape": "cyl", "axis": "x", "c": [413, 102.5], "a0": -24.299999999999997, "a1": -26.4, "r": 3, "segs": 12}], "name_en": "Cover fasteners"}
+  ]
+}

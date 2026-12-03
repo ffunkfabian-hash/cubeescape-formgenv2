@@ -132,6 +132,8 @@ def _weapon(document):
         raise ValueError('Teil-IDs sind doppelt oder überschreiten p999')
     raw = (ROOT / 'skins.toml').read_bytes()
     skins = tomllib.loads(raw.decode())
+    signature = info.get('signature_skin')
+    style = skins['skins'][signature] if signature else {}
     colors, parts = {}, []
     for p in original:
         role = p['role']
@@ -140,7 +142,7 @@ def _weapon(document):
         material, toolgen_material = _material(role, mat)
         bb = bounds([p], origin)
         extent = [bb[1][i]-bb[0][i] for i in range(3)]
-        color = mat['color'].upper()
+        color = style.get('roles', {}).get(role, mat['color']).upper()
         colors.setdefault(channel, color)
         parts.append(dict(id=ids[p['id']], source_id=p['id'], label=p.get('label', p['id']),
                           assembly=p['assembly'], parent_part=ids.get(p.get('parent_part')), author_move=copy.deepcopy(p.get('move')), channel=channel, channel_source='role', role=role,
@@ -164,7 +166,8 @@ def _weapon(document):
                              model=copy.deepcopy(a.get('at')), part=ids.get(a.get('part')), source=source,
                              provenance=copy.deepcopy(provenance), note=a.get('note'))
     palette = []
-    for pid, skin in [('base', None), ('standard', 'standard'), ('arktis', 'polar'), ('nacht', 'nacht')]:
+    sheet_skin = signature or 'standard'
+    for pid, skin in [('base', None), ('standard', sheet_skin), ('arktis', 'polar'), ('nacht', 'nacht')]:
         overrides = skins['skins'][skin].get('roles', {}) if skin else {}
         channels, other = {c: None for c in CHANNELS}, {}
         areas = {c: {} for c in CHANNELS}
@@ -187,7 +190,7 @@ def _weapon(document):
         swatches = [overrides.get(role, skins['roles'][role]['color']).upper() for role in ('shell', 'graphite', 'accent', 'metal')]
         palette.append(dict(id=pid, name=skins['skins'][skin]['de'] if skin else 'Basis',
                             swatches=swatches, channels=channels, other_colors=other, on_sheet=pid == 'standard',
-                            sight_colors='wie Modell', source=f'skins.toml: {skin or "roles"}; arktis=polar, nacht=nacht, standard=standard'))
+                            sight_colors='wie Modell', source=f'skins.toml: {skin or "roles"}; arktis=polar, nacht=nacht, standard={sheet_skin}'))
     sight_parts = [p for p in original if p.get('sight') or p['assembly'] == 'sight']
     weapon_parts = [p for p in original if p not in sight_parts]
     dims = dimensions(original, origin)
@@ -215,7 +218,8 @@ def _weapon(document):
                              modular=False, mount_side=None, labels=[p.get('label', p['id']) for p in sight_parts],
                              parts=[ids[p['id']] for p in sight_parts], bounds_m=bounds(sight_parts, origin) if sight_parts else None,
                              anchor='Socket_Sight' if sight_parts else None),
-                  decals=[], textures=dict(source='Materialrollen skins.toml; keine Texturmuster spezifiziert',
+                  decals=[], textures=dict(source=('Swift-Furnier aus skins.toml, objektfeste Holzmaserung' if style.get('wood_grain')
+                                               else 'Materialrollen skins.toml; keine Texturmuster spezifiziert'),
                                            vocabulary='Weapon-Spec 2', **{k: None for k in ('painted', 'brushed', 'rubber', 'matte', 'lit')}),
                   summary=dict(parts=len(parts), parts_explicit_channel=0, decals=0,
                                channels_with_other_colors={p['id']: sorted(p['other_colors']) for p in palette if p['other_colors']}),

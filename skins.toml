@@ -718,3 +718,63 @@ accent = { metal = 0.6, rough = 0.35 }
 background_mid = "#808080"
 clay = "#B9BBBE"   # 0.52: einfarbige Formvorschau (formgen.davinci); Wert wie BALLON kit.material Modus clay
 outline = "#17191D"
+
+[skins.wayfarer]
+de = "Honigholz und Blaustahl"
+kind = "Textur"
+wear = 1.0
+wood_grain = true
+[skins.wayfarer.roles]
+shell="#B07A4D"
+dark_metal="#52616A"
+metal="#788188"
+graphite="#383432"
+trim="#CBB990"
+brass="#BA985F"
+accent="#C99959"
+anodized="#303B40"
+
+[skins.scrip]
+de = "Nussbaum und Altbronze"
+kind = "Textur"
+wear = 1.1
+wood_grain = true
+[skins.scrip.roles]
+shell="#965F42"
+dark_metal="#424B50"
+metal="#A68C65"
+graphite="#383633"
+trim="#D3BB8B"
+brass="#BF9961"
+accent="#B49875"
+anodized="#2E3336"
+
+[skins.switchyard]
+de = "Honigholz und Graugrün"
+kind = "Textur"
+wood_grain = true
+wear = 1.0
+[skins.switchyard.roles]
+shell="#A7754D"
+dark_metal="#536159"
+metal="#788188"
+graphite="#383432"
+trim="#CBB990"
+brass="#BA985F"
+accent="#C99959"
+anodized="#303B40"
+
+[skins.kestrel]
+de = "Holz und Stahlblau"
+kind = "Textur"
+wood_grain = true
+wear = 1.1
+[skins.kestrel.roles]
+shell="#AF8254"
+dark_metal="#424B50"
+metal="#5E707D"
+graphite="#383633"
+trim="#D3BB8B"
+brass="#BF9961"
+accent="#B49875"
+anodized="#2E3336"

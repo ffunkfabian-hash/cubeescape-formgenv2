@@ -199,13 +199,21 @@ window.FormgenThree = any;
 window.formgenEnableAnnotation = () => {};
 window.formgenModel = {id: ID, glb: '', labels: {assemblies: {}, order: []}};
 '''
+WOOD_FIXTURE = r'''
+var texture = {name: 'Furnier'};
+var woodMaterial = {uuid: 'test-shell', name: 'shell', color: any, map: texture, userData: {formgenWood: true}};
+var woodObject = {isMesh: true, userData: {}, material: woodMaterial};
+var woodRoot = {updateMatrixWorld() {}, traverse(fn) {fn(woodObject)}};
+window.FormgenThree = {THREE: any, OrbitControls: any, RoomEnvironment: any,
+  GLTFLoader: class {async parseAsync() {return {scene: woodRoot, parser: {associations: new Map(), json: {nodes: []}}, animations: []}}}};
+'''
 PAGER = r'''
 drainMicrotasks();
 var links = () => [elements['[data-prev]'].href, elements['[data-next]'].href];
 var seen = {error: elements['#error'] ? elements['#error'].textContent : null, start: links()};
 var select = elements['[data-skin-select]'];
-select.value = SKIN; select.onchange(); seen.skin = links(); seen.search = location.search;
-select.value = ''; select.onchange(); seen.original = links();
+select.value = SKIN; select.onchange(); seen.skin = links(); seen.search = location.search; seen.solid = woodMaterial.map === null;
+select.value = ''; select.onchange(); seen.original = links(); seen.wood = woodMaterial.map === texture;
 print(JSON.stringify(seen));
 '''
 
@@ -219,13 +227,14 @@ class PagingTests(Fixture):
         catalog = json.loads(self.page('web/catalog.js').removeprefix('window.formgenCatalog=').removesuffix(';\n'))
         skin = catalog['skins']['weapon'][0]['id']
         stub, pager = self.path/'browser.js', self.path/'pager.js'
-        stub.write_text(f'var SEARCH = "?id=BC01", ID = "BC01", SKIN = {json.dumps(skin)};\n' + BROWSER, encoding='utf-8')
+        stub.write_text(f'var SEARCH = "?id=BC01", ID = "BC01", SKIN = {json.dumps(skin)};\n' + BROWSER + WOOD_FIXTURE, encoding='utf-8')
         pager.write_text(PAGER, encoding='utf-8')
         run = subprocess.run([JSC, str(stub), str(self.out/'web/catalog.js'), str(self.out/'web/viewer3d.js'), str(pager)],
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
         seen = json.loads(run.stdout.strip().splitlines()[-1])
         self.assertIsNone(seen['error'])
+        self.assertTrue(seen['solid'] and seen['wood'])
         self.assertEqual(seen['start'], ['3d.html?id=BA01', '3d.html?id=BD01'])
         self.assertEqual(seen['search'], f'?id=BC01&skin={skin}')
         self.assertEqual(seen['skin'], [f'3d.html?id=BA01&skin={skin}', f'3d.html?id=BD01&skin={skin}'])
@@ -333,15 +342,15 @@ class ReleaseTests(Fixture):
 
     def test_volt_series_in_mixed_catalog_and_release(self):
         from formgen import geom, model, spec
-        from formgen.models.weapons import volt01, volt02, volt03, volt04, volt05, volt06, volt07, volt08, volt09, volt10, volt11
+        from formgen.models.weapons import volt01, volt02, volt03, volt04, volt05, volt06, volt07, volt08, volt09, volt10, volt11, volt12, volt13, volt14, volt15, volt16, volt17
 
-        for sid, entry in (volt01.SHEETS | volt02.SHEETS | volt03.SHEETS | volt04.SHEETS | volt05.SHEETS | volt06.SHEETS | volt07.SHEETS | volt08.SHEETS | volt09.SHEETS | volt10.SHEETS | volt11.SHEETS).items():
+        for sid, entry in (volt01.SHEETS | volt02.SHEETS | volt03.SHEETS | volt04.SHEETS | volt05.SHEETS | volt06.SHEETS | volt07.SHEETS | volt08.SHEETS | volt09.SHEETS | volt10.SHEETS | volt11.SHEETS | volt12.SHEETS | volt13.SHEETS | volt14.SHEETS | volt15.SHEETS | volt16.SHEETS | volt17.SHEETS).items():
             native = spec.build(geom.evaluate(model.normalize(entry.author(None))))
             sheet(self.out, sid, native, glb=False)
         self.prepare()
         catalog = site.collect(self.out)
         members = []
-        for number in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'):
+        for number in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17'):
             series = [row['id'] for row in catalog if row.get('group') == 'Volt-' + number]
             self.assertEqual(series, [letter + number for letter in 'KLMN'])
             members.extend(series)
@@ -411,9 +420,23 @@ class ReleaseTests(Fixture):
         self.assertLess(series.index('id="serie-basic"'), series.index('id="serie-extended"'))
         self.assertIn('id="linie-extended-B" open><summary><span>B · Plumb Line</span>', series)
 
+    def test_swift_selection_is_visible_as_one_family(self):
+        from formgen import geom, model, spec
+        from formgen.models.weapons.swift_series import SHEETS
+
+        for sid, source in SHEETS.items():
+            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(source.author(None)))))
+        self.prepare()
+        items = [item for item in site.collect(self.out) if item.get('family') == 'swift']
+        self.assertEqual([item['id'] for item in items], list(SHEETS))
+        self.assertEqual(items[4]['swatches'][0], '#B07A4D')
+        for item in items:
+            self.assertEqual(item['line_name'], item['id'][1] + ' · ' + item['nick'].removeprefix('Swift-'))
+        self.assertIn('data-family-chip="swift" aria-pressed="false">SWIFT-Serie <small>8</small>', self.page('waffen.html'))
+
     def test_every_series_follows_one_naming_standard(self):   # Nutzer 29.11.2026: „alles auf einen Standard ziehen“
         self.assertEqual([name for name, _ in sorted(site.FAMILIES.values(), key=lambda f: f[1])],
-                         ['BASIC-Serie', 'EXTENDED-Serie', 'VOLT-Serie', 'KIT-Serie'])
+                         ['BASIC-Serie', 'EXTENDED-Serie', 'VOLT-Serie', 'SWIFT-Serie', 'ZERO-Serie', 'DAVINCI-Serie', 'KIT-Serie'])
         for name, _ in site.FAMILIES.values():
             self.assertRegex(name, r'^[A-Z]+-Serie$')
 

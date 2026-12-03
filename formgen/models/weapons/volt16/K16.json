@@ -1,0 +1,110 @@
+{
+  "INFO": {
+    "id": "K16",
+    "kind": "weapon",
+    "name_de": "Volt-16 Service",
+    "name_en": "Volt-16 Service",
+    "summary": "Gerade Klinge und kurze symmetrische Parierstange",
+    "provenance": {
+      "kind": "Annahme",
+      "source": "Statische Außenkonturen nach den Spielvorlagen BA16 und EA16."
+    },
+    "facts": [
+      [
+        "Serie",
+        "Volt-16"
+      ],
+      [
+        "Formvariante",
+        "Service"
+      ],
+      [
+        "Typ",
+        "Schwert"
+      ]
+    ],
+    "source_id": "K16",
+    "num": "16",
+    "variant": "K",
+    "type": "sword",
+    "type_de": "Schwert",
+    "nick": "Volt-16 Service"
+  },
+  "ASSEMBLIES": [
+    {
+      "id": "blade",
+      "de": "Klinge",
+      "en": "Blade"
+    },
+    {
+      "id": "guard",
+      "de": "Parierblock",
+      "en": "Guard"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "part": "grip",
+      "note": "vordere Hand am Parierblock"
+    },
+    "Socket_SupportHand": {
+      "at": [
+        -138,
+        0,
+        0
+      ],
+      "part": "grip",
+      "note": "hintere Hand vor dem Knauf"
+    },
+    "Socket_Muzzle": {
+      "at": [
+        1005,
+        3,
+        0
+      ],
+      "part": "blade",
+      "note": "Spitze der statischen Spielform"
+    },
+    "Socket_BladeCenter": {
+      "at": [
+        500,
+        0,
+        0
+      ],
+      "part": "blade",
+      "note": "Mitte des Klingenfelds"
+    }
+  },
+  "PARTS": [
+    {"id": "blade", "de": "Klingensilhouette", "asm": "blade", "shape": "prof", "mat": "dark_metal", "func": "Klingensilhouette", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[52, -26], [737, -26], [816, -19], [960, -3], [1005, 3], [996, 9], [870, 30], [55, 30]], "w": 12, "name_en": "Klingensilhouette"},
+    {"id": "facet_l", "de": "Klingenfeld", "asm": "blade", "shape": "prof", "mat": "shell", "func": "Klingenfeld", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.5, "pts": [[120, 3], [764, 3], [956, 6], [991, 6], [878, 24], [120, 24]], "w": 2.4, "x": 6, "name_en": "Klingenfeld"},
+    {"id": "stripe_l", "de": "Rückenstreifen", "asm": "blade", "shape": "prof", "mat": "anodized", "func": "Rückenstreifen", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.3, "pts": [[147, 10], [744, 10], [787, 15], [770, 18], [147, 18]], "w": 1.4, "x": 7.2, "name_en": "Rückenstreifen"},
+    {"id": "facet_r", "de": "Klingenfeld", "asm": "blade", "shape": "prof", "mat": "shell", "func": "Klingenfeld", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.5, "pts": [[120, 3], [764, 3], [956, 6], [991, 6], [878, 24], [120, 24]], "w": 2.4, "x": -6, "name_en": "Klingenfeld"},
+    {"id": "stripe_r", "de": "Rückenstreifen", "asm": "blade", "shape": "prof", "mat": "anodized", "func": "Rückenstreifen", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.3, "pts": [[147, 10], [744, 10], [787, 15], [770, 18], [147, 18]], "w": 1.4, "x": -7.2, "name_en": "Rückenstreifen"},
+    {"id": "guard", "de": "Handschutz", "asm": "guard", "shape": "prof", "mat": "shell", "func": "Handschutz", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[17, -43], [30, -55], [51, -55], [66, -40], [66, -28], [114, -28], [130, -12], [130, 19], [116, 32], [65, 32], [65, 44], [51, 54], [29, 54], [17, 42]], "w": 55, "name_en": "Handschutz"},
+    {"id": "guard_panel_l", "de": "Seitenplakette", "asm": "guard", "shape": "prof", "mat": "anodized", "func": "Seitenplakette", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[61, -13], [70, -20], [102, -20], [113, -10], [113, 12], [102, 22], [71, 22], [61, 14]], "w": 3.2, "x": 27.5, "name_en": "Seitenplakette"},
+    {"id": "indicator_l", "de": "Statusfenster", "asm": "guard", "shape": "prof", "mat": "energy", "func": "Statusfenster", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[78, -2.5], [96, -2.5], [98, -0.5], [98, 2.5], [96, 4.5], [78, 4.5], [76, 2.5], [76, -0.5]], "w": 2, "x": 29.2, "name_en": "Statusfenster"},
+    {"id": "pin_l", "de": "Plakettenpunkt", "asm": "guard", "shape": "cyl", "mat": "brass", "func": "Plakettenpunkt", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [91, 12], "a0": 28.4, "a1": 30.3, "r": 3.3, "segs": 24, "name_en": "Plakettenpunkt"},
+    {"id": "guard_panel_r", "de": "Seitenplakette", "asm": "guard", "shape": "prof", "mat": "anodized", "func": "Seitenplakette", "attach": "an der angrenzenden Gehäusefläche", "bevel": 1, "pts": [[61, -13], [70, -20], [102, -20], [113, -10], [113, 12], [102, 22], [71, 22], [61, 14]], "w": 3.2, "x": -27.5, "name_en": "Seitenplakette"},
+    {"id": "indicator_r", "de": "Statusfenster", "asm": "guard", "shape": "prof", "mat": "energy", "func": "Statusfenster", "attach": "an der angrenzenden Gehäusefläche", "bevel": 0.4, "pts": [[78, -2.5], [96, -2.5], [98, -0.5], [98, 2.5], [96, 4.5], [78, 4.5], [76, 2.5], [76, -0.5]], "w": 2, "x": -29.2, "name_en": "Statusfenster"},
+    {"id": "pin_r", "de": "Plakettenpunkt", "asm": "guard", "shape": "cyl", "mat": "brass", "func": "Plakettenpunkt", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "x", "c": [91, 12], "a0": -28.4, "a1": -30.3, "r": 3.3, "segs": 24, "name_en": "Plakettenpunkt"},
+    {"id": "grip", "de": "Griff", "asm": "grip_controls", "shape": "cyl", "mat": "rubber", "func": "Griff", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": -178, "a1": 33, "r": 18, "segs": 24, "name_en": "Griff"},
+    {"id": "wrap0", "de": "Griffband", "asm": "grip_controls", "shape": "cyl", "mat": "anodized", "func": "Griffband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": -143, "a1": -134, "r": 20, "segs": 24, "name_en": "Griffband"},
+    {"id": "wrap1", "de": "Griffband", "asm": "grip_controls", "shape": "cyl", "mat": "graphite", "func": "Griffband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": -110, "a1": -101, "r": 20, "segs": 24, "name_en": "Griffband"},
+    {"id": "wrap2", "de": "Griffband", "asm": "grip_controls", "shape": "cyl", "mat": "graphite", "func": "Griffband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": -77, "a1": -68, "r": 20, "segs": 24, "name_en": "Griffband"},
+    {"id": "wrap3", "de": "Griffband", "asm": "grip_controls", "shape": "cyl", "mat": "graphite", "func": "Griffband", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": -44, "a1": -35, "r": 20, "segs": 24, "name_en": "Griffband"},
+    {"id": "collar", "de": "Griffkragen", "asm": "grip_controls", "shape": "cyl", "mat": "trim", "func": "Griffkragen", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": 0, "a1": 20, "r": 23, "segs": 24, "name_en": "Griffkragen"},
+    {"id": "index", "de": "Farbmarke", "asm": "grip_controls", "shape": "cyl", "mat": "accent", "func": "Farbmarke", "attach": "auf der sichtbaren Stirnfläche", "bevel": 0.6, "axis": "f", "c": [0, 0], "a0": 2, "a1": 8, "r": 24, "segs": 24, "name_en": "Farbmarke"},
+    {"id": "pommel", "de": "Griffabschluss", "asm": "grip_controls", "shape": "prof", "mat": "anodized", "func": "Griffabschluss", "attach": "an der angrenzenden Gehäusefläche", "bevel": 2, "pts": [[-202, -12], [-192, -23], [-171, -23], [-160, -12], [-160, 13], [-172, 24], [-193, 24], [-202, 15]], "w": 43, "name_en": "Griffabschluss"}
+  ]
+}

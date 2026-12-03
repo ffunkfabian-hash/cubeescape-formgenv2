@@ -71,7 +71,7 @@
    if(!list.length)return;
    const label=pick('[data-skin]'),select=pick('[data-skin-select]');
    const role=m=>m.name.replace(/^MT_/,'').replace(/_color$/,'');
-   const baseOf=m=>({color:m.color.clone(),emissive:m.emissive?m.emissive.clone():null});
+   const baseOf=m=>({color:m.color.clone(),map:m.map,emissive:m.emissive?m.emissive.clone():null});
    const seen=new Map(),byRole=new Map();      // Originale beim Start; Klone des Pinsels (markierung.js) kommen beim nächsten Wechsel dazu und erben die Ursprungsfarbe ihrer Rolle
    const collect=initial=>root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(!seen.has(m.uuid)){
      const entry={m,base:initial?baseOf(m):null};seen.set(m.uuid,entry);
@@ -84,6 +84,10 @@
      collect(false);
      for(const {m,base} of seen.values()){
        const hex=skin&&skin.roles[role(m)],origin=base||byRole.get(role(m));
+       if(m.userData.formgenWood){
+         const map=skin?null:origin.map;
+         if(m.map!==map){m.map=map;m.needsUpdate=true}
+       }
        if(hex){
          m.color.set(hex);
          if(origin.emissive&&origin.emissive.getHex()!==0){      // Leuchtstärke des Originals behalten, nur der Farbton wechselt

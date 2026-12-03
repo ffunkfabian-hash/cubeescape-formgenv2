@@ -27,6 +27,7 @@ from pathlib import Path
 
 from . import ballon, build, variants, versions
 from .models.weapons.authored import AUTHORED, EXTENDED, SERIES
+from . import kit_asset
 from .cache import Artifact, canonical, file_hash, run_artifacts
 
 ROOT = build.ROOT
@@ -216,8 +217,17 @@ def run(selection, out, cache, stages=STAGES, jobs=1, force=False, log=print, sn
             with asset.reconciled(out):
                 stage("bake", baking, jobs=1)              # eine GPU: nacheinander
             asset.write_index(out, baking, results[n1:])
-    if authored and "asset" in stages:
-        log("Kit-Modelle im Rasterbau (Geometrie und Blatt): " + ", ".join(authored))
+    native_ids = [sid for sid in authored if sid in kit_asset.SHEETS]
+    if native_ids and "asset" in stages:
+        from . import asset
+        models = kit_asset.plan(native_ids, out, code_hash("formgen/kit_asset.py"))
+        start = len(results)
+        with asset.reconciled(out):
+            stage("kit_asset" if series else "asset", models)
+        asset.write_index(out, models, results[start:])
+    authored_raster = [sid for sid in authored if sid not in kit_asset.SHEETS]
+    if authored_raster and "asset" in stages:
+        log("Kit-Modelle im Rasterbau (Geometrie und Blatt): " + ", ".join(authored_raster))
     if "specs" in stages:
         basic_specs = spec_plan(series, out, cfg["commit"])
         native_specs = build.downstream_plan(authored, out, "specs")
@@ -253,7 +263,8 @@ def run(selection, out, cache, stages=STAGES, jobs=1, force=False, log=print, sn
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ids", nargs="*", help="Blatt-IDs (BA01, VA01 …); ohne Angabe die BASIC-Serien")
-    p.add_argument("--series", choices=CHOICES, help="Alle Blätter einer Autorenserie (Volt-NN, EXTENDED, EXTENDED-<Linie>)")
+    p.add_argument("--series", choices=CHOICES, help="Alle Blätter einer Autorenserie (Swift, Volt-NN, EXTENDED, EXTENDED-<Linie>)")
+    p.add_argument("--all-weapons", action="store_true", help="Alle registrierten BASIC- und Autorenmodelle")
     p.add_argument("--variants", help="Kennbuchstaben, kommagetrennt")
     p.add_argument("--types", help="BASIC-Nummern 01–17, kommagetrennt")
     p.add_argument("--stages", help="Kommagetrennt aus " + ",".join(STAGES) + "; geometry läuft immer")
@@ -269,9 +280,12 @@ def main(argv=None) -> int:
         p.error("Unbekannte Stufe")
     if a.series and (a.ids or a.variants or a.types):
         p.error("--series wählt eine vollständige Serie und ist mit anderen Auswahlfiltern unvereinbar")
-    selection = select(CHOICES[a.series] if a.series else a.ids, a.variants and a.variants.split(","), a.types and a.types.split(","))
-    if a.stages and "asset" in stages and AUTHORED.keys() & selection.keys():
-        p.error("Die GLB-Assetstufe gilt für BASIC-Serien. Kit-Modelle als Geometrie, Blatt und Vorschau bauen.")
+    if a.all_weapons and (a.series or a.ids or a.variants or a.types):
+        p.error("--all-weapons ist mit anderen Auswahlfiltern unvereinbar")
+    ids = list(variants.sheets()) + list(AUTHORED) if a.all_weapons else (CHOICES[a.series] if a.series else a.ids)
+    selection = select(ids, a.variants and a.variants.split(","), a.types and a.types.split(","))
+    if a.stages and not a.all_weapons and "asset" in stages and (AUTHORED.keys() - kit_asset.SHEETS.keys()) & selection.keys():
+        p.error("Die GLB-Assetstufe gilt für BASIC, Swift, ZERO und DaVinci. Kit-Modelle als Geometrie, Blatt und Vorschau bauen.")
     if not selection:
         p.error("Auswahl ist leer")
     run(selection, a.out, a.cache, stages, a.jobs, a.force, bake=[b for b in a.bake.split(",") if b], gpu=not a.cpu)

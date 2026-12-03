@@ -1,5 +1,8 @@
 # Serie DaVinci
 
+DA01 erscheint als DAVINCI-Serie auf der Website. Der Blattbau läuft mit `python -m formgen.pipeline --series DaVinci`.
+
+
 Eigene Serie neben BASIC und EXTENDED (Nutzerentscheid 27.11.2026): seltene, exklusive Spitzenmodelle der BASIC-Familie, je Modell mit
 eigenem Signature-Skin. Reine Spiel-Assets für Cube Escape / KYBOS; „Funktion“ heißt Lesbarkeit im Spiel. Erstes Modell: **DaVinci-01
 „Linea“**, Automatikgewehr, Blatt `DA01`, Skin **Sfumato** (0.52 „Atelier“, [Bericht](versions/0.52.md)).
@@ -99,6 +102,6 @@ Champagnerkanten auftauchen. Farben nur in `skins.toml` (`[skins.sfumato]`, `for
 
 ## Grenzen
 
-- Keine Linien (EB–EN-Entsprechung) und keine Website-Aufnahme; beides wäre eine eigene Version.
+- Die Grundform DA01 ist über Serienbau und Website verfügbar. Weitere Linien erfordern eine Auswahl.
 - Der Kanon-Messblock misst nur BASIC und EA; DA01 steht dort nicht, damit der Block für die Familie bleibt, wie er ist.
 - Export ohne AAA-Bake und ohne Ansichten aus Blender; Prüfung der Form nur am Raster.

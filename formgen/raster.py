@@ -295,6 +295,9 @@ def _shade(mat, normal, world):
     wear = float(style.get('wear', 1))
     rgb *= (1-np.maximum(0., wave-1.2)*.055*grime)[..., None]
     rgb += (np.maximum(0., grain-.88)*7*wear)[..., None]
+    if role == "shell" and style.get("wood_grain"):
+        from . import wood
+        rgb *= wood.grain(*wood.coordinates(world))[:, None]
     return np.clip(rgb, 0, 255)
 
 
