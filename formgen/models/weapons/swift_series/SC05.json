@@ -1,0 +1,497 @@
+{
+  "INFO": {
+    "id": "SC05",
+    "kind": "weapon",
+    "nick": "Wisp-Sundown",
+    "name_de": "Wisp-Sundown",
+    "name_en": "Wisp-Sundown",
+    "num": "05",
+    "variant": "C",
+    "type": "sidearm",
+    "type_de": "Pistole",
+    "source_id": "SC05",
+    "signature_skin": "wueste",
+    "hero_with_sight": true,
+    "provenance": {
+      "kind": "Annahme",
+      "source": "WispSundown05",
+      "reference_type05": "BA05",
+      "static_prop": true
+    }
+  },
+  "PARTS": [
+    {
+      "id": "frame",
+      "de": "Rahmen",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [-34.0, 30],
+        [72.72, 30],
+        [79.08, 35],
+        [121.48, 35],
+        [125.72, 39],
+        [154.34, 39],
+        [161.64000000000001, 44],
+        [161.64000000000001, 52],
+        [-38.0, 49]
+      ],
+      "w": 26,
+      "name_en": "Frame"
+    },
+    {
+      "id": "slide",
+      "de": "Schlitten",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 5.0,
+      "pts": [
+        [-50.0, 46],
+        [-4.0, 46],
+        [5.0, 49],
+        [87.56, 49],
+        [93.92, 53],
+        [141.62, 53],
+        [147.98000000000002, 56],
+        [171.64000000000001, 56],
+        [175.64000000000001, 60],
+        [175.64000000000001, 68],
+        [167.64000000000001, 74],
+        [111.94, 74],
+        [104.52, 78],
+        [39.0, 78],
+        [32.0, 75],
+        [-44.0, 74],
+        [-50.0, 68]
+      ],
+      "w": 26,
+      "name_en": "Slide"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.8,
+      "axis": "f",
+      "c": [58, 0],
+      "a0": 123.60000000000001,
+      "a1": 179.64000000000001,
+      "r": 6,
+      "segs": 16,
+      "r_in": 3.2,
+      "name_en": "Barrel"
+    },
+    {
+      "id": "grip",
+      "de": "Griff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [-12.252409113012812, 32],
+        [-42.845342381508566, -58],
+        [-41.44469995137182, -66],
+        [-7.444699951371813, -66],
+        [10.501606075341874, -20],
+        [27.397430279453, 32]
+      ],
+      "w": 28,
+      "name_en": "Grip"
+    },
+    {
+      "id": "magazine",
+      "de": "Magazin",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 3.0,
+      "pts": [
+        [-7.501606075341874, 20],
+        [-36.44469995137182, -66],
+        [-12.444699951371813, -66],
+        [16.498393924658124, 20]
+      ],
+      "w": 20,
+      "name_en": "Magazine"
+    },
+    {
+      "id": "magazine_base",
+      "de": "Magazinboden",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 1.5,
+      "pts": [
+        [-43.44469995137182, -66],
+        [-5.444699951371813, -66],
+        [-8.368977217467972, -75],
+        [-46.36897721746797, -75]
+      ],
+      "w": 30,
+      "name_en": "Magazine base plate"
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [
+        [30.0, 30],
+        [36.0, 30],
+        [38.0, 16],
+        [34.0, 6],
+        [31.0, 7],
+        [32.0, 18]
+      ],
+      "w": 6,
+      "name_en": "Trigger"
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "pts": [
+        [14.0, -2],
+        [64.24, -2],
+        [68.48, 4],
+        [68.48, 31],
+        [61.06, 31],
+        [61.06, 5],
+        [14.0, 5]
+      ],
+      "w": 14,
+      "name_en": "Trigger guard"
+    },
+    {
+      "id": "slide_stop",
+      "de": "Schlittenfang",
+      "asm": "grip_controls",
+      "shape": "box",
+      "mat": "accent",
+      "bevel": 0.8,
+      "f0": 46.0,
+      "f1": 70.6,
+      "u0": 42,
+      "u1": 47,
+      "w": 2.4,
+      "x": 13.8,
+      "name_en": "Slide stop"
+    },
+    {
+      "id": "mag_release",
+      "de": "Magazinhalter",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.8,
+      "axis": "x",
+      "c": [16.0, 36],
+      "a0": 12,
+      "a1": 15.5,
+      "r": 4,
+      "segs": 16,
+      "name_en": "Magazine release"
+    },
+    {
+      "id": "rear_sight_l",
+      "de": "Kimme links",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 0.8,
+      "pts": [
+        [-42.0, 73],
+        [-32.0, 73],
+        [-32.0, 81],
+        [-40.0, 81]
+      ],
+      "w": 6,
+      "x": 5.0,
+      "name_en": "Rear sight left"
+    },
+    {
+      "id": "rear_sight_r",
+      "de": "Kimme rechts",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 0.8,
+      "pts": [
+        [-42.0, 73],
+        [-32.0, 73],
+        [-32.0, 81],
+        [-40.0, 81]
+      ],
+      "w": 6,
+      "x": -5.0,
+      "name_en": "Rear sight right"
+    },
+    {
+      "id": "front_sight",
+      "de": "Korn",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 0.8,
+      "pts": [
+        [157.52, 73],
+        [165.64000000000001, 73],
+        [163.64000000000001, 81],
+        [159.64000000000001, 81]
+      ],
+      "w": 3,
+      "name_en": "Front sight"
+    },
+    {
+      "id": "wisp_Griffschale_l",
+      "de": "Griffschale",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [-8.0, 20],
+        [16.0, 19],
+        [11.0, 6],
+        [4.0, -10],
+        [-1.0, -30],
+        [-8.0, -52],
+        [-14.0, -58],
+        [-29.0, -58],
+        [-27.0, -43],
+        [-21.0, -24],
+        [-16.0, 1]
+      ],
+      "w": 2.8,
+      "x": 14.4,
+      "bevel": 0.432,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Griffschale_r",
+      "de": "Griffschale",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [-8.0, 20],
+        [16.0, 19],
+        [11.0, 6],
+        [4.0, -10],
+        [-1.0, -30],
+        [-8.0, -52],
+        [-14.0, -58],
+        [-29.0, -58],
+        [-27.0, -43],
+        [-21.0, -24],
+        [-16.0, 1]
+      ],
+      "w": 2.8,
+      "x": -14.4,
+      "bevel": 0.432,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Wange_l",
+      "de": "Wange",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "anodized",
+      "pts": [
+        [-40.0, 58],
+        [-34.0, 50],
+        [4.0, 50],
+        [14.0, 54],
+        [80.14, 54],
+        [92.86, 58],
+        [140.56, 58],
+        [147.98000000000002, 63],
+        [165.64000000000001, 63],
+        [165.64000000000001, 67],
+        [74.84, 66],
+        [64.24, 63],
+        [9.0, 63],
+        [0.0, 59]
+      ],
+      "w": 3.1,
+      "x": 13.55,
+      "bevel": 0.504,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Wange_r",
+      "de": "Wange",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "anodized",
+      "pts": [
+        [-40.0, 58],
+        [-34.0, 50],
+        [4.0, 50],
+        [14.0, 54],
+        [80.14, 54],
+        [92.86, 58],
+        [140.56, 58],
+        [147.98000000000002, 63],
+        [165.64000000000001, 63],
+        [165.64000000000001, 67],
+        [74.84, 66],
+        [64.24, 63],
+        [9.0, 63],
+        [0.0, 59]
+      ],
+      "w": 3.1,
+      "x": -13.55,
+      "bevel": 0.504,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Abendbogen_l",
+      "de": "Abendbogen",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [-34.0, 62],
+        [-31.0, 68],
+        [-26.0, 71],
+        [-21.0, 72],
+        [-15.0, 70],
+        [-11.0, 67],
+        [-9.0, 62],
+        [-12.0, 62],
+        [-15.0, 66],
+        [-20.0, 68],
+        [-25.0, 68],
+        [-30.0, 65],
+        [-31.0, 62]
+      ],
+      "w": 2.3,
+      "x": 13.55,
+      "bevel": 0.312,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Abendbogen_r",
+      "de": "Abendbogen",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [-34.0, 62],
+        [-31.0, 68],
+        [-26.0, 71],
+        [-21.0, 72],
+        [-15.0, 70],
+        [-11.0, 67],
+        [-9.0, 62],
+        [-12.0, 62],
+        [-15.0, 66],
+        [-20.0, 68],
+        [-25.0, 68],
+        [-30.0, 65],
+        [-31.0, 62]
+      ],
+      "w": 2.3,
+      "x": -13.55,
+      "bevel": 0.312,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Horizont_l",
+      "de": "Horizont",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "trim",
+      "pts": [
+        [-35.0, 60],
+        [-7.0, 60],
+        [-5.0, 62],
+        [-33.0, 62]
+      ],
+      "w": 2.1,
+      "x": 13.75,
+      "bevel": 0.264,
+      "name_en": null
+    },
+    {
+      "id": "wisp_Horizont_r",
+      "de": "Horizont",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "trim",
+      "pts": [
+        [-35.0, 60],
+        [-7.0, 60],
+        [-5.0, 62],
+        [-33.0, 62]
+      ],
+      "w": 2.1,
+      "x": -13.75,
+      "bevel": 0.264,
+      "name_en": null
+    }
+  ],
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "mechanism",
+      "de": "Bewegliche Mechanik",
+      "en": "Moving mechanism"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [0.0, 0, 0],
+      "part": "grip"
+    },
+    "Socket_Muzzle": {
+      "at": [179.64000000000001, 58, 0],
+      "part": "barrel"
+    },
+    "Socket_Sight": {
+      "at": [-42.0, 80, 0],
+      "part": "rear_sight_l",
+      "note": "Kimme"
+    },
+    "Socket_Eye": {
+      "at": [-200.0, 80, 0],
+      "part": "rear_sight_l",
+      "note": "Vorschlag: Augenabstand ausgestreckter Arm, Wert offen"
+    }
+  }
+}

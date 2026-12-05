@@ -1,0 +1,1175 @@
+{
+  "INFO": {
+    "id": "SM09",
+    "kind": "weapon",
+    "nick": "Farwatch-Parhelion",
+    "name_de": "Farwatch-Parhelion",
+    "name_en": "Farwatch-Parhelion",
+    "num": "09",
+    "variant": "M",
+    "type": "sniper_rifle",
+    "type_de": "Scharfschützengewehr",
+    "source_id": "SM09",
+    "signature_skin": "frost",
+    "hero_with_sight": true,
+    "provenance": {
+      "kind": "Annahme",
+      "source": "FarwatchParhelion09",
+      "reference_type09": "L09",
+      "static_prop": true
+    }
+  },
+  "PARTS": [
+    {
+      "id": "lower",
+      "de": "Unteres Gehäuse",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 3.0,
+      "pts": [
+        [-108.2, 69],
+        [200.74, 69],
+        [200.74, 52],
+        [149.12, 48],
+        [136.0, 30],
+        [130.0, 20],
+        [92.0, 20],
+        [88.0, 28],
+        [82.0, 40],
+        [-70.0, 40],
+        [-108.2, 60]
+      ],
+      "w": 38,
+      "name_en": null
+    },
+    {
+      "id": "mag_well",
+      "de": "Schachtlippe",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "trim",
+      "bevel": 0.6,
+      "pts": [
+        [91.0, 17.5],
+        [131.0, 17.5],
+        [131.5, 21],
+        [90.5, 21]
+      ],
+      "w": 39,
+      "name_en": null
+    },
+    {
+      "id": "magazine",
+      "de": "Magazin",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 3.0,
+      "pts": [
+        [93.0, 24.0],
+        [130.0, 24.0],
+        [130.0, -36.0],
+        [93.0, -36.0]
+      ],
+      "w": 24,
+      "name_en": null
+    },
+    {
+      "id": "magazine_base",
+      "de": "Magazinboden",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [
+        [91.0, -35.5],
+        [132.0, -35.5],
+        [132.0, -45.0],
+        [91.0, -45.0]
+      ],
+      "w": 27,
+      "name_en": null
+    },
+    {
+      "id": "grip",
+      "de": "Pistolengriff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "rubber",
+      "bevel": 6.5,
+      "pts": [
+        [-9.282032302755091, 43],
+        [-19.784609690826528, 12],
+        [-31.8948822334847, -22],
+        [-35.93335800641838, -52],
+        [-42.14874831559185, -64],
+        [-41.82824023990308, -74],
+        [-32.364138624765324, -76],
+        [-4.364138624765324, -76],
+        [4.2435565298214115, -70],
+        [1.923048454132637, -60],
+        [7.602540378443866, -50],
+        [6.282032302755091, -40],
+        [12.961524227066318, -30],
+        [11.641016151377546, -20],
+        [18.856406460551018, -8],
+        [24.287187078897965, 16],
+        [31.71796769724491, 43]
+      ],
+      "w": 30,
+      "name_en": null
+    },
+    {
+      "id": "grip_cap",
+      "de": "Griffboden",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [
+        [-42.56029104747196, -73],
+        [4.4397089525280435, -73],
+        [0.8320137979413076, -79],
+        [-42.16798620205869, -79]
+      ],
+      "w": 32,
+      "name_en": null
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [
+        [42.71796769724491, 43],
+        [48.71796769724491, 43],
+        [50.71796769724491, 24],
+        [47.71796769724491, 13],
+        [43.71796769724491, 14],
+        [45.71796769724491, 25]
+      ],
+      "w": 7,
+      "name_en": null
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [
+        [17.0, 6],
+        [82.71796769724492, 6],
+        [82.71796769724492, 43],
+        [75.71796769724492, 43],
+        [75.71796769724492, 13],
+        [17.0, 13]
+      ],
+      "w": 12,
+      "name_en": null
+    },
+    {
+      "id": "mag_release",
+      "de": "Magazinhalter",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.8,
+      "axis": "x",
+      "c": [84.0, 56],
+      "a0": 18.5,
+      "a1": 22.0,
+      "r": 4.2,
+      "segs": 20,
+      "name_en": null
+    },
+    {
+      "id": "upper",
+      "de": "Gehäuseschale",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 2,
+      "pts": [
+        [-116.3, 90],
+        [-99.29, 64],
+        [23.0, 64],
+        [50.0, 48],
+        [133.0, 48],
+        [151.79, 68],
+        [198.96, 68],
+        [214.98, 83],
+        [214.98, 110],
+        [201.63, 124],
+        [35.0, 124],
+        [22.0, 117],
+        [-95.24, 117],
+        [-116.3, 105]
+      ],
+      "w": 48,
+      "name_en": null
+    },
+    {
+      "id": "fore",
+      "de": "Vorderschaft",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 2,
+      "pts": [
+        [190.95, 80],
+        [213.8052, 61],
+        [248.088, 47],
+        [272.8478, 43],
+        [297.60760000000005, 55],
+        [324.272, 75],
+        [354.74559999999997, 72],
+        [381.41, 89],
+        [381.41, 108],
+        [354.74559999999997, 116],
+        [324.272, 117],
+        [297.60760000000005, 119],
+        [272.8478, 123],
+        [248.088, 128],
+        [213.8052, 121],
+        [190.95, 109]
+      ],
+      "w": 40,
+      "name_en": null
+    },
+    {
+      "id": "stock",
+      "de": "Schulterstück",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 2,
+      "pts": [
+        [-220.79000000000002, 41],
+        [-209.49050000000003, 38],
+        [-190.65800000000002, 46],
+        [-171.8255, 70],
+        [-156.7595, 79],
+        [-139.1825, 76],
+        [-122.86099999999999, 89],
+        [-99.0065, 91],
+        [-95.24, 94],
+        [-95.24, 110],
+        [-99.0065, 114],
+        [-122.86099999999999, 113],
+        [-139.1825, 118],
+        [-156.7595, 134],
+        [-171.8255, 144],
+        [-190.65800000000002, 123],
+        [-209.49050000000003, 114],
+        [-220.79000000000002, 103]
+      ],
+      "w": 38,
+      "name_en": null
+    },
+    {
+      "id": "heel",
+      "de": "Schulterpolster",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "rubber",
+      "bevel": 2,
+      "pts": [
+        [-224.84, 45],
+        [-219.98000000000002, 40],
+        [-215.12, 40],
+        [-215.12, 111],
+        [-221.60000000000002, 108],
+        [-224.84, 101]
+      ],
+      "w": 42,
+      "name_en": null
+    },
+    {
+      "id": "panel_l",
+      "de": "Seitenwange",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 0.8,
+      "pts": [
+        [-5.0, 91],
+        [29.0, 69],
+        [113.0, 69],
+        [134.0, 84],
+        [171.37, 84],
+        [186.5, 99],
+        [186.5, 112],
+        [47.0, 112],
+        [31.0, 103],
+        [-5.0, 103]
+      ],
+      "w": 3.2,
+      "x": 24.0,
+      "name_en": null
+    },
+    {
+      "id": "indicator_l",
+      "de": "Statusfeld",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "energy",
+      "bevel": 0.35,
+      "pts": [
+        [67.0, 88.2],
+        [89.0, 88.2],
+        [90.0, 89.2],
+        [90.0, 92.8],
+        [89.0, 93.8],
+        [67.0, 93.8],
+        [66.0, 92.8],
+        [66.0, 89.2]
+      ],
+      "w": 1.5,
+      "x": 25.55,
+      "name_en": null
+    },
+    {
+      "id": "grip_badge_l",
+      "de": "Griffplakette",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "brass",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-13.0, -30],
+      "a0": 14.6,
+      "a1": 16.5,
+      "r": 4,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "panel_r",
+      "de": "Seitenwange",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 0.8,
+      "pts": [
+        [-5.0, 91],
+        [29.0, 69],
+        [113.0, 69],
+        [134.0, 84],
+        [171.37, 84],
+        [186.5, 99],
+        [186.5, 112],
+        [47.0, 112],
+        [31.0, 103],
+        [-5.0, 103]
+      ],
+      "w": 3.2,
+      "x": -24.0,
+      "name_en": null
+    },
+    {
+      "id": "indicator_r",
+      "de": "Statusfeld",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "energy",
+      "bevel": 0.35,
+      "pts": [
+        [67.0, 88.2],
+        [89.0, 88.2],
+        [90.0, 89.2],
+        [90.0, 92.8],
+        [89.0, 93.8],
+        [67.0, 93.8],
+        [66.0, 92.8],
+        [66.0, 89.2]
+      ],
+      "w": 1.5,
+      "x": -25.55,
+      "name_en": null
+    },
+    {
+      "id": "grip_badge_r",
+      "de": "Griffplakette",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "brass",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-13.0, -30],
+      "a0": -14.6,
+      "a1": -16.5,
+      "r": 4,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "panel_marks",
+      "de": "Deckelschrauben",
+      "asm": "receiver",
+      "shape": "multi",
+      "mat": "trim",
+      "bevel": 0.25,
+      "items": [
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [40.0, 90],
+          "a0": 24.95,
+          "a1": 27.05,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [149.12, 96],
+          "a0": 24.95,
+          "a1": 27.05,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [40.0, 90],
+          "a0": -24.95,
+          "a1": -27.05,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [149.12, 96],
+          "a0": -24.95,
+          "a1": -27.05,
+          "r": 3,
+          "segs": 12
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "barrel",
+      "de": "Vordere Laufkontur",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [96, 0],
+      "a0": 365.39,
+      "a1": 593.23,
+      "r": 10,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "collar",
+      "de": "Frontanschluss",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "anodized",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [96, 0],
+      "a0": 371.62,
+      "a1": 392.09000000000003,
+      "r": 13,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "nose",
+      "de": "Kantige Stirnkappe",
+      "asm": "barrel",
+      "shape": "xprof",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 539.83,
+      "f1": 598.57,
+      "cu": 96,
+      "pts": [
+        [-12, -16],
+        [12, -16],
+        [17, -11],
+        [17, 11],
+        [12, 16],
+        [-12, 16],
+        [-17, 11],
+        [-17, -11]
+      ],
+      "cuts": [],
+      "name_en": null
+    },
+    {
+      "id": "face",
+      "de": "Stirnfläche",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "trim",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [96, 0],
+      "a0": 597.6800000000001,
+      "a1": 600.35,
+      "r": 12,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "face_dark",
+      "de": "Dunkle Stirn",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "graphite",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [96, 0],
+      "a0": 599.46,
+      "a1": 600.884,
+      "r": 9,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "base_rear",
+      "de": "Optiksockel",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 2,
+      "pts": [
+        [-43.0, 114],
+        [-15.0, 114],
+        [-12.0, 117],
+        [-12.0, 130],
+        [-15.0, 133],
+        [-43.0, 133],
+        [-46.0, 130],
+        [-46.0, 117]
+      ],
+      "w": 24,
+      "name_en": null
+    },
+    {
+      "id": "foot_rear",
+      "de": "Optikfuß",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "sight_anod",
+      "bevel": 0.8,
+      "pts": [
+        [-41.0, 131],
+        [-19.0, 131],
+        [-13.0, 150],
+        [-20.0, 155],
+        [-37.0, 155],
+        [-44.0, 148]
+      ],
+      "w": 18,
+      "name_en": null
+    },
+    {
+      "id": "base_front",
+      "de": "Optiksockel",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 2,
+      "pts": [
+        [66.0, 114],
+        [94.0, 114],
+        [97.0, 117],
+        [97.0, 130],
+        [94.0, 133],
+        [66.0, 133],
+        [63.0, 130],
+        [63.0, 117]
+      ],
+      "w": 24,
+      "name_en": null
+    },
+    {
+      "id": "foot_front",
+      "de": "Optikfuß",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "sight_anod",
+      "bevel": 0.8,
+      "pts": [
+        [68.0, 131],
+        [90.0, 131],
+        [96.0, 150],
+        [89.0, 155],
+        [72.0, 155],
+        [65.0, 148]
+      ],
+      "w": 18,
+      "name_en": null
+    },
+    {
+      "id": "scope_body",
+      "de": "Optikmittelstück",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "sight_anod",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": -46.0,
+      "a1": 106.0,
+      "r": 12,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "ocular",
+      "de": "Okulargehäuse",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "anodized",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": -58.0,
+      "a1": -22.0,
+      "r": 16,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "ocular_face",
+      "de": "Okularfläche",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "glass_scope",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": -59.0,
+      "a1": -57.0,
+      "r": 13,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "objective",
+      "de": "Objektivhaube",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "sight_anod",
+      "bevel": 0,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": 67.0,
+      "a1": 116.0,
+      "r": 13,
+      "segs": 24,
+      "r1": 19,
+      "name_en": null
+    },
+    {
+      "id": "rim",
+      "de": "Objektivrand",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "anodized",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": 109.0,
+      "a1": 119.0,
+      "r": 20,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "lens",
+      "de": "Objektivfläche",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "glass_scope",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [162, 0],
+      "a0": 118.0,
+      "a1": 120.0,
+      "r": 16,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "index",
+      "de": "Optikmarke",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.6,
+      "axis": "u",
+      "c": [15.0, 0],
+      "a0": 172,
+      "a1": 178,
+      "r": 5,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "scope_pin_l",
+      "de": "Optikplakette",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "trim",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-29.0, 140],
+      "a0": 8.7,
+      "a1": 10.4,
+      "r": 3.4,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "scope_pin_r",
+      "de": "Optikplakette",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "trim",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-29.0, 140],
+      "a0": -8.7,
+      "a1": -10.4,
+      "r": 3.4,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterFeld_l",
+      "de": "SchulterFeld l",
+      "asm": "stock",
+      "mat": "dark_metal",
+      "shape": "prof",
+      "pts": [
+        [-220.79000000000002, 70.14],
+        [-209.49050000000003, 48.64],
+        [-190.65800000000002, 56.78],
+        [-171.8255, 80.36],
+        [-156.7595, 86.7],
+        [-139.1825, 81.88],
+        [-122.86099999999999, 92.36],
+        [-99.0065, 94.22],
+        [-95.24, 101.52],
+        [-95.24, 102.64],
+        [-99.0065, 110.32],
+        [-122.86099999999999, 109.16],
+        [-139.1825, 111.28],
+        [-156.7595, 125.2],
+        [-171.8255, 132.16],
+        [-190.65800000000002, 110.68],
+        [-209.49050000000003, 101.84],
+        [-220.79000000000002, 74.48]
+      ],
+      "w": 3.8,
+      "x": 19.1,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterFeld_r",
+      "de": "SchulterFeld r",
+      "asm": "stock",
+      "mat": "dark_metal",
+      "shape": "prof",
+      "pts": [
+        [-220.79000000000002, 70.14],
+        [-209.49050000000003, 48.64],
+        [-190.65800000000002, 56.78],
+        [-171.8255, 80.36],
+        [-156.7595, 86.7],
+        [-139.1825, 81.88],
+        [-122.86099999999999, 92.36],
+        [-99.0065, 94.22],
+        [-95.24, 101.52],
+        [-95.24, 102.64],
+        [-99.0065, 110.32],
+        [-122.86099999999999, 109.16],
+        [-139.1825, 111.28],
+        [-156.7595, 125.2],
+        [-171.8255, 132.16],
+        [-190.65800000000002, 110.68],
+        [-209.49050000000003, 101.84],
+        [-220.79000000000002, 74.48]
+      ],
+      "w": 3.8,
+      "x": -19.1,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff0_l",
+      "de": "SchulterSchliff0 l",
+      "asm": "stock",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [-206.9795, 83.224],
+        [-173.081, 86.95],
+        [-171.8255, 127.72]
+      ],
+      "w": 1.6,
+      "x": 20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff0_r",
+      "de": "SchulterSchliff0 r",
+      "asm": "stock",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [-206.9795, 83.224],
+        [-173.081, 86.95],
+        [-171.8255, 127.72]
+      ],
+      "w": 1.6,
+      "x": -20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff1_l",
+      "de": "SchulterSchliff1 l",
+      "asm": "stock",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [
+        [-168.059, 90.255],
+        [-134.1605, 94.5846],
+        [-114.0725, 105.57],
+        [-166.80349999999999, 123.0733]
+      ],
+      "w": 1.6,
+      "x": 20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff1_r",
+      "de": "SchulterSchliff1 r",
+      "asm": "stock",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [
+        [-168.059, 90.255],
+        [-134.1605, 94.5846],
+        [-114.0725, 105.57],
+        [-166.80349999999999, 123.0733]
+      ],
+      "w": 1.6,
+      "x": -20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff2_l",
+      "de": "SchulterSchliff2 l",
+      "asm": "stock",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [
+        [-170.57, 89.5783],
+        [-168.059, 90.255],
+        [-166.80349999999999, 123.75],
+        [-169.3145, 124.625]
+      ],
+      "w": 1.6,
+      "x": 20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_SchulterSchliff2_r",
+      "de": "SchulterSchliff2 r",
+      "asm": "stock",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [
+        [-170.57, 89.5783],
+        [-168.059, 90.255],
+        [-166.80349999999999, 123.75],
+        [-169.3145, 124.625]
+      ],
+      "w": 1.6,
+      "x": -20.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontFeld_l",
+      "de": "FrontFeld l",
+      "asm": "support",
+      "mat": "dark_metal",
+      "shape": "prof",
+      "pts": [
+        [190.95, 93.63],
+        [213.8052, 69.4],
+        [248.088, 58.34],
+        [272.8478, 54.2],
+        [297.6076, 63.96],
+        [324.272, 80.88],
+        [354.7456, 78.16],
+        [381.41, 97.93],
+        [381.41, 99.26],
+        [354.7456, 108.96],
+        [324.272, 110.28],
+        [297.6076, 108.76],
+        [272.8478, 110.2],
+        [248.088, 115.04],
+        [213.8052, 111.4],
+        [190.95, 95.66]
+      ],
+      "w": 3.8,
+      "x": 20.1,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontFeld_r",
+      "de": "FrontFeld r",
+      "asm": "support",
+      "mat": "dark_metal",
+      "shape": "prof",
+      "pts": [
+        [190.95, 93.63],
+        [213.8052, 69.4],
+        [248.088, 58.34],
+        [272.8478, 54.2],
+        [297.6076, 63.96],
+        [324.272, 80.88],
+        [354.7456, 78.16],
+        [381.41, 97.93],
+        [381.41, 99.26],
+        [354.7456, 108.96],
+        [324.272, 110.28],
+        [297.6076, 108.76],
+        [272.8478, 110.2],
+        [248.088, 115.04],
+        [213.8052, 111.4],
+        [190.95, 95.66]
+      ],
+      "w": 3.8,
+      "x": -20.1,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff0_l",
+      "de": "FrontSchliff0 l",
+      "asm": "support",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [211.9006, 95.885],
+        [263.3248, 64.6346],
+        [265.2294, 106.8708]
+      ],
+      "w": 1.6,
+      "x": 21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff0_r",
+      "de": "FrontSchliff0 r",
+      "asm": "support",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [211.9006, 95.885],
+        [263.3248, 64.6346],
+        [265.2294, 106.8708]
+      ],
+      "w": 1.6,
+      "x": -21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff1_l",
+      "de": "FrontSchliff1 l",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [
+        [270.9432, 64.1277],
+        [322.36740000000003, 91.0],
+        [352.841, 101.5838],
+        [272.8478, 102.2]
+      ],
+      "w": 1.6,
+      "x": 21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff1_r",
+      "de": "FrontSchliff1 r",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [
+        [270.9432, 64.1277],
+        [322.36740000000003, 91.0],
+        [352.841, 101.5838],
+        [272.8478, 102.2]
+      ],
+      "w": 1.6,
+      "x": -21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff2_l",
+      "de": "FrontSchliff2 l",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [
+        [267.134, 64.7831],
+        [270.9432, 64.1277],
+        [272.8478, 103.0],
+        [269.03860000000003, 103.7308]
+      ],
+      "w": 1.6,
+      "x": 21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_FrontSchliff2_r",
+      "de": "FrontSchliff2 r",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [
+        [267.134, 64.7831],
+        [270.9432, 64.1277],
+        [272.8478, 103.0],
+        [269.03860000000003, 103.7308]
+      ],
+      "w": 1.6,
+      "x": -21.85,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "farwatch_Visierhaube",
+      "de": "Visierhaube",
+      "asm": "sight",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [
+        [-35.0, 168.96],
+        [65.0, 168.96],
+        [65.0, 172],
+        [44.0, 175],
+        [23.0, 180],
+        [8.0, 183],
+        [-18.0, 175],
+        [-35.0, 171]
+      ],
+      "w": 14,
+      "x": 0,
+      "bevel": 0.6,
+      "name_en": null
+    }
+  ],
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "support",
+      "de": "Stützbereich",
+      "en": "Support"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [0.0, 0, 0],
+      "part": "grip",
+      "note": "Haupthand, auf der Griffachse"
+    },
+    "Socket_SupportHand": {
+      "at": [255.92000000000002, 60, 0],
+      "part": "fore",
+      "note": "Unterseite des Vorderschafts"
+    },
+    "Socket_Muzzle": {
+      "at": [600.884, 96, 0],
+      "part": "face_dark",
+      "note": "Stirn der Mündungskrone auf der Laufachse"
+    },
+    "Socket_MagWell": {
+      "at": [111.5, 20, 0],
+      "part": "mag_well",
+      "note": "Einrastpunkt Magazin (Schnittstelle BMW-R)"
+    },
+    "Socket_Sight": {
+      "at": [-58.0, 162, 0],
+      "part": "ocular",
+      "note": "hinteres Okularende auf der Visierlinie"
+    },
+    "Socket_Objective": {
+      "at": [119.0, 162, 0],
+      "part": "rim",
+      "note": "Stirn des Objektivrings"
+    },
+    "Socket_Reticle": {
+      "at": [119.5, 162, 0],
+      "part": "lens",
+      "note": "gezeichnetes Absehen auf der Objektivlinse"
+    },
+    "Socket_Eye": {
+      "at": [29.0, 162, 0],
+      "part": "objective",
+      "sight_type": "fullscreen",
+      "std": true,
+      "note": "Augenpunkt 90 mm hinter dem Objektivring (Sitz wie Z1); im Zielen Vollbild mit Duplex, Waffe aus"
+    }
+  }
+}

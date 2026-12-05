@@ -1,0 +1,651 @@
+{
+  "INFO": {
+    "id": "SK01",
+    "kind": "weapon",
+    "name_de": "Swift-Rook",
+    "type_de": "Automatikgewehr",
+    "num": "01",
+    "provenance": {
+      "kind": "Annahme",
+      "source": "Gestaffelte Handschale und seitliche Lichtfenster. Griffgruppe und Magazin stammen aus Spindle, der sichtbare Swift-Laufabschluss aus Switchyard. Die neuen Außenformen sind freie Spielproportionen."
+    },
+    "nick": "Swift-Rook",
+    "name_en": "Swift-Rook",
+    "type": "auto_rifle",
+    "variant": "K",
+    "source_id": "Studie-Rook-01",
+    "signature_skin": "sfumato"
+  },
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf",
+      "en": "Barrel"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "support",
+      "de": "Stützbereich",
+      "en": "Support"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "part": "grip"
+    },
+    "Socket_SupportHand": {
+      "at": [
+        223,
+        45,
+        0
+      ],
+      "part": "chin"
+    },
+    "Socket_Muzzle": {
+      "at": [
+        511,
+        106,
+        0
+      ],
+      "part": "muzzle_face"
+    },
+    "Socket_MagWell": {
+      "at": [
+        117,
+        17.5,
+        0
+      ],
+      "part": "griffbruecke"
+    }
+  },
+  "PARTS": [
+    {
+      "id": "mag_release",
+      "de": "Magazinhalter",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.8,
+      "axis": "x",
+      "c": [74, 60],
+      "a0": 19,
+      "a1": 23.5,
+      "r": 5,
+      "segs": 20,
+      "name_en": "Magazine release",
+      "func": "Löst das Magazin",
+      "attach": "Druckknopf links"
+    },
+    {
+      "id": "grip",
+      "de": "Pistolengriff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "rubber",
+      "bevel": 6.5,
+      "pts": [[-8.746133917892847, 42], [-19.784609690826528, 12], [-31.8948822334847, -22], [-35.93335800641838, -52], [-42.14874831559185, -64], [-41.82824023990308, -74], [-32.364138624765324, -76], [-4.364138624765324, -76], [4.2435565298214115, -70], [1.923048454132637, -60], [7.602540378443866, -50], [6.282032302755091, -40], [12.961524227066318, -30], [11.641016151377546, -20], [18.856406460551018, -8], [24.287187078897965, 16], [32.25386608210715, 42]],
+      "w": 30,
+      "name_en": "Pistol grip",
+      "func": "Haupthand hält die Waffe; trägt Socket_Hand",
+      "attach": "mit Unterem Gehäuse verschraubt (fest)"
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [[43.25386608210715, 41], [49.25386608210715, 41], [51.25386608210715, 26], [48.25386608210715, 15], [44.25386608210715, 16], [46.25386608210715, 27]],
+      "w": 7,
+      "name_en": "Trigger",
+      "func": "Feuer auslösen (Zeigefinger)",
+      "attach": "Drehpunkt im Unteren Gehäuse"
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [[19, 8], [83.25386608210715, 8], [83.25386608210715, 43], [76.25386608210715, 43], [76.25386608210715, 15], [19, 15]],
+      "w": 12,
+      "name_en": "Trigger guard",
+      "func": "Schützt den Abzug, Fingerfreiraum ≥ 22 mm",
+      "attach": "Griff vorn und Unteres Gehäuse (fest)"
+    },
+    {
+      "id": "grip_cap",
+      "de": "Griffboden",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [[-42.56029104747196, -73], [4.4397089525280435, -73], [0.8320137979413076, -79], [-42.16798620205869, -79]],
+      "w": 32,
+      "name_en": "Grip cap",
+      "func": "Ausgestellter Abschluss; schützt den Griff",
+      "attach": "unten auf den Griff geschraubt"
+    },
+    {
+      "id": "selector",
+      "de": "Feuerwahlhebel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "accent",
+      "bevel": 0.8,
+      "pts": [[4, 66], [12, 66], [24, 68], [24, 72], [12, 74], [4, 74]],
+      "w": 3,
+      "x": 22.5,
+      "name_en": "Fire selector",
+      "func": "Sichern / Feuer, mit dem Daumen der Haupthand",
+      "attach": "Achse quer im Unteren Gehäuse"
+    },
+    {
+      "id": "magazine",
+      "de": "Magazin (gekrümmt)",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 3.0,
+      "move": {
+  "kind": "translate",
+  "pivot": [
+    108.0,
+    72,
+    0
+  ],
+  "vector_mm": [
+    22.3,
+    -158.4,
+    0
+  ],
+  "event": "reload",
+  "note": "Entnahme entlang der Magazinachse nach unten; Schacht nach unten offen",
+  "removable": true
+},
+      "pts": [[97.2347655342167, 17.5], [99.08874905742182, 8.138295858133262], [105.98663905761006, -21.187096099113546], [113.94532008561112, -50.36340359986673], [119.84043578639672, -69.73145056898352], [159.45115853605955, -64.1645265305809], [153.55604283527393, -44.79647956146411], [145.59736180727288, -15.620172060710928], [138.69947180708465, 13.70521989653588], [137.9479569461796, 17.5]],
+      "w": 24,
+      "cuts": [{"shape": "prof", "pts": [[109.9850883472898, -12.546530118277829], [139.6931304095369, -8.371337089475858], [139.38694958742477, -6.192747338244402], [109.67890752517766, -10.367940367046373]], "w": 3, "x": 12}, {"shape": "prof", "pts": [[109.9850883472898, -12.546530118277829], [139.6931304095369, -8.371337089475858], [139.38694958742477, -6.192747338244402], [109.67890752517766, -10.367940367046373]], "w": 3, "x": -12}, {"shape": "prof", "pts": [[113.43512039343467, -26.19924575002328], [143.14316245568176, -22.02405272122131], [142.83698163356962, -19.845462969989853], [113.12893957132252, -24.020655998791824]], "w": 3, "x": 12}, {"shape": "prof", "pts": [[113.43512039343467, -26.19924575002328], [143.14316245568176, -22.02405272122131], [142.83698163356962, -19.845462969989853], [113.12893957132252, -24.020655998791824]], "w": 3, "x": -12}, {"shape": "prof", "pts": [[117.1161691523032, -39.81949410013236], [146.82421121455033, -35.64430107133039], [146.5180303924382, -33.46571132009893], [116.80998833019105, -37.640904348900904]], "w": 3, "x": 12}, {"shape": "prof", "pts": [[117.1161691523032, -39.81949410013236], [146.82421121455033, -35.64430107133039], [146.5180303924382, -33.46571132009893], [116.80998833019105, -37.640904348900904]], "w": 3, "x": -12}, {"shape": "prof", "pts": [[106.21742342219534, 33.37602744412692], [109.71968280562058, 15.69134159588264], [113.60382695905844, -1.939673848023915], [131.4286521964067, 0.5654419692572645], [127.54450804296884, 18.19645741316382], [124.0422486595436, 35.881143261408084]], "w": 8, "x": 10}],
+      "name_en": "Magazine",
+      "func": "Hält die Patronen; leicht gekrümmt; entnehmbar",
+      "attach": "rastet im Magazinschacht ein (lösbar, Magazinhalter)"
+    },
+    {
+      "id": "magazine_base",
+      "de": "Magazinboden",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "parent_part": "magazine",
+      "pts": [[117.92948619939361, -67.90493080527443], [163.48181736150585, -61.50296816111142], [166.2188475754122, -69.70183801665162], [120.66651641329996, -76.10380066081463]],
+      "w": 27,
+      "name_en": "Magazine base plate",
+      "func": "Greifkante zum Herausziehen",
+      "attach": "am Magazin (fest)"
+    },
+    {
+      "id": "mag_band",
+      "de": "Bodenband",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [[116.43554591585755, -62.13135605330987], [158.02680480300353, -56.28608581298711], [160.13547358113493, -63.05852475042798], [118.54421469398898, -68.90379499075073]],
+      "w": 25,
+      "parent_part": "magazine",
+      "name_en": "Base band",
+      "func": "Metallband über dem Magazinboden; Greifkante",
+      "attach": "am Magazin"
+    },
+    {
+      "id": "griffbruecke",
+      "de": "griffbruecke",
+      "asm": "grip_controls",
+      "mat": "graphite",
+      "shape": "prof",
+      "pts": [[-34, 55], [-11, 37], [77, 37], [96, 17.5], [140, 17.5], [161, 42], [164, 65], [148, 77], [-18, 77]],
+      "w": 44,
+      "x": 0,
+      "bevel": 2
+    },
+    {
+      "id": "citadel",
+      "de": "Bastionskörper",
+      "asm": "receiver",
+      "mat": "shell",
+      "shape": "loft",
+      "rings": [[[-177, 123, 12.16], [-177, 109.66, 19], [-177, 81.82, 19], [-177, 65, 10.07], [-177, 65, -10.07], [-177, 81.82, -19], [-177, 109.66, -19], [-177, 123, -12.16]], [[-152, 147, 19.84], [-152, 125.61, 31], [-152, 80.97, 31], [-152, 54, 16.43], [-152, 54, -16.43], [-152, 80.97, -31], [-152, 125.61, -31], [-152, 147, -19.84]], [[-114, 160, 22.4], [-114, 134.93, 35], [-114, 82.61, 35], [-114, 51, 18.55], [-114, 51, -18.55], [-114, 82.61, -35], [-114, 134.93, -35], [-114, 160, -22.4]], [[36, 160, 22.4], [36, 134.24, 35], [36, 80.48, 35], [36, 48, 18.55], [36, 48, -18.55], [36, 80.48, -35], [36, 134.24, -35], [36, 160, -22.4]], [[100, 150, 19.2], [100, 128.84, 30], [100, 84.68, 30], [100, 58, 15.9], [100, 58, -15.9], [100, 84.68, -30], [100, 128.84, -30], [100, 150, -19.2]], [[150, 138, 16.64], [150, 121.9, 26], [150, 88.3, 26], [150, 68, 13.78], [150, 68, -13.78], [150, 88.3, -26], [150, 121.9, -26], [150, 138, -16.64]]],
+      "bevel": 0
+    },
+    {
+      "id": "reactor",
+      "de": "Fensterkern",
+      "asm": "support",
+      "mat": "dark_metal",
+      "shape": "loft",
+      "rings": [[[98, 141, 16.64], [98, 122.6, 26], [98, 84.2, 26], [98, 61, 13.78], [98, 61, -13.78], [98, 84.2, -26], [98, 122.6, -26], [98, 141, -16.64]], [[142, 151, 19.84], [142, 130.53, 31], [142, 87.81, 31], [142, 62, 16.43], [142, 62, -16.43], [142, 87.81, -31], [142, 130.53, -31], [142, 151, -19.84]], [[333, 147, 19.2], [333, 128.14, 30], [333, 88.78, 30], [333, 65, 15.9], [333, 65, -15.9], [333, 88.78, -30], [333, 128.14, -30], [333, 147, -19.2]], [[383, 134, 16.0], [383, 119.51, 25], [383, 89.27, 25], [383, 71, 13.25], [383, 71, -13.25], [383, 89.27, -25], [383, 119.51, -25], [383, 134, -16.0]]],
+      "bevel": 0
+    },
+    {
+      "id": "visor",
+      "de": "Vorderkrone",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "loft",
+      "rings": [[[297.0, 136, 17.92], [297.0, 125.19, 28], [297.0, 102.63, 28], [297.0, 89, 14.84], [297.0, 89, -14.84], [297.0, 102.63, -28], [297.0, 125.19, -28], [297.0, 136, -17.92]], [[310.3, 151, 24.32], [310.3, 135.82, 38], [310.3, 104.14, 38], [310.3, 85, 20.14], [310.3, 85, -20.14], [310.3, 104.14, -38], [310.3, 135.82, -38], [310.3, 151, -24.32]], [[351.6, 149, 24.32], [351.6, 135.43, 38], [351.6, 107.11, 38], [351.6, 90, 20.14], [351.6, 90, -20.14], [351.6, 107.11, -38], [351.6, 135.43, -38], [351.6, 149, -24.32]], [[374.0, 136, 17.28], [374.0, 127.49, 27], [374.0, 109.73, 27], [374.0, 99, 14.31], [374.0, 99, -14.31], [374.0, 109.73, -27], [374.0, 127.49, -27], [374.0, 136, -17.28]], [[385.2, 127, 13.44], [385.2, 122.17, 21], [385.2, 112.09, 21], [385.2, 106, 11.13], [385.2, 106, -11.13], [385.2, 112.09, -21], [385.2, 122.17, -21], [385.2, 127, -13.44]]],
+      "bevel": 0
+    },
+    {
+      "id": "chin",
+      "de": "Kinnplatte",
+      "asm": "support",
+      "mat": "graphite",
+      "shape": "loft",
+      "rings": [[[124, 90, 14.08], [124, 85.63, 22], [124, 76.51, 22], [124, 71, 11.66], [124, 71, -11.66], [124, 76.51, -22], [124, 85.63, -22], [124, 90, -14.08]], [[166, 91, 20.48], [166, 80.42, 32], [166, 58.34, 32], [166, 45, 16.96], [166, 45, -16.96], [166, 58.34, -32], [166, 80.42, -32], [166, 91, -20.48]], [[271, 91, 20.48], [271, 79.96, 32], [271, 56.92, 32], [271, 43, 16.96], [271, 43, -16.96], [271, 56.92, -32], [271, 79.96, -32], [271, 91, -20.48]], [[330, 93, 16.64], [330, 84.95, 26], [330, 68.15, 26], [330, 58, 13.78], [330, 58, -13.78], [330, 68.15, -26], [330, 84.95, -26], [330, 93, -16.64]], [[374, 93, 11.52], [374, 89.32, 18], [374, 81.64, 18], [374, 77, 9.54], [374, 77, -9.54], [374, 81.64, -18], [374, 89.32, -18], [374, 93, -11.52]]],
+      "bevel": 0
+    },
+    {
+      "id": "door_l",
+      "de": "Flankenplatte L",
+      "asm": "receiver",
+      "mat": "graphite",
+      "shape": "prof",
+      "pts": [[-139, 72], [-138, 126], [-120, 142], [-17, 142], [10, 129], [-17, 111], [-108, 111], [-108, 76]],
+      "w": 4,
+      "bevel": 2,
+      "x": 34
+    },
+    {
+      "id": "door_r",
+      "de": "Flankenplatte R",
+      "asm": "receiver",
+      "mat": "graphite",
+      "shape": "prof",
+      "pts": [[-139, 72], [-138, 126], [-120, 142], [-17, 142], [10, 129], [-17, 111], [-108, 111], [-108, 76]],
+      "w": 4,
+      "bevel": 2,
+      "x": -34
+    },
+    {
+      "id": "flash_l",
+      "de": "Signalband L",
+      "asm": "receiver",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[-125, 124], [-117, 132], [-58, 132], [-67, 124]],
+      "w": 1.8,
+      "bevel": 0.5,
+      "x": 36
+    },
+    {
+      "id": "flash_r",
+      "de": "Signalband R",
+      "asm": "receiver",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[-125, 124], [-117, 132], [-58, 132], [-67, 124]],
+      "w": 1.8,
+      "bevel": 0.5,
+      "x": -36
+    },
+    {
+      "id": "escutcheon_l",
+      "de": "Turmsignet L",
+      "asm": "receiver",
+      "mat": "trim",
+      "shape": "prof",
+      "pts": [[-5, 83], [-5, 91], [-12, 99], [-12, 110], [-7, 110], [-7, 106], [-2, 106], [-2, 110], [3, 110], [3, 106], [8, 106], [8, 110], [13, 110], [13, 99], [6, 91], [6, 83]],
+      "w": 2,
+      "bevel": 0.6,
+      "x": 35
+    },
+    {
+      "id": "escutcheon_r",
+      "de": "Turmsignet R",
+      "asm": "receiver",
+      "mat": "trim",
+      "shape": "prof",
+      "pts": [[-5, 83], [-5, 91], [-12, 99], [-12, 110], [-7, 110], [-7, 106], [-2, 106], [-2, 110], [3, 110], [3, 106], [8, 106], [8, 110], [13, 110], [13, 99], [6, 91], [6, 83]],
+      "w": 2,
+      "bevel": 0.6,
+      "x": -35
+    },
+    {
+      "id": "bay1_l",
+      "de": "Dunkles Fenster 1 L",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[136, 77], [157, 134], [194, 134], [173, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": 31
+    },
+    {
+      "id": "bay1_r",
+      "de": "Dunkles Fenster 1 R",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[136, 77], [157, 134], [194, 134], [173, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": -31
+    },
+    {
+      "id": "lamp1_l",
+      "de": "Lichtschlitz 1 L",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[146, 84], [162, 125], [175, 125], [159, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": 34
+    },
+    {
+      "id": "lamp1_r",
+      "de": "Lichtschlitz 1 R",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[146, 84], [162, 125], [175, 125], [159, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": -34
+    },
+    {
+      "id": "plate1_l",
+      "de": "Staffelplatte 1 L",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[124, 79], [144, 137], [159, 145], [168, 144], [150, 91], [136, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": 33
+    },
+    {
+      "id": "plate1_r",
+      "de": "Staffelplatte 1 R",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[124, 79], [144, 137], [159, 145], [168, 144], [150, 91], [136, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": -33
+    },
+    {
+      "id": "bay2_l",
+      "de": "Dunkles Fenster 2 L",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[190, 77], [211, 134], [248, 134], [227, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": 31
+    },
+    {
+      "id": "bay2_r",
+      "de": "Dunkles Fenster 2 R",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[190, 77], [211, 134], [248, 134], [227, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": -31
+    },
+    {
+      "id": "lamp2_l",
+      "de": "Lichtschlitz 2 L",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[200, 84], [216, 125], [229, 125], [213, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": 34
+    },
+    {
+      "id": "lamp2_r",
+      "de": "Lichtschlitz 2 R",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[200, 84], [216, 125], [229, 125], [213, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": -34
+    },
+    {
+      "id": "plate2_l",
+      "de": "Staffelplatte 2 L",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[178, 79], [198, 137], [213, 145], [222, 144], [204, 91], [190, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": 33
+    },
+    {
+      "id": "plate2_r",
+      "de": "Staffelplatte 2 R",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[178, 79], [198, 137], [213, 145], [222, 144], [204, 91], [190, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": -33
+    },
+    {
+      "id": "bay3_l",
+      "de": "Dunkles Fenster 3 L",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[244, 77], [265, 134], [302, 134], [281, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": 31
+    },
+    {
+      "id": "bay3_r",
+      "de": "Dunkles Fenster 3 R",
+      "asm": "support",
+      "mat": "anodized",
+      "shape": "prof",
+      "pts": [[244, 77], [265, 134], [302, 134], [281, 77]],
+      "w": 5,
+      "bevel": 1.5,
+      "x": -31
+    },
+    {
+      "id": "lamp3_l",
+      "de": "Lichtschlitz 3 L",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[254, 84], [270, 125], [283, 125], [267, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": 34
+    },
+    {
+      "id": "lamp3_r",
+      "de": "Lichtschlitz 3 R",
+      "asm": "support",
+      "mat": "energy",
+      "shape": "prof",
+      "pts": [[254, 84], [270, 125], [283, 125], [267, 84]],
+      "w": 2,
+      "bevel": 1,
+      "x": -34
+    },
+    {
+      "id": "plate3_l",
+      "de": "Staffelplatte 3 L",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[232, 79], [252, 137], [267, 145], [276, 144], [258, 91], [244, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": 33
+    },
+    {
+      "id": "plate3_r",
+      "de": "Staffelplatte 3 R",
+      "asm": "support",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[232, 79], [252, 137], [267, 145], [276, 144], [258, 91], [244, 77]],
+      "w": 9,
+      "bevel": 2,
+      "x": -33
+    },
+    {
+      "id": "nose_band_l",
+      "de": "Kronenstirn L",
+      "asm": "support",
+      "mat": "trim",
+      "shape": "prof",
+      "pts": [[325.0, 103], [332.7, 134], [337.6, 136], [330.6, 104]],
+      "w": 2,
+      "bevel": 0.6,
+      "x": 38
+    },
+    {
+      "id": "nose_band_r",
+      "de": "Kronenstirn R",
+      "asm": "support",
+      "mat": "trim",
+      "shape": "prof",
+      "pts": [[325.0, 103], [332.7, 134], [337.6, 136], [330.6, 104]],
+      "w": 2,
+      "bevel": 0.6,
+      "x": -38
+    },
+    {
+      "id": "visible_barrel",
+      "de": "Sichtbarer Lauf",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [106, 0],
+      "a0": 338,
+      "a1": 498,
+      "r": 12,
+      "segs": 24,
+      "name_en": "Sichtbarer Lauf",
+      "func": "Zeichnet die schmale Laufkontur vor der Schale",
+      "attach": "auf der sichtbaren Stirnfläche"
+    },
+    {
+      "id": "muzzle",
+      "de": "Mündungsabschluss",
+      "asm": "barrel",
+      "shape": "xprof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "f0": 478,
+      "f1": 510,
+      "cu": 106,
+      "pts": [[-11, -17], [11, -17], [17, -11], [17, 11], [11, 17], [-11, 17], [-17, 11], [-17, -11]],
+      "cuts": [],
+      "name_en": "Mündungsabschluss",
+      "func": "Fasst den sichtbaren Laufabschluss",
+      "attach": "zwischen den benachbarten Schalen"
+    },
+    {
+      "id": "muzzle_face",
+      "de": "Stirnfeld",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "graphite",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [106, 0],
+      "a0": 509,
+      "a1": 511,
+      "r": 11,
+      "segs": 24,
+      "name_en": "Stirnfeld",
+      "func": "Dunkles Endfeld",
+      "attach": "auf der sichtbaren Stirnfläche"
+    },
+    {
+      "id": "muzzle_edge",
+      "de": "Stirnkante",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "trim",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [106, 0],
+      "a0": 509,
+      "a1": 510.5,
+      "r": 13,
+      "segs": 24,
+      "name_en": "Stirnkante",
+      "func": "Fasst das dunkle Endfeld",
+      "attach": "auf der sichtbaren Stirnfläche"
+    },
+    {
+      "id": "bridge",
+      "de": "Durchbrochener Turmschaft",
+      "asm": "stock",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [[-355, 20], [-358, 125], [-342, 148], [-185, 148], [-153, 133], [-120, 130], [-120, 89], [-162, 84], [-209, 70], [-308, 23], [-332, 13]],
+      "w": 46,
+      "x": 0,
+      "bevel": 2,
+      "cuts": [{"shape": "prof", "pts": [[-327, 48], [-327, 116], [-317, 126], [-212, 126], [-191, 115], [-206, 105], [-291, 63]], "w": 65}]
+    },
+    {
+      "id": "heel",
+      "de": "Abgesetzte Turmferse",
+      "asm": "stock",
+      "mat": "graphite",
+      "shape": "prof",
+      "pts": [[-364, 28], [-364, 119], [-357, 130], [-348, 128], [-346, 26], [-354, 19]],
+      "w": 49,
+      "x": 0,
+      "bevel": 2
+    }
+  ]
+}

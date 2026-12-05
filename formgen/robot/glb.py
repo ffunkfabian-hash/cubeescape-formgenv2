@@ -17,7 +17,7 @@ def linear(color: str) -> list[float]:
     return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).round(5).tolist()
 
 
-def materials(skin: str, roles, path=ROOT / 'skins.toml'):
+def materials(skin: str, roles, path=ROOT / 'skins.toml', *, palette_alpha=False):
     data = tomllib.loads(Path(path).read_text())
     style = data['skins'][skin]
     out = []
@@ -30,6 +30,9 @@ def materials(skin: str, roles, path=ROOT / 'skins.toml'):
                  doubleSided=True)
         if base.get('emit'):
             m['emissiveFactor'] = color
+        if palette_alpha and base.get('alpha', 1) < 1:
+            m['alphaMode'] = 'BLEND'
+            m['pbrMetallicRoughness']['baseColorFactor'][3] = base['alpha']
         out.append(m)
     return out
 
@@ -108,7 +111,8 @@ def build(document, skin: str, *, shell_texture=None) -> bytes:
         children.append(len(nodes) - 1)
     nodes.append(dict(name=document['info']['id'], children=children, extras=dict(basic_model=document['info']['id'], units='m', skin=skin)))
     gltf = dict(asset=dict(version='2.0', generator='formgen.robot.glb'), scene=0, scenes=[dict(nodes=[len(nodes) - 1])], nodes=nodes, meshes=meshes,
-                materials=materials(skin, roles), accessors=accessors, bufferViews=views, buffers=[dict(byteLength=len(blob))])
+                materials=materials(skin, roles, palette_alpha=document['info'].get('palette_alpha', False)),
+                accessors=accessors, bufferViews=views, buffers=[dict(byteLength=len(blob))])
     if shell_texture:
         blob.extend(bytes(-len(blob) % 4))
         image_view = len(views)

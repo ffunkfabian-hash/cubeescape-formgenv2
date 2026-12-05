@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];GOLDEN=ROOT/'tests/golden.json'
 def collect(images=False):
     files=list((ROOT/'out/specs').glob('*.json'))+list((ROOT/'out/prompts').glob('*.json'))
     if images:files+=list((ROOT/'out/views').glob('*/*.png'))+list((ROOT/'out/sheets').glob('*.html'))
-    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+    return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 def model(path):
     return path.split('/')[2].split('.')[0]

@@ -421,18 +421,35 @@ class ReleaseTests(Fixture):
         self.assertIn('id="linie-extended-B" open><summary><span>B · Plumb Line</span>', series)
 
     def test_swift_selection_is_visible_as_one_family(self):
-        from formgen import geom, model, spec
         from formgen.models.weapons.swift_series import SHEETS
 
-        for sid, source in SHEETS.items():
-            sheet(self.out, sid, spec.build(geom.evaluate(model.normalize(source.author(None)))))
+        for sid in SHEETS:
+            published_spec = ROOT/'out/specs'/f'{sid}.spec.json'
+            sheet(self.out, sid, json.loads(published_spec.read_bytes()))
         self.prepare()
         items = [item for item in site.collect(self.out) if item.get('family') == 'swift']
-        self.assertEqual([item['id'] for item in items], list(SHEETS))
+        ordered_ids = [f'S{line}{number}' for _, _, numbers in site.CATEGORIES
+                       for number in numbers for line in 'ABCDEFGHJKLM']
+        self.assertEqual([item['id'] for item in items], ordered_ids)
+        self.assertCountEqual(ordered_ids, SHEETS)
         self.assertEqual(items[4]['swatches'][0], '#B07A4D')
         for item in items:
-            self.assertEqual(item['line_name'], item['id'][1] + ' · ' + item['nick'].removeprefix('Swift-'))
-        self.assertIn('data-family-chip="swift" aria-pressed="false">SWIFT-Serie <small>8</small>', self.page('waffen.html'))
+            self.assertEqual(item['line_name'], item['id'][1] + ' · ' + item['nick'].split('-', 1)[1])
+        prefixes = (
+            'Impulsgewehr · Echo-', 'Scout-Gewehr · Bacon-', 'Revolver · Knell-', 'Pistole · Wisp-',
+            'Maschinenpistole · Staccato-', 'Bogen · Yew-', 'Schrotflinte · Thunderclap-',
+            'Scharfschützengewehr · Farwatch-', 'Fusionsgewehr · Kiln-', 'Lineares Fusionsgewehr · Sunspike-',
+            'Spurgewehr · Afterglow-', 'Granatwerfer · Tumbler-', 'Raketenwerfer · Comet-',
+            'Maschinengewehr · Drumroll-', 'Schwert · Gloaming-', 'Glefe · Pennant-',
+        )
+        for index, prefix in enumerate(prefixes, start=2):
+            number = f'{index:02}'
+            children = [item for item in items if item['type_num'] == number]
+            for parent, child in zip(items[:12], children, strict=True):
+                self.assertEqual(child['line'], parent['line'])
+                self.assertEqual(child['name'], prefix + parent['nick'].removeprefix('Swift-'))
+                self.assertEqual(child['skin_id'], parent['skin_id'])
+        self.assertIn('data-family-chip="swift" aria-pressed="false">SWIFT-Serie <small>204</small>', self.page('waffen.html'))
 
     def test_every_series_follows_one_naming_standard(self):   # Nutzer 29.11.2026: „alles auf einen Standard ziehen“
         self.assertEqual([name for name, _ in sorted(site.FAMILIES.values(), key=lambda f: f[1])],

@@ -1,0 +1,1022 @@
+{
+  "INFO": {
+    "id": "SJ08",
+    "kind": "weapon",
+    "nick": "Thunderclap-Halo",
+    "name_de": "Thunderclap-Halo",
+    "name_en": "Thunderclap-Halo",
+    "num": "08",
+    "variant": "J",
+    "type": "shotgun",
+    "type_de": "Schrotflinte",
+    "source_id": "SJ08",
+    "signature_skin": "elfenbein",
+    "hero_with_sight": true,
+    "provenance": {
+      "kind": "Annahme",
+      "source": "ThunderclapHalo08",
+      "reference_type08": "K08",
+      "static_prop": true
+    }
+  },
+  "PARTS": [
+    {
+      "id": "grip",
+      "de": "Pistolengriff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "rubber",
+      "bevel": 6.5,
+      "pts": [
+        [-8.210235533030602, 44],
+        [-19.784609690826528, 12],
+        [-31.8948822334847, -22],
+        [-35.93335800641838, -52],
+        [-42.14874831559185, -64],
+        [-41.82824023990308, -74],
+        [-32.364138624765324, -76],
+        [-4.364138624765324, -76],
+        [4.2435565298214115, -70],
+        [1.923048454132637, -60],
+        [7.602540378443866, -50],
+        [6.282032302755091, -40],
+        [12.961524227066318, -30],
+        [11.641016151377546, -20],
+        [18.856406460551018, -8],
+        [24.287187078897965, 16],
+        [32.7897644669694, 44]
+      ],
+      "w": 30,
+      "name_en": null
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [
+        [43.7897644669694, 43],
+        [49.7897644669694, 43],
+        [51.7897644669694, 28],
+        [48.7897644669694, 17],
+        [44.7897644669694, 18],
+        [46.7897644669694, 29]
+      ],
+      "w": 7,
+      "name_en": null
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [
+        [16.0, 10],
+        [80.0, 10],
+        [84.28, 14],
+        [84.28, 45],
+        [77.0, 45],
+        [77.0, 17],
+        [16.0, 17]
+      ],
+      "w": 12,
+      "name_en": null
+    },
+    {
+      "id": "grip_cap",
+      "de": "Griffboden",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 1.5,
+      "pts": [
+        [-42.56029104747196, -73],
+        [4.4397089525280435, -73],
+        [0.8320137979413076, -79],
+        [-42.16798620205869, -79]
+      ],
+      "w": 32,
+      "name_en": null
+    },
+    {
+      "id": "sight_mount",
+      "de": "Kimmenfuß",
+      "asm": "sight",
+      "shape": "multi",
+      "mat": "sight_anod",
+      "bevel": 0.8,
+      "items": [
+        {
+          "shape": "box",
+          "f0": -39.0,
+          "f1": -19.0,
+          "u0": 127.5,
+          "u1": 131.5,
+          "w": 24.0
+        },
+        {
+          "shape": "prof",
+          "pts": [
+            [-37.0, 131],
+            [-21.0, 131],
+            [-23.0, 136.0],
+            [-37.0, 136.0]
+          ],
+          "w": 18.0
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "sight_clamp",
+      "de": "Klemmhebel",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "accent",
+      "bevel": 0.4,
+      "pts": [
+        [-36.0, 128.8],
+        [-24.0, 128.8],
+        [-22.0, 131.2],
+        [-36.0, 131.6]
+      ],
+      "w": 1.8,
+      "x": 12.9,
+      "name_en": null
+    },
+    {
+      "id": "sight_rear",
+      "de": "Kimmenblatt",
+      "asm": "sight",
+      "shape": "xprof",
+      "mat": "sight_anod",
+      "bevel": 0,
+      "f0": -36.0,
+      "f1": -33.0,
+      "cu": 139.0,
+      "pts": [
+        [-6.4, -3.5],
+        [6.4, -3.5],
+        [9.129776756996518, 2.8],
+        [5.929776756996517, 4.0],
+        [3.745955351399304, -2.0],
+        [-3.745955351399304, -2.0],
+        [-5.929776756996517, 4.0],
+        [-9.129776756996518, 2.8]
+      ],
+      "cuts": [],
+      "name_en": null
+    },
+    {
+      "id": "sight_front",
+      "de": "Korn",
+      "asm": "sight",
+      "shape": "multi",
+      "mat": "sight_anod",
+      "bevel": 0.4,
+      "items": [
+        {
+          "shape": "prof",
+          "pts": [
+            [548.6600000000001, 127.5],
+            [561.5, 127.5],
+            [557.755, 137.4],
+            [556.15, 137.4]
+          ],
+          "w": 2.6
+        },
+        {
+          "shape": "box",
+          "f0": 547.59,
+          "f1": 562.57,
+          "u0": 127.5,
+          "u1": 130.5,
+          "w": 8
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "sight_glass",
+      "de": "Kornkopf",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.2,
+      "axis": "f",
+      "c": [139.0, 0],
+      "a0": 554.866,
+      "a1": 557.862,
+      "r": 1.8,
+      "segs": 20,
+      "name_en": null
+    },
+    {
+      "id": "upper",
+      "de": "Gehäuse",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 2,
+      "pts": [
+        [-74.4, 72],
+        [-61.0, 60],
+        [109.96000000000001, 60],
+        [127.08, 72],
+        [165.6, 72],
+        [176.3, 82],
+        [176.3, 112],
+        [167.74, 120],
+        [-62.0, 120],
+        [-74.4, 109]
+      ],
+      "w": 43,
+      "name_en": null
+    },
+    {
+      "id": "lower",
+      "de": "Unterrahmen",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 2,
+      "pts": [
+        [-62.0, 74],
+        [-59.0, 54],
+        [-43.0, 43],
+        [87.49, 43],
+        [96.05, 32],
+        [146.34, 32],
+        [158.11, 43],
+        [158.11, 77]
+      ],
+      "w": 40,
+      "name_en": null
+    },
+    {
+      "id": "rail",
+      "de": "Sockel der hinteren Visiermarke",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "anodized",
+      "bevel": 0.8,
+      "pts": [
+        [-55.0, 118],
+        [45.0, 118],
+        [48.0, 121],
+        [48.0, 125],
+        [45.0, 128],
+        [-55.0, 128],
+        [-58.0, 125],
+        [-58.0, 121]
+      ],
+      "w": 21,
+      "name_en": null
+    },
+    {
+      "id": "loading_gate",
+      "de": "Dunkles Unterfeld",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 0.5,
+      "pts": [
+        [107.285, 31],
+        [141.525, 31],
+        [143.13, 32.5],
+        [143.13, 33.5],
+        [141.525, 35],
+        [107.285, 35],
+        [105.68, 33.5],
+        [105.68, 32.5]
+      ],
+      "w": 26,
+      "name_en": null
+    },
+    {
+      "id": "side_l",
+      "de": "Gehäusewange",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "brass",
+      "bevel": 1,
+      "pts": [
+        [-58.0, 85],
+        [-45.0, 72],
+        [34.0, 72],
+        [45.0, 83],
+        [136.71, 83],
+        [148.48000000000002, 94],
+        [148.48000000000002, 105],
+        [-50.0, 105],
+        [-58.0, 97]
+      ],
+      "w": 3.8,
+      "x": 21.5,
+      "name_en": null
+    },
+    {
+      "id": "light_l",
+      "de": "Statusfenster",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "energy",
+      "bevel": 0.4,
+      "pts": [
+        [76.0, 91],
+        [99.26, 91],
+        [100.33, 92],
+        [100.33, 96],
+        [99.26, 97],
+        [76.0, 97],
+        [75.0, 96],
+        [75.0, 92]
+      ],
+      "w": 1.3,
+      "x": 23.35,
+      "name_en": null
+    },
+    {
+      "id": "grip_badge_l",
+      "de": "Griffplakette",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "brass",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-13.0, -30],
+      "a0": 14.5,
+      "a1": 16.6,
+      "r": 3.8,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "index_l",
+      "de": "Orange Markierung",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [67.0, 51],
+      "a0": 19.4,
+      "a1": 21.4,
+      "r": 3.7,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "side_r",
+      "de": "Gehäusewange",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "brass",
+      "bevel": 1,
+      "pts": [
+        [-58.0, 85],
+        [-45.0, 72],
+        [34.0, 72],
+        [45.0, 83],
+        [136.71, 83],
+        [148.48000000000002, 94],
+        [148.48000000000002, 105],
+        [-50.0, 105],
+        [-58.0, 97]
+      ],
+      "w": 3.8,
+      "x": -21.5,
+      "name_en": null
+    },
+    {
+      "id": "light_r",
+      "de": "Statusfenster",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "energy",
+      "bevel": 0.4,
+      "pts": [
+        [76.0, 91],
+        [99.26, 91],
+        [100.33, 92],
+        [100.33, 96],
+        [99.26, 97],
+        [76.0, 97],
+        [75.0, 96],
+        [75.0, 92]
+      ],
+      "w": 1.3,
+      "x": -23.35,
+      "name_en": null
+    },
+    {
+      "id": "grip_badge_r",
+      "de": "Griffplakette",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "brass",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-13.0, -30],
+      "a0": -14.5,
+      "a1": -16.6,
+      "r": 3.8,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "index_r",
+      "de": "Orange Markierung",
+      "asm": "grip_controls",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [67.0, 51],
+      "a0": -19.4,
+      "a1": -21.4,
+      "r": 3.7,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "spine",
+      "de": "Laufkontur",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [100, 0],
+      "a0": 144.20000000000002,
+      "a1": 571.13,
+      "r": 12.5,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "underspine",
+      "de": "Unterrohr",
+      "asm": "ammo",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [71, 0],
+      "a0": 142.06,
+      "a1": 520.84,
+      "r": 10,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "under_cap",
+      "de": "Unterer Abschluss",
+      "asm": "ammo",
+      "shape": "cyl",
+      "mat": "anodized",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [71, 0],
+      "a0": 508.0,
+      "a1": 527.26,
+      "r": 11.5,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "nose",
+      "de": "Metallene Frontkappe",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "anodized",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [100, 0],
+      "a0": 548.6600000000001,
+      "a1": 572.2,
+      "r": 15,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "muzzle_crown",
+      "de": "Stirnrand",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "trim",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [100, 0],
+      "a0": 571.13,
+      "a1": 574.34,
+      "r": 13,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "front_face",
+      "de": "Dunkles Stirnfeld",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.6,
+      "axis": "f",
+      "c": [100, 0],
+      "a0": 573.8050000000001,
+      "a1": 575.4100000000001,
+      "r": 9,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "rib",
+      "de": "Schmaler Rückensteg",
+      "asm": "barrel",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 1,
+      "pts": [
+        [146.34, 110],
+        [543.3100000000001, 110],
+        [562.57, 120],
+        [562.57, 128],
+        [533.6800000000001, 128],
+        [522.98, 119],
+        [164.53, 119],
+        [146.34, 116]
+      ],
+      "w": 12,
+      "name_en": null
+    },
+    {
+      "id": "pump",
+      "de": "Vorderschaft",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "brass",
+      "bevel": 2,
+      "pts": [
+        [219.10000000000002, 63],
+        [231.6083, 53],
+        [249.47729999999999, 45],
+        [269.1332, 44],
+        [292.3629, 47],
+        [313.8057, 44],
+        [337.03540000000004, 35],
+        [358.4782, 30],
+        [372.77340000000004, 32],
+        [387.06860000000006, 45],
+        [397.79, 62],
+        [397.79, 81],
+        [387.06860000000006, 90],
+        [372.77340000000004, 95],
+        [358.4782, 99],
+        [337.03540000000004, 101],
+        [313.8057, 100],
+        [292.3629, 97],
+        [269.1332, 94],
+        [249.47729999999999, 90],
+        [231.6083, 86],
+        [219.10000000000002, 78]
+      ],
+      "w": 49,
+      "name_en": null
+    },
+    {
+      "id": "stock",
+      "de": "Schulterstück",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 2,
+      "pts": [
+        [-271.62, 17],
+        [-252.23999999999998, 17],
+        [-198.66, 54],
+        [-175.85999999999999, 73],
+        [-81.24, 73],
+        [-67.56, 85],
+        [-67.56, 115],
+        [-243.11999999999998, 115],
+        [-271.62, 99]
+      ],
+      "w": 37,
+      "name_en": null,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-243.11999999999998, 72],
+            [-229.44, 69],
+            [-203.22, 72],
+            [-171.29999999999998, 83],
+            [-145.07999999999998, 91],
+            [-137.1, 96],
+            [-173.57999999999998, 96],
+            [-206.64, 89],
+            [-231.71999999999997, 81]
+          ],
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "cheek_l",
+      "de": "Schaftwange",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 1,
+      "pts": [
+        [-257.94, 52],
+        [-239.7, 52],
+        [-191.82, 87],
+        [-123.41999999999999, 87],
+        [-113.16, 96],
+        [-113.16, 102],
+        [-241.98, 102],
+        [-257.94, 89]
+      ],
+      "w": 3.2,
+      "x": 18.5,
+      "name_en": null,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-243.11999999999998, 72],
+            [-229.44, 69],
+            [-203.22, 72],
+            [-171.29999999999998, 83],
+            [-145.07999999999998, 91],
+            [-137.1, 96],
+            [-173.57999999999998, 96],
+            [-206.64, 89],
+            [-231.71999999999997, 81]
+          ],
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "cheek_r",
+      "de": "Schaftwange",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 1,
+      "pts": [
+        [-257.94, 52],
+        [-239.7, 52],
+        [-191.82, 87],
+        [-123.41999999999999, 87],
+        [-113.16, 96],
+        [-113.16, 102],
+        [-241.98, 102],
+        [-257.94, 89]
+      ],
+      "w": 3.2,
+      "x": -18.5,
+      "name_en": null,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-243.11999999999998, 72],
+            [-229.44, 69],
+            [-203.22, 72],
+            [-171.29999999999998, 83],
+            [-145.07999999999998, 91],
+            [-137.1, 96],
+            [-173.57999999999998, 96],
+            [-206.64, 89],
+            [-231.71999999999997, 81]
+          ],
+          "w": 55
+        }
+      ]
+    },
+    {
+      "id": "heel",
+      "de": "Schulterpolster",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "rubber",
+      "bevel": 2,
+      "pts": [
+        [-280.74, 20],
+        [-277.32, 17],
+        [-267.06, 17],
+        [-267.06, 107],
+        [-273.9, 113],
+        [-280.74, 107]
+      ],
+      "w": 42,
+      "name_en": null
+    },
+    {
+      "id": "seal_l",
+      "de": "Schaftplakette",
+      "asm": "stock",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-227.16, 93],
+      "a0": 19.299999999999997,
+      "a1": 21.2,
+      "r": 4.5,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "seal_r",
+      "de": "Schaftplakette",
+      "asm": "stock",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.6,
+      "axis": "x",
+      "c": [-227.16, 93],
+      "a0": -19.299999999999997,
+      "a1": -21.2,
+      "r": 4.5,
+      "segs": 24,
+      "name_en": null
+    },
+    {
+      "id": "case_pins",
+      "de": "Deckelschrauben",
+      "asm": "receiver",
+      "shape": "multi",
+      "mat": "trim",
+      "bevel": 0.25,
+      "items": [
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [53.0, 94],
+          "a0": 22.7,
+          "a1": 24.8,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [124.94, 94],
+          "a0": 22.7,
+          "a1": 24.8,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [53.0, 94],
+          "a0": -22.7,
+          "a1": -24.8,
+          "r": 3,
+          "segs": 12
+        },
+        {
+          "shape": "cyl",
+          "axis": "x",
+          "c": [124.94, 94],
+          "a0": -22.7,
+          "a1": -24.8,
+          "r": 3,
+          "segs": 12
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "thunder_Vorderwange_l",
+      "de": "Vorderwange l",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [219.10000000000002, 69.9],
+        [231.6083, 57.62],
+        [249.47729999999999, 51.3],
+        [269.1332, 51.0],
+        [292.3629, 54.0],
+        [313.8057, 51.84],
+        [337.03540000000004, 44.24],
+        [358.4782, 39.66],
+        [372.77340000000004, 40.82],
+        [387.06860000000006, 51.3],
+        [397.79, 70.74],
+        [397.79, 72.45],
+        [387.06860000000006, 82.35],
+        [372.77340000000004, 84.29],
+        [358.4782, 87.27],
+        [337.03540000000004, 89.78],
+        [313.8057, 90.48],
+        [292.3629, 88.5],
+        [269.1332, 85.5],
+        [249.47729999999999, 82.35],
+        [231.6083, 80.39],
+        [219.10000000000002, 71.25]
+      ],
+      "w": 3.8,
+      "x": 24.6,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "thunder_Vorderwange_r",
+      "de": "Vorderwange r",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [219.10000000000002, 69.9],
+        [231.6083, 57.62],
+        [249.47729999999999, 51.3],
+        [269.1332, 51.0],
+        [292.3629, 54.0],
+        [313.8057, 51.84],
+        [337.03540000000004, 44.24],
+        [358.4782, 39.66],
+        [372.77340000000004, 40.82],
+        [387.06860000000006, 51.3],
+        [397.79, 70.74],
+        [397.79, 72.45],
+        [387.06860000000006, 82.35],
+        [372.77340000000004, 84.29],
+        [358.4782, 87.27],
+        [337.03540000000004, 89.78],
+        [313.8057, 90.48],
+        [292.3629, 88.5],
+        [269.1332, 85.5],
+        [249.47729999999999, 82.35],
+        [231.6083, 80.39],
+        [219.10000000000002, 71.25]
+      ],
+      "w": 3.8,
+      "x": -24.6,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "thunder_Emailleschwung_l",
+      "de": "Emailleschwung l",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [238.75590000000003, 70.59],
+        [274.4939, 66.1923],
+        [310.23190000000005, 66.5],
+        [347.7568, 67.6],
+        [372.77340000000004, 75.47],
+        [344.183, 74.8733],
+        [308.445, 72.545],
+        [274.4939, 70.6923]
+      ],
+      "w": 1.6,
+      "x": 26.35,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "thunder_Emailleschwung_r",
+      "de": "Emailleschwung r",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [238.75590000000003, 70.59],
+        [274.4939, 66.1923],
+        [310.23190000000005, 66.5],
+        [347.7568, 67.6],
+        [372.77340000000004, 75.47],
+        [344.183, 74.8733],
+        [308.445, 72.545],
+        [274.4939, 70.6923]
+      ],
+      "w": 1.6,
+      "x": -26.35,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "thunder_Emailzeichen_l",
+      "de": "Emailzeichen l",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "energy",
+      "pts": [
+        [329.8878, 69.2308],
+        [340.60920000000004, 70.7417],
+        [333.46160000000003, 78.2846],
+        [324.52709999999996, 76.2154]
+      ],
+      "w": 1.6,
+      "x": 26.35,
+      "bevel": 0.6,
+      "name_en": null
+    },
+    {
+      "id": "thunder_Emailzeichen_r",
+      "de": "Emailzeichen r",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "energy",
+      "pts": [
+        [329.8878, 69.2308],
+        [340.60920000000004, 70.7417],
+        [333.46160000000003, 78.2846],
+        [324.52709999999996, 76.2154]
+      ],
+      "w": 1.6,
+      "x": -26.35,
+      "bevel": 0.6,
+      "name_en": null
+    }
+  ],
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    },
+    {
+      "id": "mechanism",
+      "de": "Bewegliche Mechanik",
+      "en": "Moving mechanism"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [0.0, 0, 0],
+      "part": "grip",
+      "note": "Haupthand, auf der Griffachse"
+    },
+    "Socket_SupportHand": {
+      "at": [310.05, 45, 0],
+      "part": "pump",
+      "note": "Unterseite der Pumpe; bewegt sich mit ihr"
+    },
+    "Socket_Muzzle": {
+      "at": [575.4100000000001, 100, 0],
+      "part": "front_face",
+      "note": "Stirn der Mündungskrone auf der Laufachse"
+    },
+    "Socket_LoadingGate": {
+      "at": [124.94, 32, 0],
+      "part": "loading_gate",
+      "note": "Patronen einzeln von unten"
+    },
+    "Socket_Reticle": {
+      "at": [556.15, 139.0, 0],
+      "part": "sight_glass"
+    },
+    "Socket_Sight": {
+      "at": [-36.0, 139.0, 0],
+      "part": "sight_rear",
+      "note": "Kimme (Rückseite des Kimmenblatts) auf der Visierlinie"
+    },
+    "Socket_Eye": {
+      "at": [-112.02, 139.0, 0],
+      "part": "sight_rear",
+      "sight_type": "iron",
+      "std": false,
+      "deck": 128,
+      "note": "70 mm hinter der Kimme, eigene Linie Schiene + 11 mm"
+    }
+  }
+}
