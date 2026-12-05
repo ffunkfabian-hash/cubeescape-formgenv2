@@ -423,9 +423,17 @@ class ReleaseTests(Fixture):
     def test_swift_selection_is_visible_as_one_family(self):
         from formgen.models.weapons.swift_series import SHEETS
 
-        for sid in SHEETS:
+        # Die veröffentlichten Specs gehören zum Git-Stand und sind die Eingabe des Viewers.
+        for sid, source in SHEETS.items():
             published_spec = ROOT/'out/specs'/f'{sid}.spec.json'
-            sheet(self.out, sid, json.loads(published_spec.read_bytes()))
+            document = json.loads(published_spec.read_bytes())
+            author = source.author(None)
+            with self.subTest(sheet=sid):
+                self.assertEqual(document['sheet']['nick'], author['INFO']['nick'])
+                self.assertEqual(document['source']['sha256'], build.file_hash(source.source_path))
+                self.assertCountEqual([p['source_id'] for p in document['parts']],
+                                      [p['id'] for p in author['PARTS']])
+            sheet(self.out, sid, document)
         self.prepare()
         items = [item for item in site.collect(self.out) if item.get('family') == 'swift']
         ordered_ids = [f'S{line}{number}' for _, _, numbers in site.CATEGORIES

@@ -292,19 +292,25 @@ class SwiftTests(unittest.TestCase):
             self.assertEqual(rim["cuts"][0]["pts"], glass["pts"])
             self.assertGreater(abs(rim["x"]) + rim["w"]/2, abs(glass["x"]) + glass["w"]/2)
 
-    def test_pulse_housing_has_no_open_side_gap(self):
-        for parent_id in APPROVED:
+    def test_procedural_echo_housing_has_no_open_side_gap(self):
+        # Diese vier Loft-Konturen gehören zum Studiengenerator. Die freigegebenen
+        # Registermodelle besitzen eigene Gehäuse und werden gegen ihre Studien geprüft.
+        expected = {"tail", "body", "fore", "palm"}
+        for parent_id, parent in swift_series.AUTO_RIFLES.items():
             sid = parent_id[:2] + "02"
-            parts = swift_series.SHEETS[sid].author(None)["PARTS"]
+            parts = swift_series.EchoSheet(sid, parent=parent).author(None)["PARTS"]
+            housings = [part for part in parts if part["id"] in expected]
+            self.assertCountEqual([part["id"] for part in housings], expected, sid)
             contours = [
                 [(ring[0][0], min(p[1] for p in ring), max(p[1] for p in ring))
                  for ring in part["rings"]]
-                for part in parts if part["id"] in {"tail", "body", "fore", "palm"}
+                for part in housings
             ]
             # Zwischen zwei Querschnitten sind beide Silhouettenkanten geradlinig.
             # Auch an den Übergängen der überlappenden Schalen prüfen.
             knots = sorted({x for contour in contours for x, _, _ in contour})
             probes = set(knots) | {(a + b) / 2 for a, b in zip(knots, knots[1:])}
+            self.assertGreater(len(knots), 1, sid)
             for x in sorted(probes):
                 with self.subTest(sheet=sid, x=x):
                     spans = []
