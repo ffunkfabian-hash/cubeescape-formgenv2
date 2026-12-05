@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.78.0 Full Circle
+
+- Die freigegebenen Studien der Typen 06–17 ergänzen das Swift-Familienregister um 144 Blätter. Jede der zwölf Familien ist jetzt vom Automatikgewehr bis zur Pennant-Glefe vertreten. [Versionsbericht](docs/versions/0.78.md)
+
+## 0.77.0 Wick Light
+
+- Die zwölf freigegebenen Wisp-Pistolen sind als Typ 05 im Familienregister verfügbar, einschließlich der geschlossenen Bügelverbindung von Wisp-Halo. [Versionsbericht](docs/versions/0.77.md)
+
+## 0.76.0 Bell Metal
+
+- Die zwölf Knell-Revolver vom Typ 04 ergänzen das Familienregister um die freigegebene Fassung mit kannelierter Trommel. [Versionsbericht](docs/versions/0.76.md)
+
+## 0.75.0 Long Watch
+
+- Die zwölf ausgewählten Bacon-Scout-Gewehre ergänzen die Swift- und Echo-Familien um Typ 03. Der Serienfilter `Bacon` baut ihre Registerblätter. [Versionsbericht](docs/versions/0.75.md)
+
+## 0.74.0 Fine Seams
+
+- Die [Seriennamen](docs/seriennamen.md) legen das Präfix für jeden der 17 BASIC-Typen fest. Die Scout-Gewehre tragen den Namen Bacon und übernehmen die zwölf Familiennamen von Swift und Echo.
+- Echo-Parhelion (SM02) übernimmt die freigegebene Studie mit drei Kristallfeldern. Damit sind alle zwölf Echo-Impulsgewehre in ihrer ausgewählten Fassung registriert.
+- Echo-Kestrel (SH02), Echo-Halo (SJ02) und Echo-Moonwake (SL02) übernehmen die freigegebenen Typ-02-Studien mit Federplatte, Schaftbogen und Lackfächer.
+- Echo-Reed (SB02), Echo-Sundown (SC02) und Echo-Tollgate (SD02) übernehmen die freigegebenen Studien auf Basis von Cadence, Field und Patrol.
+- Echo-Spindle (SA02) übernimmt die freigegebene Volt-Patrol-Studie mit gerundeter Spindelhaube und Doppelrippe.
+- Swift-Scrip (SF01) erhält den freigegebenen Messingsaum zwischen Holzschale und Metalldeckel.
+- Die freigegebenen Detailfassungen von Swift-Spindle, Swift-Reed, Swift-Sundown und Swift-Tollgate sind unter SA01 bis SD01 registriert. Hinzu kommen Kestrel (SH01), Halo (SJ01) und Moonwake (SL01). [Versionsbericht](docs/versions/0.74.md)
+
+## 0.73.0 Close Fit
+
+- Echo-Wayfarer (SE02) und Echo-Switchyard (SG02) übernehmen die angepassten Griffauflagen. Hinzu kommen Echo-Scrip (SF02) mit der langen Holzhaube und Echo-Rook (SK02) mit der dreiteiligen Front. [Versionsbericht](docs/versions/0.73.md)
+
+## 0.72.0 Contour
+
+- Swift-Wayfarer (SE01) erhält den abgesenkten Holzschaft, Swift-Switchyard (SG01) die versetzte Front und Swift-Rook (SK01) das offene Schaftfenster. [Versionsbericht](docs/versions/0.72.md)
+
+## 0.71.0 Low Relief
+
+- Die zwölf Swift-Automatikgewehre tragen die Rahmenvisiere ihrer Linie. Die Mehrfachansichten zeigen den Sitz auf dem Gehäuse und die Öffnung des Rahmens.
+- Echo verwendet die sichtbaren Griff-, Bügel- und Abzugsprofile der Impulsgewehr-Vorbilder. Die vorn sitzenden Magazine folgen BASIC BA02, die hinteren EXTENDED EA02.
+
+- Zwölf Swift-Automatikgewehre und elf Echo-Impulsgewehre erhalten modellierte Linienmotive. Echo-Parhelion dient als Referenz für die 24 Modelle. [Versionsbericht](docs/versions/0.71.md)
+
+## 0.70.0 Aftershock
+
+- Für alle zwölf Swift-Automatikgewehre gibt es eine Echo-Ausführung als Impulsgewehr. Alle zwölf haben eigens gezeichnete Körper, Fronten und Schäfte. Sechs Modelle übernehmen die gestreckte Gliederung von BASIC, sechs die kompakteren Deckflächen von EXTENDED. Offene Rahmenvisiere sind am Modell sichtbar und in der Galerie einzeln wählbar. [Versionsbericht](docs/versions/0.70.md)
+
+## 0.69.0 Afterlight
+
+- Moonwake (SL01) und Parhelion (SM01) ergänzen Swift um ein signalrotes Fächerrelief und eine Reihe gefalteter Kristallflächen. [Versionsbericht](docs/versions/0.69.md)
+
+## 0.68.0 Sundial
+
+- Swift erhält die Automatikgewehre Halo (SJ01) und Rook (SK01). Halo verbindet die Spindle-Front mit einer schlanken Handschale und einem gegabelten Schaft. Rook kombiniert die Switchyard-Front mit gestaffelten Seitenplatten. [Versionsbericht](docs/versions/0.68.md)
+
 ## 0.67.0 Swift
 
 - Die acht ausgewählten Automatikgewehre Spindle, Reed, Sundown, Tollgate, Wayfarer, Scrip, Switchyard und Kestrel bilden die Swift-Serie SA01–SH01. Serienbau, Konzeptblätter und 3D-Ansicht verwenden die gewählten Außenformen und Farben. Die vier Holzmodelle tragen ihre Maserung auch im GLB. Der gemeinsame Katalog enthält Volt-12 bis Volt-17, ZERO und DaVinci. Alle aktiven Waffen sind zusammen mit `--all-weapons` baubar. [Versionsbericht](docs/versions/0.67.md)

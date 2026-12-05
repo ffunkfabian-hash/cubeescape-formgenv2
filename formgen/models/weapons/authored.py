@@ -7,6 +7,7 @@ from . import design_sheets, extended_sheets, swift_series, va01_longspan, volt0
 VOLT = (volt01, volt02, volt03, volt04, volt05, volt06, volt07, volt08,
         volt09, volt10, volt11, volt12, volt13, volt14, volt15, volt16, volt17)
 SERIES = {module.SERIES: tuple(module.SHEETS) for module in (*VOLT, swift_series)}
+SERIES.update({name: tuple(entries) for name, entries in swift_series.STATIC_SERIES.items()})
 SERIES.update({"ZERO": tuple(design_sheets.ZERO), "DaVinci": tuple(design_sheets.DAVINCI)})
 AUTHORED = {va01_longspan.SHEET: va01_longspan, **extended_sheets.SHEETS,
             **{sid: entry for module in VOLT for sid, entry in module.SHEETS.items()},

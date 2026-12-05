@@ -1,6 +1,10 @@
 # Formgen v2 · Swift
 
-Die [Swift-Serie](docs/versions/0.67.md) umfasst acht Automatikgewehre (SA01–SH01). Der lokale Serienbau läuft mit `./ce lock blender -- .venv/bin/python -m formgen.pipeline --series Swift`.
+Die [Seriennamen für alle 17 BASIC-Typen](docs/seriennamen.md) ordnen jedem Typ ein Präfix für die zwölf Modellfamilien zu.
+
+Das [Swift-Familienregister](docs/versions/0.78.md) umfasst 204 Blätter. Jede der zwölf Familien hat ein Modell für jeden der 17 Typen. In der Spindle-Familie reicht die Reihe vom Automatikgewehr SA01 Swift-Spindle bis zur Glefe SA17 Pennant-Spindle. Die Linien A–H und J–M tragen ihre eigenen [Motive](docs/versions/0.71.md).
+
+Der lokale Serienbau läuft mit `./ce lock blender -- .venv/bin/python -m formgen.pipeline --series Swift`. Für Typ 03 bis 17 wählt der Serienname die zwölf Modelle des jeweiligen Typs aus. Mit `--series Afterglow` erhält man alle Spurgewehre in der freigegebenen Laufrevision, mit `--series Pennant` alle Glefen.
 
 Der gemeinsame Bau aller registrierten Waffen läuft mit `./ce lock blender -- .venv/bin/python -m formgen.pipeline --all-weapons`. Dazu gehören die BASIC- und EXTENDED-Linien, Volt, Swift, ZERO und DaVinci.
 

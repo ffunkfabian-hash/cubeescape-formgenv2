@@ -1,0 +1,711 @@
+{
+  "INFO": {
+    "id": "SH06",
+    "kind": "weapon",
+    "nick": "Staccato-Kestrel",
+    "name_de": "Staccato-Kestrel",
+    "name_en": "Staccato-Kestrel",
+    "num": "06",
+    "variant": "H",
+    "type": "submachine_gun",
+    "type_de": "Maschinenpistole",
+    "source_id": "SH06",
+    "signature_skin": "kestrel",
+    "hero_with_sight": true,
+    "provenance": {
+      "kind": "Annahme",
+      "source": "StaccatoKestrel06",
+      "reference_type06": "BA06",
+      "static_prop": true
+    }
+  },
+  "PARTS": [
+    {
+      "id": "receiver",
+      "de": "Gehäuse",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 5.0,
+      "pts": [
+        [-81.65, 49],
+        [-66.05, 40],
+        [80.7, 40],
+        [105.2, 37],
+        [127.6, 38],
+        [144.4, 48],
+        [150.7, 60],
+        [150.0, 104],
+        [143.0, 112],
+        [-71.25, 112],
+        [-81.65, 103]
+      ],
+      "w": 40,
+      "name_en": "Receiver"
+    },
+    {
+      "id": "handguard",
+      "de": "Handschutz",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [149.3, 60],
+        [160.5, 47],
+        [174.5, 41],
+        [192.7, 40],
+        [213.0, 56],
+        [222.79999999999998, 76],
+        [222.79999999999998, 101],
+        [213.7, 107],
+        [150.0, 105]
+      ],
+      "w": 38,
+      "name_en": "Handguard"
+    },
+    {
+      "id": "foregrip",
+      "de": "Vordergriff",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [178.0, 57],
+        [200.39999999999998, 57],
+        [197.6, -2],
+        [192.0, -8],
+        [179.39999999999998, -8],
+        [175.2, -2]
+      ],
+      "w": 28,
+      "name_en": "Foregrip"
+    },
+    {
+      "id": "port_cover",
+      "de": "Auswurfklappe",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 0.8,
+      "pts": [
+        [40.0, 80],
+        [88.4, 80],
+        [88.4, 100],
+        [40.0, 100]
+      ],
+      "w": 1.6,
+      "x": -20.6,
+      "name_en": "Ejection port cover"
+    },
+    {
+      "id": "vent_l1",
+      "de": "Lüftungsöffnung links 1",
+      "asm": "support",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 164.0,
+      "f1": 182.2,
+      "u0": 86,
+      "u1": 96,
+      "w": 1.4,
+      "x": 18.799999999999997,
+      "name_en": "Vent left 1"
+    },
+    {
+      "id": "vent_r1",
+      "de": "Lüftungsöffnung rechts 1",
+      "asm": "support",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 164.0,
+      "f1": 182.2,
+      "u0": 86,
+      "u1": 96,
+      "w": 1.4,
+      "x": -18.799999999999997,
+      "name_en": "Vent right 1"
+    },
+    {
+      "id": "vent_l2",
+      "de": "Lüftungsöffnung links 2",
+      "asm": "support",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 189.2,
+      "f1": 207.39999999999998,
+      "u0": 86,
+      "u1": 96,
+      "w": 1.4,
+      "x": 18.799999999999997,
+      "name_en": "Vent left 2"
+    },
+    {
+      "id": "vent_r2",
+      "de": "Lüftungsöffnung rechts 2",
+      "asm": "support",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 189.2,
+      "f1": 207.39999999999998,
+      "u0": 86,
+      "u1": 96,
+      "w": 1.4,
+      "x": -18.799999999999997,
+      "name_en": "Vent right 2"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.8,
+      "axis": "f",
+      "c": [82, 0],
+      "a0": 221.39999999999998,
+      "a1": 245.2,
+      "r": 8,
+      "segs": 24,
+      "name_en": "Barrel"
+    },
+    {
+      "id": "muzzle",
+      "de": "Mündungsbremse",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "axis": "f",
+      "c": [82, 0],
+      "a0": 242.39999999999998,
+      "a1": 262.0,
+      "r": 12,
+      "r_in": 5,
+      "segs": 8,
+      "name_en": "Muzzle brake"
+    },
+    {
+      "id": "rail",
+      "de": "Schiene",
+      "asm": "receiver",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": -58.25,
+      "f1": 129.0,
+      "u0": 111.5,
+      "u1": 120,
+      "w": 22,
+      "name_en": "Top rail"
+    },
+    {
+      "id": "sight_mount",
+      "de": "Visier-Klemmfuß",
+      "asm": "sight",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 0.0,
+      "f1": 50.0,
+      "u0": 120.5,
+      "u1": 128,
+      "w": 26,
+      "name_en": "Sight mount"
+    },
+    {
+      "id": "sight_clamp",
+      "de": "Klemmschraube",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.8,
+      "axis": "x",
+      "c": [25.0, 124],
+      "a0": 13,
+      "a1": 19,
+      "r": 5.5,
+      "segs": 16,
+      "name_en": "Clamp screw"
+    },
+    {
+      "id": "sight_body",
+      "de": "Visiergehäuse",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 3.0,
+      "pts": [
+        [1.0, 127.5],
+        [50.0, 127.5],
+        [50.0, 133],
+        [17.0, 133],
+        [13.0, 136],
+        [1.0, 136]
+      ],
+      "w": 26,
+      "name_en": "Sight housing"
+    },
+    {
+      "id": "sight_frame",
+      "de": "Haubenrahmen",
+      "asm": "sight",
+      "shape": "frame",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "f0": 38.0,
+      "f1": 50.0,
+      "cu": 147.0,
+      "ow": 36,
+      "oh": 30,
+      "iw": 26,
+      "ih": 20,
+      "r_out": 5,
+      "r_in": 3,
+      "name_en": "Sight hood frame"
+    },
+    {
+      "id": "sight_glass",
+      "de": "Visierglas",
+      "asm": "sight",
+      "shape": "xbox",
+      "mat": "glass",
+      "bevel": 0,
+      "f0": 43.5,
+      "f1": 44.5,
+      "cu": 147.0,
+      "ww": 27,
+      "hh": 21,
+      "name_en": "Sight glass"
+    },
+    {
+      "id": "sight_emitter",
+      "de": "Emitter",
+      "asm": "sight",
+      "shape": "box",
+      "mat": "energy",
+      "bevel": 0.3,
+      "f0": 15.5,
+      "f1": 17.5,
+      "u0": 133.2,
+      "u1": 135.4,
+      "w": 7,
+      "name_en": "Reticle emitter"
+    },
+    {
+      "id": "grip",
+      "de": "Pistolengriff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [-14.378366611904342, 40],
+        [-20.594591652976085, 10],
+        [-28.216225041071745, -30],
+        [-30.151368412738705, -58],
+        [-24.99461342095305, -64],
+        [9.005386579046947, -64],
+        [13.12971325666608, -56],
+        [15.18918330595217, -20],
+        [21.405408347023915, 10],
+        [26.62163338809566, 40]
+      ],
+      "w": 34,
+      "name_en": "Pistol grip"
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [
+        [37.62163338809566, 39],
+        [43.62163338809566, 39],
+        [45.62163338809566, 24],
+        [42.62163338809566, 13],
+        [38.62163338809566, 14],
+        [40.62163338809566, 25]
+      ],
+      "w": 7,
+      "name_en": "Trigger"
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "pts": [
+        [19.62163338809566, 6],
+        [77.62163338809566, 6],
+        [77.62163338809566, 41],
+        [70.62163338809566, 41],
+        [70.62163338809566, 13],
+        [21.62163338809566, 13]
+      ],
+      "w": 12,
+      "name_en": "Trigger guard"
+    },
+    {
+      "id": "selector",
+      "de": "Feuerwahlhebel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "accent",
+      "bevel": 0.8,
+      "pts": [
+        [-34.0, 66],
+        [-26.0, 66],
+        [-14.0, 68],
+        [-14.0, 72],
+        [-26.0, 74],
+        [-34.0, 74]
+      ],
+      "w": 3,
+      "x": 20.5,
+      "name_en": "Fire selector"
+    },
+    {
+      "id": "magazine",
+      "de": "Magazin",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 3.0,
+      "pts": [
+        [-10.232387643027897, 42.08759651440098],
+        [19.475654419219214, 37.912403485599015],
+        [-2.7920417343912547, -120.53048751305224],
+        [-32.500083796638364, -116.35529448425027]
+      ],
+      "w": 22,
+      "name_en": "Magazine"
+    },
+    {
+      "id": "magazine_base",
+      "de": "Magazinboden",
+      "asm": "ammo",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "pts": [
+        [-34.411033383641474, -115.58181424795936],
+        [-0.7419190464280838, -120.31369968060159],
+        [-2.064063505548706, -129.72124633364652],
+        [-35.733177842762096, -124.98936090100429]
+      ],
+      "w": 25,
+      "name_en": "Magazine base plate"
+    },
+    {
+      "id": "magazine_round",
+      "de": "Oberste Patrone",
+      "asm": "ammo",
+      "shape": "cyl",
+      "mat": "metal",
+      "bevel": 0.8,
+      "axis": "f",
+      "c": [43, 0],
+      "a0": -6.378366611904342,
+      "a1": 13.62163338809566,
+      "r": 4.5,
+      "segs": 16,
+      "name_en": "Top round"
+    },
+    {
+      "id": "stock_joint",
+      "de": "Schaftverbindung",
+      "asm": "stock",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": -84.9,
+      "f1": -77.1,
+      "u0": 60,
+      "u1": 102,
+      "w": 30,
+      "name_en": "Stock joint"
+    },
+    {
+      "id": "stock_spine",
+      "de": "Schaftrohr",
+      "asm": "stock",
+      "shape": "box",
+      "mat": "graphite",
+      "bevel": 3.0,
+      "f0": -120.80600000000001,
+      "f1": -84.25,
+      "u0": 70,
+      "u1": 98,
+      "w": 28,
+      "name_en": "Stock spine"
+    },
+    {
+      "id": "stock",
+      "de": "Schulterstütze",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 5.0,
+      "pts": [
+        [-118.05000000000001, 68],
+        [-118.05000000000001, 104],
+        [-140.8, 111],
+        [-149.25, 115],
+        [-154.45, 102],
+        [-154.45, 4],
+        [-149.25, 0],
+        [-148.6, 23],
+        [-138.2, 55]
+      ],
+      "w": 36,
+      "name_en": "Buttstock"
+    },
+    {
+      "id": "butt_pad",
+      "de": "Schaftkappe",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 3.0,
+      "pts": [
+        [-154.03400000000002, -6],
+        [-154.03400000000002, 110],
+        [-160.118, 108],
+        [-161.522, 96],
+        [-161.522, 2],
+        [-160.118, -4]
+      ],
+      "w": 40,
+      "name_en": "Butt pad"
+    },
+    {
+      "id": "charging_handle",
+      "de": "Ladehebel",
+      "asm": "mechanism",
+      "shape": "prof",
+      "mat": "accent",
+      "bevel": 1.5,
+      "pts": [
+        [-64.75, 94],
+        [-44.0, 94],
+        [-40.0, 98],
+        [-40.0, 102],
+        [-44.0, 106],
+        [-64.75, 106]
+      ],
+      "w": 9,
+      "x": 20.5,
+      "name_en": "Charging handle"
+    },
+    {
+      "id": "staccato_Fluegelwange_l",
+      "de": "Fluegelwange",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [153.5, 70],
+        [157.0, 57],
+        [171.0, 48],
+        [190.6, 47],
+        [203.2, 52],
+        [215.79999999999998, 65],
+        [217.89999999999998, 77],
+        [196.89999999999998, 68],
+        [177.3, 64],
+        [163.3, 70]
+      ],
+      "w": 4.4,
+      "x": 19.2,
+      "bevel": 0.47,
+      "name_en": null
+    },
+    {
+      "id": "staccato_Fluegelwange_r",
+      "de": "Fluegelwange",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [153.5, 70],
+        [157.0, 57],
+        [171.0, 48],
+        [190.6, 47],
+        [203.2, 52],
+        [215.79999999999998, 65],
+        [217.89999999999998, 77],
+        [196.89999999999998, 68],
+        [177.3, 64],
+        [163.3, 70]
+      ],
+      "w": 4.4,
+      "x": -19.2,
+      "bevel": 0.47,
+      "name_en": null
+    },
+    {
+      "id": "staccato_Federkiel_l",
+      "de": "Federkiel",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [159.8, 59],
+        [173.1, 51],
+        [189.89999999999998, 51],
+        [202.5, 58],
+        [192.0, 55],
+        [176.6, 54]
+      ],
+      "w": 2.9,
+      "x": 19.95,
+      "bevel": 0.47,
+      "name_en": null
+    },
+    {
+      "id": "staccato_Federkiel_r",
+      "de": "Federkiel",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "brass",
+      "pts": [
+        [159.8, 59],
+        [173.1, 51],
+        [189.89999999999998, 51],
+        [202.5, 58],
+        [192.0, 55],
+        [176.6, 54]
+      ],
+      "w": 2.9,
+      "x": -19.95,
+      "bevel": 0.47,
+      "name_en": null
+    },
+    {
+      "id": "staccato_Schulterkeil_l",
+      "de": "Schulterkeil",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [-149.9, 73],
+        [-143.4, 69],
+        [-132.35, 80],
+        [-121.95, 83],
+        [-120.0, 96],
+        [-136.25, 92],
+        [-149.9, 83]
+      ],
+      "w": 3.7,
+      "x": 17.85,
+      "bevel": 0.47,
+      "name_en": null
+    },
+    {
+      "id": "staccato_Schulterkeil_r",
+      "de": "Schulterkeil",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "shell",
+      "pts": [
+        [-149.9, 73],
+        [-143.4, 69],
+        [-132.35, 80],
+        [-121.95, 83],
+        [-120.0, 96],
+        [-136.25, 92],
+        [-149.9, 83]
+      ],
+      "w": 3.7,
+      "x": -17.85,
+      "bevel": 0.47,
+      "name_en": null
+    }
+  ],
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "support",
+      "de": "Stützbereich",
+      "en": "Support"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    },
+    {
+      "id": "mechanism",
+      "de": "Bewegliche Mechanik",
+      "en": "Moving mechanism"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [0.0, 0, 0],
+      "part": "grip"
+    },
+    "Socket_SupportHand": {
+      "at": [189.2, 24, 0],
+      "part": "foregrip"
+    },
+    "Socket_Muzzle": {
+      "at": [262.0, 82, 0],
+      "part": "muzzle"
+    },
+    "Socket_MagWell": {
+      "at": [0.0, 40, 0],
+      "part": "grip",
+      "note": "Magazinschacht im Griff"
+    },
+    "Socket_Sight": {
+      "at": [1.0, 147.0, 0],
+      "part": "sight_body",
+      "note": "hinteres Visierende auf der Visierlinie"
+    },
+    "Socket_Reticle": {
+      "at": [44.0, 147.0, 0],
+      "part": "sight_glass",
+      "note": "Mitte Glas"
+    },
+    "Socket_Eye": {
+      "at": [38.0, 147.0, 0],
+      "part": "sight_frame",
+      "note": "Vorschlag nach Formgen-Regel: hinterer Fensterrand (Reflexvisier ohne festen Augenabstand)"
+    }
+  }
+}

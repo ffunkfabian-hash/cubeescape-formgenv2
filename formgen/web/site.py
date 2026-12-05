@@ -118,7 +118,8 @@ def collect(out) -> list[dict]:
             if series == 'Swift':
                 letter, word = sheet['variant'], sheet['nick'].removeprefix('Swift-')
                 family, line = 'swift', f'swift-{letter}'
-                line_name, name = f'{letter} · {word}', f'{type_de} · {word}'
+                line_name = f'{letter} · {sheet["nick"].split("-", 1)[-1]}'
+                name = f'{type_de} · {word}'
             elif series in ('ZERO', 'DaVinci'):
                 family = series.lower()
                 line, line_name = f'{family}-{sid[1]}', f'{sid[1]} · Grundform'

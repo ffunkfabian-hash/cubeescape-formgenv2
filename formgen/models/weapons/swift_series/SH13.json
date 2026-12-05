@@ -1,0 +1,814 @@
+{
+  "INFO": {
+    "id": "SH13",
+    "kind": "weapon",
+    "nick": "Tumbler-Kestrel",
+    "name_de": "Tumbler-Kestrel",
+    "name_en": "Tumbler-Kestrel",
+    "num": "13",
+    "variant": "H",
+    "type": "grenade_launcher",
+    "type_de": "Granatwerfer",
+    "source_id": "SH13",
+    "signature_skin": "kestrel",
+    "hero_with_sight": true,
+    "provenance": {
+      "kind": "Annahme",
+      "source": "TumblerKestrel13",
+      "reference_type13": "BA13",
+      "static_prop": true
+    }
+  },
+  "PARTS": [
+    {
+      "id": "frame",
+      "de": "Rahmen",
+      "asm": "receiver",
+      "shape": "prof",
+      "mat": "shell",
+      "bevel": 5.0,
+      "pts": [
+        [-97.4, 50],
+        [50.0, 50],
+        [84.0, 56],
+        [84.0, 72],
+        [52.0, 76],
+        [40.0, 134],
+        [-90.0, 134],
+        [-97.4, 124]
+      ],
+      "w": 48,
+      "name_en": "Frame"
+    },
+    {
+      "id": "hinge_pin",
+      "de": "Scharnierbolzen",
+      "asm": "mechanism",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.8,
+      "axis": "x",
+      "c": [74.0, 64],
+      "a0": -26,
+      "a1": 26,
+      "r": 7,
+      "segs": 16,
+      "name_en": "Hinge pin"
+    },
+    {
+      "id": "barrel_lug",
+      "de": "Laufhaken",
+      "asm": "mechanism",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": 62.0,
+      "f1": 106.0,
+      "u0": 60,
+      "u1": 80,
+      "w": 36,
+      "name_en": "Barrel lug"
+    },
+    {
+      "id": "launch_tube",
+      "de": "Abschusslauf",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "shell",
+      "bevel": 1.5,
+      "axis": "f",
+      "c": [104, 0],
+      "a0": 46.0,
+      "a1": 357.7856,
+      "r": 30,
+      "segs": 28,
+      "r_in": 22,
+      "parent_part": "barrel_lug",
+      "name_en": "Launch tube"
+    },
+    {
+      "id": "muzzle",
+      "de": "Mündungsring",
+      "asm": "barrel",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "axis": "f",
+      "c": [104, 0],
+      "a0": 339.30559999999997,
+      "a1": 362.8256,
+      "r": 33,
+      "segs": 28,
+      "r_in": 22,
+      "parent_part": "barrel_lug",
+      "name_en": "Muzzle ring"
+    },
+    {
+      "id": "forend",
+      "de": "Vorderschaft",
+      "asm": "support",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [130.0, 52],
+        [272.1056, 52],
+        [280.5056, 62],
+        [280.5056, 80],
+        [130.0, 80],
+        [122.0, 70]
+      ],
+      "w": 40,
+      "parent_part": "barrel_lug",
+      "name_en": "Fore-end"
+    },
+    {
+      "id": "grenade",
+      "de": "Granate",
+      "asm": "ammo",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "axis": "f",
+      "c": [104, 0],
+      "a0": 50.0,
+      "a1": 140.0,
+      "r": 20,
+      "segs": 20,
+      "parent_part": "barrel_lug",
+      "name_en": "Grenade"
+    },
+    {
+      "id": "grenade_band",
+      "de": "Zünderring",
+      "asm": "ammo",
+      "shape": "cyl",
+      "mat": "accent",
+      "bevel": 0.8,
+      "axis": "f",
+      "c": [104, 0],
+      "a0": 124.0,
+      "a1": 136.0,
+      "r": 20.6,
+      "segs": 20,
+      "parent_part": "grenade",
+      "name_en": "Fuse band"
+    },
+    {
+      "id": "latch",
+      "de": "Verriegelungshebel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "accent",
+      "bevel": 0.8,
+      "pts": [
+        [12.0, 134],
+        [40.0, 134],
+        [44.0, 140],
+        [16.0, 144]
+      ],
+      "w": 10,
+      "name_en": "Breech latch"
+    },
+    {
+      "id": "rail",
+      "de": "Schiene",
+      "asm": "receiver",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": -90.0,
+      "f1": 30.0,
+      "u0": 133.5,
+      "u1": 142,
+      "w": 22,
+      "name_en": "Top rail"
+    },
+    {
+      "id": "sight_mount",
+      "de": "Visier-Klemmfuß",
+      "asm": "sight",
+      "shape": "box",
+      "mat": "dark_metal",
+      "bevel": 1.5,
+      "f0": -80.0,
+      "f1": -30.0,
+      "u0": 142.5,
+      "u1": 150,
+      "w": 26,
+      "name_en": "Sight mount"
+    },
+    {
+      "id": "sight_clamp",
+      "de": "Klemmschraube",
+      "asm": "sight",
+      "shape": "cyl",
+      "mat": "dark_metal",
+      "bevel": 0.8,
+      "parent_part": "sight_mount",
+      "axis": "x",
+      "c": [-55.0, 146],
+      "a0": 13,
+      "a1": 19,
+      "r": 5.5,
+      "segs": 16,
+      "name_en": "Clamp screw"
+    },
+    {
+      "id": "sight_body",
+      "de": "Visiergehäuse",
+      "asm": "sight",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 3.0,
+      "parent_part": "sight_mount",
+      "pts": [
+        [-79.0, 149.5],
+        [-30.0, 149.5],
+        [-30.0, 155],
+        [-63.0, 155],
+        [-67.0, 158],
+        [-79.0, 158]
+      ],
+      "w": 26,
+      "name_en": "Sight housing"
+    },
+    {
+      "id": "sight_frame",
+      "de": "Haubenrahmen",
+      "asm": "sight",
+      "shape": "frame",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "parent_part": "sight_mount",
+      "f0": -42.0,
+      "f1": -30.0,
+      "cu": 174.0,
+      "ow": 44,
+      "oh": 40,
+      "iw": 34,
+      "ih": 30,
+      "r_out": 5,
+      "r_in": 3,
+      "name_en": "Sight hood frame"
+    },
+    {
+      "id": "sight_glass",
+      "de": "Visierglas",
+      "asm": "sight",
+      "shape": "xbox",
+      "mat": "glass",
+      "bevel": 0,
+      "parent_part": "sight_mount",
+      "f0": -36.5,
+      "f1": -35.5,
+      "cu": 174.0,
+      "ww": 35,
+      "hh": 31,
+      "name_en": "Sight glass"
+    },
+    {
+      "id": "sight_emitter",
+      "de": "Emitter",
+      "asm": "sight",
+      "shape": "box",
+      "mat": "energy",
+      "bevel": 0.3,
+      "parent_part": "sight_mount",
+      "f0": -64.5,
+      "f1": -62.5,
+      "u0": 155.2,
+      "u1": 157.4,
+      "w": 7,
+      "name_en": "Reticle emitter"
+    },
+    {
+      "id": "grip",
+      "de": "Pistolengriff",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 5.0,
+      "pts": [
+        [-6.602540378443866, 50],
+        [-19.32050807568877, 10],
+        [-32.03847577293368, -30],
+        [-37.54105316100512, -58],
+        [-33.14874831559185, -64],
+        [0.8512516844081475, -64],
+        [5.99484522385713, -56],
+        [12.641016151377546, -20],
+        [22.67949192431123, 10],
+        [34.39745962155614, 50]
+      ],
+      "w": 30,
+      "name_en": "Pistol grip"
+    },
+    {
+      "id": "trigger",
+      "de": "Abzug",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "metal",
+      "bevel": 0.8,
+      "pts": [
+        [45.39745962155614, 49],
+        [51.39745962155614, 49],
+        [53.39745962155614, 34],
+        [50.39745962155614, 23],
+        [46.39745962155614, 24],
+        [48.39745962155614, 35]
+      ],
+      "w": 7,
+      "name_en": "Trigger"
+    },
+    {
+      "id": "trigger_guard",
+      "de": "Abzugsbügel",
+      "asm": "grip_controls",
+      "shape": "prof",
+      "mat": "graphite",
+      "bevel": 1.5,
+      "pts": [
+        [27.397459621556134, 16],
+        [85.39745962155614, 16],
+        [85.39745962155614, 51],
+        [78.39745962155614, 51],
+        [78.39745962155614, 23],
+        [29.397459621556134, 23]
+      ],
+      "w": 12,
+      "name_en": "Trigger guard"
+    },
+    {
+      "id": "stock",
+      "de": "Schulterstütze S2",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 5.0,
+      "pts": [
+        [-196.78199999999998, 29.0],
+        [-188.71303999999998, 24.0],
+        [-175.60098, 43.0],
+        [-162.48891999999998, 65.0],
+        [-153.41134, 73.0],
+        [-142.31651999999997, 64.0],
+        [-124.16135999999999, 82.0],
+        [-111.0493, 88.0],
+        [-95.92, 74.0],
+        [-95.92, 122.0],
+        [-111.0493, 123.0],
+        [-124.16135999999999, 123.0],
+        [-142.31651999999997, 125.0],
+        [-153.41134, 131.0],
+        [-162.48891999999998, 136.0],
+        [-175.60098, 131.0],
+        [-188.71303999999998, 123.0],
+        [-196.78199999999998, 114.0]
+      ],
+      "w": 34,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-183.66994, 74.90153846153846],
+            [-176.6096, 69.08076923076923],
+            [-167.53202, 86.00307692307692],
+            [-156.4372, 105.24],
+            [-142.31651999999997, 102.43],
+            [-156.4372, 113.34333333333332],
+            [-173.58374, 103.5923076923077],
+            [-183.66994, 87.22153846153846]
+          ],
+          "w": 100
+        }
+      ],
+      "name_en": "Stock S2"
+    },
+    {
+      "id": "butt_pad",
+      "de": "Schaftkappe",
+      "asm": "stock",
+      "shape": "prof",
+      "mat": "dark_metal",
+      "bevel": 3.0,
+      "pts": [
+        [-196.153, 22],
+        [-196.153, 124],
+        [-203.072, 120],
+        [-204.32999999999998, 110],
+        [-204.32999999999998, 30],
+        [-203.072, 24]
+      ],
+      "w": 38,
+      "name_en": "Butt pad"
+    },
+    {
+      "id": "tumbler_Trommelschale",
+      "de": "Trommelschale",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 48.16,
+      "a0": -39,
+      "a1": 39,
+      "segs": 52,
+      "mat": "dark_metal",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Fassung_l",
+      "de": "Fassung l",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 48.737919999999995,
+      "a0": 37,
+      "a1": 40,
+      "segs": 52,
+      "mat": "anodized",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Wange_l",
+      "de": "Wange l",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 44.7888,
+      "a0": 39,
+      "a1": 42,
+      "segs": 52,
+      "mat": "shell",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Schild_l",
+      "de": "Schild l",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 38.0464,
+      "a0": 41,
+      "a1": 44,
+      "segs": 52,
+      "mat": "shell",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Fassung_r",
+      "de": "Fassung r",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 48.737919999999995,
+      "a0": -37,
+      "a1": -40,
+      "segs": 52,
+      "mat": "anodized",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Wange_r",
+      "de": "Wange r",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 44.7888,
+      "a0": -39,
+      "a1": -42,
+      "segs": 52,
+      "mat": "shell",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Schild_r",
+      "de": "Schild r",
+      "asm": "ammo",
+      "shape": "cyl",
+      "axis": "x",
+      "c": [127.0, 52],
+      "r": 38.0464,
+      "a0": -41,
+      "a1": -44,
+      "segs": 52,
+      "mat": "shell",
+      "bevel": 0.65,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Linie_l",
+      "de": "Linie l",
+      "asm": "ammo",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [97.1408, 61.1504],
+        [121.7024, 42.368],
+        [131.816, 38.9968],
+        [155.896, 58.2608],
+        [134.224, 47.6656],
+        [121.2208, 49.592]
+      ],
+      "w": 2.2,
+      "x": 44.1,
+      "bevel": 0.55,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_Linie_r",
+      "de": "Linie r",
+      "asm": "ammo",
+      "mat": "metal",
+      "shape": "prof",
+      "pts": [
+        [97.1408, 61.1504],
+        [121.7024, 42.368],
+        [131.816, 38.9968],
+        [155.896, 58.2608],
+        [134.224, 47.6656],
+        [121.2208, 49.592]
+      ],
+      "w": 2.2,
+      "x": -44.1,
+      "bevel": 0.55,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_SchulterFeld_l",
+      "de": "SchulterFeld l",
+      "asm": "stock",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [
+        [-196.782, 66.4],
+        [-188.71303999999998, 39.84],
+        [-175.60098, 57.08],
+        [-162.48892, 76.36],
+        [-153.41134, 82.28],
+        [-142.31652, 73.76],
+        [-124.16135999999999, 88.56],
+        [-111.04929999999999, 93.6],
+        [-95.92, 95.12],
+        [-95.92, 100.4],
+        [-111.04929999999999, 117.4],
+        [-124.16135999999999, 116.44],
+        [-142.31652, 115.24],
+        [-153.41134, 121.72],
+        [-162.48892, 124.64],
+        [-175.60098, 116.92],
+        [-188.71303999999998, 107.16],
+        [-196.782, 75.75]
+      ],
+      "w": 3.8,
+      "x": 17.13,
+      "bevel": 0.55,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-183.66994, 74.90153846153846],
+            [-176.6096, 69.08076923076923],
+            [-167.53202, 86.00307692307692],
+            [-156.4372, 105.24],
+            [-142.31651999999997, 102.43],
+            [-156.4372, 113.34333333333332],
+            [-173.58374, 103.5923076923077],
+            [-183.66994, 87.22153846153846]
+          ],
+          "w": 100
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "tumbler_SchulterFeld_r",
+      "de": "SchulterFeld r",
+      "asm": "stock",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [
+        [-196.782, 66.4],
+        [-188.71303999999998, 39.84],
+        [-175.60098, 57.08],
+        [-162.48892, 76.36],
+        [-153.41134, 82.28],
+        [-142.31652, 73.76],
+        [-124.16135999999999, 88.56],
+        [-111.04929999999999, 93.6],
+        [-95.92, 95.12],
+        [-95.92, 100.4],
+        [-111.04929999999999, 117.4],
+        [-124.16135999999999, 116.44],
+        [-142.31652, 115.24],
+        [-153.41134, 121.72],
+        [-162.48892, 124.64],
+        [-175.60098, 116.92],
+        [-188.71303999999998, 107.16],
+        [-196.782, 75.75]
+      ],
+      "w": 3.8,
+      "x": -17.13,
+      "bevel": 0.55,
+      "cuts": [
+        {
+          "shape": "prof",
+          "pts": [
+            [-183.66994, 74.90153846153846],
+            [-176.6096, 69.08076923076923],
+            [-167.53202, 86.00307692307692],
+            [-156.4372, 105.24],
+            [-142.31651999999997, 102.43],
+            [-156.4372, 113.34333333333332],
+            [-173.58374, 103.5923076923077],
+            [-183.66994, 87.22153846153846]
+          ],
+          "w": 100
+        }
+      ],
+      "name_en": null
+    },
+    {
+      "id": "tumbler_StirnSchale",
+      "de": "StirnSchale",
+      "asm": "barrel",
+      "mat": "dark_metal",
+      "shape": "prof",
+      "pts": [
+        [141.0, 101.0],
+        [162.69, 84.0],
+        [185.4092, 69.0],
+        [215.77519999999998, 51.0],
+        [229.946, 52.0],
+        [246.14119999999997, 72.0],
+        [276.5072, 86.0],
+        [314.9708, 95.0],
+        [349.3856, 113.0],
+        [349.3856, 123.0],
+        [314.9708, 131.0],
+        [276.5072, 132.0],
+        [246.14119999999997, 133.0],
+        [229.946, 133.0],
+        [215.77519999999998, 133.0],
+        [185.4092, 133.0],
+        [162.69, 131.0],
+        [141.0, 122.0]
+      ],
+      "w": 44,
+      "x": 0,
+      "bevel": 0.55,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_StirnFeld_l",
+      "de": "StirnFeld l",
+      "asm": "barrel",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [
+        [141.0, 110.24],
+        [162.69, 91.52],
+        [185.4092, 79.24],
+        [215.77519999999998, 64.12],
+        [229.946, 64.96],
+        [246.14119999999997, 81.76],
+        [276.5072, 93.36],
+        [314.9708, 100.76],
+        [349.3856, 117.4],
+        [349.3856, 118.5],
+        [314.9708, 125.24],
+        [276.5072, 124.64],
+        [246.14119999999997, 123.24],
+        [229.946, 120.04],
+        [215.77519999999998, 119.88],
+        [185.4092, 122.76],
+        [162.69, 123.48],
+        [141.0, 112.55]
+      ],
+      "w": 3.8,
+      "x": 22.13,
+      "bevel": 0.55,
+      "name_en": null
+    },
+    {
+      "id": "tumbler_StirnFeld_r",
+      "de": "StirnFeld r",
+      "asm": "barrel",
+      "mat": "shell",
+      "shape": "prof",
+      "pts": [
+        [141.0, 110.24],
+        [162.69, 91.52],
+        [185.4092, 79.24],
+        [215.77519999999998, 64.12],
+        [229.946, 64.96],
+        [246.14119999999997, 81.76],
+        [276.5072, 93.36],
+        [314.9708, 100.76],
+        [349.3856, 117.4],
+        [349.3856, 118.5],
+        [314.9708, 125.24],
+        [276.5072, 124.64],
+        [246.14119999999997, 123.24],
+        [229.946, 120.04],
+        [215.77519999999998, 119.88],
+        [185.4092, 122.76],
+        [162.69, 123.48],
+        [141.0, 112.55]
+      ],
+      "w": 3.8,
+      "x": -22.13,
+      "bevel": 0.55,
+      "name_en": null
+    }
+  ],
+  "ASSEMBLIES": [
+    {
+      "id": "receiver",
+      "de": "Hauptgehäuse",
+      "en": "Receiver"
+    },
+    {
+      "id": "barrel",
+      "de": "Lauf / Emitter",
+      "en": "Barrel / emitter"
+    },
+    {
+      "id": "ammo",
+      "de": "Munitionsversorgung",
+      "en": "Ammunition feed"
+    },
+    {
+      "id": "sight",
+      "de": "Visier",
+      "en": "Sight"
+    },
+    {
+      "id": "grip_controls",
+      "de": "Griff und Bedienung",
+      "en": "Grip and controls"
+    },
+    {
+      "id": "support",
+      "de": "Stützbereich",
+      "en": "Support"
+    },
+    {
+      "id": "stock",
+      "de": "Schaft",
+      "en": "Stock"
+    },
+    {
+      "id": "mechanism",
+      "de": "Bewegliche Mechanik",
+      "en": "Moving mechanism"
+    }
+  ],
+  "ANCHORS": {
+    "Socket_Hand": {
+      "at": [0.0, 0, 0],
+      "part": "grip"
+    },
+    "Socket_SupportHand": {
+      "at": [209.1056, 66, 0],
+      "part": "forend"
+    },
+    "Socket_Muzzle": {
+      "at": [362.8256, 104, 0],
+      "part": "muzzle"
+    },
+    "Socket_Breech": {
+      "at": [46.0, 104, 0],
+      "part": "launch_tube",
+      "note": "Lageröffnung bei gekipptem Lauf"
+    },
+    "Socket_Sight": {
+      "at": [-79.0, 174.0, 0],
+      "part": "sight_body",
+      "note": "hinteres Visierende auf der Visierlinie"
+    },
+    "Socket_Reticle": {
+      "at": [-36.0, 174.0, 0],
+      "part": "sight_glass",
+      "note": "Mitte Glas"
+    },
+    "Socket_Eye": {
+      "at": [-42.0, 174.0, 0],
+      "part": "sight_frame",
+      "note": "Vorschlag nach Formgen-Regel: hinterer Fensterrand (Reflexvisier ohne festen Augenabstand)"
+    }
+  }
+}
