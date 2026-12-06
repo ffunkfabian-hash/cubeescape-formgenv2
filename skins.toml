@@ -714,6 +714,36 @@ graphite = { metal = 0.0, rough = 0.45 }
 trim = { metal = 1.0, rough = 0.28 }
 accent = { metal = 0.6, rough = 0.35 }
 
+# 0.79 „Triplet“: Signature-Skin von DaVinci-02 „Terzina“ – Leonardos Rötelzeichnung: Rötel auf Papier, roségoldene Kanten
+[skins.sanguigna]
+de = "Sanguigna"
+kind = "Farbe"
+formgen = true
+wear = 0.25
+[skins.sanguigna.roles]
+shell = "#6E2F25"
+graphite = "#E3D3B8"
+anodized = "#E3D3B8"
+sight_anod = "#2F2B29"
+ring_anod = "#2F2B29"
+dark_metal = "#3A3431"
+metal = "#8F8B87"
+trim = "#C79A72"
+accent = "#C9A05C"
+rubber = "#1F1C1B"
+decal = "#D9B98E"
+energy = "#FFE2B8"
+charge_core = "#FFE2B8"
+pin_glow = "#FFE2B8"
+draw_light = "#FFE2B8"
+sight_line = "#FFE2B8"
+[skins.sanguigna.finish]
+shell = { metal = 0.0, rough = 0.45 }
+anodized = { metal = 0.0, rough = 0.38 }
+graphite = { metal = 0.0, rough = 0.45 }
+trim = { metal = 1.0, rough = 0.28 }
+accent = { metal = 0.6, rough = 0.35 }
+
 [render]
 background_mid = "#808080"
 clay = "#B9BBBE"   # 0.52: einfarbige Formvorschau (formgen.davinci); Wert wie BALLON kit.material Modus clay
