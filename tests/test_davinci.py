@@ -1,5 +1,5 @@
-"""Serie DaVinci: DaVinci-01 „Linea“ (0.52 „Atelier“, Skin „Sfumato“) und DaVinci-02 „Terzina“ (0.79 „Triplet“, Skin „Sanguigna“),
-eigene Modelle im BALLON-Kit-Vokabular mit je einem Signature-Skin.
+"""Serie DaVinci: DaVinci-01 „Linea“ (0.52 „Atelier“, Skin „Sfumato“), DaVinci-02 „Terzina“ (0.79 „Triplet“, Skin „Sanguigna“) und
+DaVinci-03 „Cannocchiale“ (0.80 „Vantage“, Skin „Bronzo“), eigene Modelle im BALLON-Kit-Vokabular mit je einem Signature-Skin.
 
 DA02 prüft dieselben Familienregeln wie DA01, dazu die Kassette als eine Farbfläche und die drei offenen Taktfenster (eigene Geometrie-
 prüfung, weil `extended.side_mask` Querzylinder als Scheiben zeichnet). Für DA01:
@@ -511,7 +511,7 @@ class TestDaVinci02(unittest.TestCase):
         """DA02 kommt allein über das Register in Serienbau und Website (Blattadapter wie DA01): Nummer 02, Typ, Signature-Skin."""
         from formgen.models.weapons import design_sheets
         from formgen.models.weapons.authored import SERIES
-        self.assertEqual(SERIES["DaVinci"], ("DA01", "DA02"))
+        self.assertIn("DA02", SERIES["DaVinci"])   # volle Reihe: TestDaVinci03.test_series_sheet
         info = design_sheets.DAVINCI["DA02"].author(SNAP)["INFO"]
         self.assertEqual((info["num"], info["type"], info["type_de"], info["source_id"], info["signature_skin"]),
                          ("02", "pulse_rifle", "Impulsgewehr", "DAVINCI-02", "sanguigna"))
@@ -556,6 +556,319 @@ class TestSanguigna(unittest.TestCase):
         self.assertEqual(s["shell"]["color"], self.style["roles"]["shell"])
         self.assertGreater(s["trim"]["metal"], 0.9)
         self.assertLess(s["trim"]["rough"], s["shell"]["rough"], "Roségold glänzt mehr als die Beschichtung")
+
+
+def front_iou(a, b, f0):
+    """Seiten-IoU nur vor f0 (die Front ohne den gemeinsamen Daumenlochschaft und das Gehäuse), Rahmen wie FRAME."""
+    j = int(f0 - FRAME["lo"][0])
+    ma, mb = extended.side_mask(a, **FRAME)[:, j:], extended.side_mask(b, **FRAME)[:, j:]
+    return float((ma & mb).sum() / (ma | mb).sum())
+
+
+def silhouette_low(parts, f):
+    """Unterkante der Seitensilhouette (u, mm) in der Spalte f; Rahmen wie FRAME (1 mm je Pixel)."""
+    m = extended.side_mask(parts, **FRAME)
+    rows = np.nonzero(m[:, int(f - FRAME["lo"][0])])[0]
+    return FRAME["lo"][1] + FRAME["size"][1] - 1 - rows.max()
+
+
+@unittest.skipIf(SNAP is None, REASON)
+class TestDaVinci03(unittest.TestCase):
+    """DaVinci-03 „Cannocchiale“ (0.80 „Vantage“): Spähergewehr, Front als Auszugsfernrohr in drei Stufen unter der geraden Oberkante."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = davinci.load("d03", SNAP)
+        cls.parts = cls.data["PARTS"]
+        cls.ids = {p["id"]: p for p in cls.parts}
+        cls.basic = extended.load_basic("03", SNAP)
+        sys.path.insert(0, str(SNAP))
+        try:
+            cls.mod = importlib.import_module(davinci.module_name("d03"))
+            cls.c = {k: getattr(cls.mod, k) for k in ("TOP", "SLOPE", "STAGES", "F_START", "F_RISE", "COLLAR", "LENS_C", "LENS_R", "HALF", "BORE")}
+        finally:
+            sys.path.remove(str(SNAP))
+            extended._purge((davinci.module_name("d03"),))
+
+    def test_fields_ids_and_sheet(self):
+        for k in ("META", "PARTS", "ASSEMBLIES", "ANCHORS", "POINTS", "ACTIONS"):
+            self.assertIn(k, self.data)
+        meta = self.data["META"]
+        self.assertEqual((meta["id"], meta["series"], meta["type"], meta["sheet_id"], meta["skin"]),
+                         ("DAVINCI-03", "DaVinci", "scout_rifle", "DA03", "bronzo"))
+        self.assertEqual((davinci.sheet_id("d03"), davinci.SKINS["d03"]), ("DA03", "bronzo"))
+        self.assertEqual(len(self.ids), len(self.parts), "Teil-IDs doppelt")
+        asms = {a["id"] for a in self.data["ASSEMBLIES"]}
+        self.assertEqual({p["asm"] for p in self.parts} - asms, set())
+        self.assertEqual(kanon.klasse("DA03"), "Langwaffe")
+        self.assertEqual(len({davinci.load(k, SNAP)["META"]["id"] for k in davinci.MODELS}), len(davinci.MODELS), "Modell-IDs eindeutig")
+        self.assertEqual(len(set(davinci.SHEETS.values())), len(davinci.SHEETS), "Blatt-IDs eindeutig")
+
+    def test_anchors_points_actions(self):
+        A = self.data["ANCHORS"]
+        for name in ("Socket_Hand", "Socket_SupportHand", "Socket_Muzzle", "Socket_MagWell", "Socket_Charge", "Socket_Eye"):
+            self.assertIn(name, A)
+            self.assertIn(A[name]["part"], self.ids, name)
+        self.assertEqual(tuple(A["Socket_Hand"]["at"]), (0, 0, 0))
+        for k, v in self.data["ACTIONS"].items():
+            for pid in v["keys"]:
+                self.assertIn("move", self.ids[pid], f"{k}: {pid} ohne Bewegung")
+        self.assertEqual([e for e in self.data["ACTIONS"]["fire_semi"]["events"] if e[1] == "shot"], [(2, "shot")], "Einzelschuss")
+        sys.path.insert(0, str(SNAP))
+        try:
+            variant = importlib.import_module("basic.variant")
+            self.assertEqual(variant.problems(variant.as_module(copy.deepcopy(self.data))), [])
+        finally:
+            sys.path.remove(str(SNAP))
+            extended._purge()
+
+    def test_family_interfaces(self):
+        """Griff BGM-1, Magazinform wie BASIC-03 (BMW-R), Zielfernrohr Z1 auf zwei Schienen BRI-22, Mündung BMZ-15."""
+        self.assertEqual((self.ids["grip"]["mat"], self.ids["grip"]["iface"]), ("rubber", "BGM-1"))
+        self.assertEqual(self.ids["mag_well"]["iface"], "BMW-R")
+        self.assertEqual(self.ids["muzzle"]["iface"], "BMZ-15")
+        self.assertEqual((self.ids["rail"]["iface"], self.ids["rail_front"]["iface"]), ("BRI-22", "BRI-22"))
+        self.assertEqual({p["id"] for p in self.parts if p["asm"] == "sight"} & {"scope_keel", "scope_mount_r"}, {"scope_keel", "scope_mount_r"},
+                         "Zielfernrohr Z1 „Tropfen“")
+        for pid in ("upper", "draw2", "draw3", "stock"):
+            self.assertEqual(self.ids[pid]["mat"], "shell", pid)
+        own = {p["id"]: p for p in self.parts if p["asm"] == "ammo"}
+        basic = {p["id"]: p for p in self.basic["PARTS"] if p["asm"] == "ammo"}
+        self.assertEqual(own["magazine"]["pts"], basic["magazine"]["pts"], "Magazin wie BASIC-03 (gleicher Schacht f 92)")
+
+    def test_budgets(self):
+        weapon = [p for p in self.parts if p["asm"] != "sight"]   # Visier als Schnittstelle zählt nicht mit (0.79)
+        self.assertEqual(lights(weapon), ["ammo_counter", "focus_glow"])
+        self.assertEqual(accent_functions(self.parts), ["charging_handle", "mag_release", "selector"])
+        self.assertEqual([p["id"] for p in self.parts if p["shape"] == "text"], ["text_r"])
+        self.assertEqual(self.ids["text_r"]["text"], "DAVINCI-03  ED.I")
+        self.assertEqual(graphics(self.parts), ["linea_band"])
+        extra = weapon + [dict(self.ids["focus_glow"], id="second_glow")]   # Gegenprobe: dritte Leuchte
+        self.assertEqual(len(lights(extra)), 3)
+
+    def test_sight_line(self):
+        bore = self.ids["barrel"]["c"][0]
+        eye = self.data["ANCHORS"]["Socket_Eye"]["at"][1]
+        self.assertTrue(SIGHT_RANGE[0] <= eye - bore <= SIGHT_RANGE[1], eye - bore)
+        self.assertEqual(bore, 96, "Laufachse wie BASIC-03")
+
+    def test_own_silhouette(self):
+        """Eigene Form gegen BASIC-03, alle EXTENDED-Langwaffen, DA01 und DA02 (Kanon › 2). Die Front (vor dem ersten Auszug) muss sich
+        deutlicher von DA01/DA02 unterscheiden als das Ganze, das den Daumenlochschaft teilt. Gegenprobe: DA03 gegen sich selbst."""
+        own = {"BA03": extended.side_iou(self.basic["PARTS"], self.parts)}
+        for key in ("d01", "d02"):
+            own[davinci.sheet_id(key)] = extended.side_iou(davinci.load(key, SNAP)["PARTS"], self.parts, **FRAME)
+        for key in extended.MODELS:
+            if kanon.klasse(extended.sheet_id(key)) == "Langwaffe":
+                own[extended.sheet_id(key)] = extended.side_iou(extended.load(key, SNAP)["PARTS"], self.parts, **FRAME)
+        self.assertLess(max(own.values()), IOU_MAX, max(own.items(), key=lambda kv: kv[1]))
+        for key in ("d01", "d02"):
+            front = front_iou(davinci.load(key, SNAP)["PARTS"], self.parts, self.c["F_START"])
+            self.assertLess(front, 0.72, key)
+            self.assertLess(front, own[davinci.sheet_id(key)] - 0.05, f"{key}: Front unterscheidet stärker als das Ganze")
+        start = self.c["F_START"]   # Gegenprobe: DA03 mit der Front von DA01 (alle Teile vor f 140 ersetzt) fällt durch
+        d01 = davinci.load("d01", SNAP)["PARTS"]
+        borrowed = [p for p in self.parts if (b := extended.bounds(p)) is None or b[0][0] < start]             + [p for p in d01 if (b := extended.bounds(p)) and b[1][0] > start]
+        self.assertGreaterEqual(front_iou(d01, borrowed, start), 0.72)
+
+    def test_no_floating_parts(self):
+        self.assertEqual(len(extended.components(self.parts)), 1, extended.components(self.parts)[1:])
+        moved = copy.deepcopy(self.parts)   # Gegenprobe: Linsenring 40 mm nach außen → eigene Gruppe
+        next(p for p in moved if p["id"] == "lens_ring").update(a0=60, a1=63)
+        self.assertGreater(len(extended.components(moved)), 1)
+
+    def test_proportions(self):
+        f = [b for p in self.parts if (b := extended.bounds(p))]
+        length = max(b[1][0] for b in f) - min(b[0][0] for b in f)
+        self.assertAlmostEqual(length / 1000, self.data["META"]["reference_length_m"], delta=0.005)
+
+    def test_top_line_and_one_angle(self):
+        """Gerade Oberkante über Schale, alle Auszüge und Schaft; genau ein Schrägwinkel (18°), gespiegelt um den Griff. Gegenprobe: ein
+        zweiter Winkel (Schaftrücken fällt um 10 mm) wird gemeldet."""
+        top = self.c["TOP"]
+        for pid in ("upper", "draw2", "draw3", "stock"):
+            self.assertEqual(max(u for _, u in self.ids[pid]["pts"]), top, pid)
+        main = [self.ids[pid] for pid in ("upper", "draw2", "draw3", "lower", "handguard", "stock")]
+        self.assertEqual(slant_angles(main), {round(SLOPE_DEG), round(180 - SLOPE_DEG)})
+        self.assertAlmostEqual(math.degrees(math.atan(self.c["SLOPE"])), SLOPE_DEG)
+        bent = copy.deepcopy(main)
+        bent[-1]["pts"] = [(f, u - 10 if f == min(q[0] for q in bent[-1]["pts"]) and u == top else u) for f, u in bent[-1]["pts"]]
+        self.assertNotEqual(slant_angles(bent) - slant_angles(main), set())
+
+    def test_cannocchiale_stages(self):
+        """Leitmerkmal 1: drei Auszüge, jeder schmaler (≥ 3 mm) und mit höherer Unterkante (≥ 15 mm, im 160-px-Inventarbild bei 997 mm
+        Länge ≥ 2,4 px); jeder Auszug beginnt im vorigen (verdeckt unter dem Ring), die Stufen sind in der Silhouette zu sehen. Zwei blanke
+        Auszugsringe an den Stufenenden, größer als ihr Auszug. Gegenproben: gleich breite Stufe, flache Stufe, Ring kleiner als Auszug."""
+        stages = [self.ids[pid] for pid in ("upper", "draw2", "draw3")]
+        lows = [min(u for _, u in p["pts"]) for p in stages]
+        ends = [max(f for f, _ in p["pts"]) for p in stages]
+        self.assertEqual([(e, lo, w / 2) for e, lo, w in zip(ends, lows, [p["w"] for p in stages])], [tuple(s) for s in self.c["STAGES"]])
+
+        def stepped(parts):
+            ws = [p["w"] for p in parts]
+            lo = [min(u for _, u in p["pts"]) for p in parts]
+            return all(a - b >= 3 for a, b in zip(ws, ws[1:])) and all(b - a >= 15 for a, b in zip(lo, lo[1:]))
+        self.assertTrue(stepped(stages))
+        for prev, nxt in zip(stages, stages[1:]):
+            start = min(f for f, _ in nxt["pts"])
+            end = max(f for f, _ in prev["pts"])
+            self.assertTrue(end - self.c["COLLAR"] < start < end, f"{nxt['id']} beginnt unter dem Ring von {prev['id']}")
+        # Silhouette: Unterkante je Stufe (Mitte der Stufe; die erste mit der Griffleiste darunter)
+        mids = [(self.c["F_START"] + ends[0]) / 2, (ends[0] + ends[1]) / 2, (ends[1] + self.c["F_RISE"]) / 2]
+        low = [silhouette_low(self.parts, f) for f in mids]
+        self.assertTrue(all(b - a >= 15 for a, b in zip(low, low[1:])), low)
+        collars = self.ids["collars"]
+        self.assertEqual(collars["mat"], "trim")
+        self.assertEqual([i["f1"] for i in collars["items"]], ends[:2], "Ringe an den Stufenenden")
+        for item, stage in zip(collars["items"], stages):
+            xs = [x for x, _ in item["pts"]]
+            self.assertGreater(max(xs), stage["w"] / 2, f"Ring größer als {stage['id']}")
+            self.assertLess(min(u for _, u in item["pts"]), min(u for _, u in stage["pts"]))
+        flat = copy.deepcopy(stages)
+        flat[1]["w"] = flat[0]["w"]
+        self.assertFalse(stepped(flat))
+        shallow = copy.deepcopy(stages)
+        shallow[2]["pts"] = [(f, lows[1] + 5 if u == lows[2] else u) for f, u in stages[2]["pts"]]
+        self.assertFalse(stepped(shallow))
+        flat_parts = [dict(p, pts=[(f, low[0] if u == lows[1] else u) for f, u in p["pts"]]) if p["id"] == "draw2" else p
+                      for p in self.parts]   # Gegenprobe: zweiter Auszug so tief wie der erste mit Griffleiste → keine Stufe
+        self.assertLess(silhouette_low(flat_parts, mids[1]) - low[0], 15)
+        shrunk = copy.deepcopy(collars["items"][0])   # Gegenprobe: Ring kleiner als der Auszug
+        shrunk["pts"] = [(x * 0.9, u) for x, u in shrunk["pts"]]
+        self.assertLessEqual(max(x for x, _ in shrunk["pts"]), stages[0]["w"] / 2)
+
+    def test_obiettivo_lens(self):
+        """Leitmerkmal 2 und Blickfang: Stufenlinse links auf dem ersten Auszug – drei konzentrische Stufen, jede kleiner und weiter
+        außen, innen die Leuchte; ganz auf der Fläche des ersten Auszugs (vor dem Gehäuse, unter der Goldlinie, über der Unterkante).
+        Gegenproben: Stufen gleich weit draußen, Linse ins Gehäuse verschoben."""
+        rings = [self.ids[pid] for pid in ("lens_ring", "lens_mount", "focus_glow")]
+        c = tuple(self.c["LENS_C"])
+
+        def stepped_lens(rs):
+            return (all(tuple(r["c"]) == c for r in rs) and all(a["r"] > b["r"] for a, b in zip(rs, rs[1:]))
+                    and all(a["a1"] < b["a1"] for a, b in zip(rs, rs[1:])) and all(r["a1"] > self.c["HALF"] for r in rs))
+        self.assertTrue(stepped_lens(rings))
+        self.assertEqual(lights(rings), ["focus_glow"])
+        self.assertEqual([r["r"] for r in rings], list(self.c["LENS_R"]))
+        f1, low1, _ = self.c["STAGES"][0]
+        r = rings[0]["r"]
+
+        def on_first(fc, uc):
+            return self.c["F_START"] < fc - r and fc + r < f1 - self.c["COLLAR"] and low1 < uc - r and uc + r < self.c["TOP"] - 12
+        self.assertTrue(on_first(*c), "auf dem ersten Auszug zwischen Unterkante und Goldlinie")
+        same = copy.deepcopy(rings)
+        same[2]["a1"] = same[1]["a1"]
+        self.assertFalse(stepped_lens(same))
+        self.assertFalse(on_first(c[0] - 200, c[1]), "Gegenprobe: im Gehäuse wie der Oculus von DA01")
+        self.assertFalse(on_first(c[0], self.c["TOP"] - 20), "Gegenprobe: über der Goldlinie")
+
+    def test_one_colour_field(self):
+        """Eine große Farbfläche: Schale, Auszüge und Schaft in `shell` sind die größte Rolle der Seite (≥ 50 %)."""
+        shares = extended_lines.role_shares(self.parts)
+        self.assertEqual(max(shares, key=shares.get), "shell")
+        self.assertGreaterEqual(shares["shell"], 0.5)
+        split = [dict(p, mat="graphite") if p["id"] in ("draw2", "draw3", "stock") else p for p in self.parts]   # Gegenprobe
+        self.assertLess(extended_lines.role_shares(split)["shell"], 0.5)
+
+    def test_thumbhole_closed(self):
+        def enclosed(parts):
+            mask = extended.side_mask(parts)
+            labels, n = ndimage.label(~mask)
+            border = set(labels[0]) | set(labels[-1]) | set(labels[:, 0]) | set(labels[:, -1])
+            return max([int((labels == i).sum()) for i in range(1, n + 1) if i not in border] or [0])
+        self.assertGreater(enclosed(self.parts), 8000)
+        open_stock = copy.deepcopy(self.parts)
+        s = next(p for p in open_stock if p["id"] == "stock")
+        s["pts"] = [(f, max(u, 40)) for f, u in s["pts"]]
+        self.assertLess(enclosed(open_stock), 8000)
+
+    def test_shaped_sections(self):
+        ids = ("upper", "draw2", "draw3", "lower", "handguard", "stock")
+        self.assertEqual([pid for pid in ids if boxy(self.ids[pid])], [])
+        self.assertTrue(boxy(dict(self.ids["draw2"], cuts=[])))   # Gegenprobe: Auszug ohne Fasen
+
+    def test_magazine_ahead_of_guard(self):
+        guard = max(f for f, _ in self.ids["trigger_guard"]["pts"])
+        mag = min(f for f, _ in self.ids["magazine"]["pts"])
+        self.assertGreater(mag, guard)
+        self.assertLess(mag - 12, guard, "Gegenprobe: Schacht f 80 wie BASIC-02 läge im Bügel")
+
+    def test_detail_and_clarity_in_band(self):
+        row = {**kanon.detail(self.parts), **kanon.clarity(self.parts)}
+        problems = [k for k in ("axis", "dirs", "parts", "forms", "round", "mats") if row[k] < BAND[k]]
+        problems += ["boxy"] if row["boxy"] > BAND["boxy"] else []
+        self.assertEqual(problems, [], row)
+
+    def test_source_hash(self):
+        a = davinci.source("d03", SNAP)
+        self.assertEqual(a, davinci.source("d03", SNAP))
+        self.assertIn("formgen/models/davinci/d03_davinci.py", a["files"])
+        self.assertNotIn("basic/pilot/w03_scout_rifle_v21.py", a["files"], "kein Umbau von BASIC-03")
+        self.assertFalse(any("models/extended" in f or "d01_davinci" in f or "d02_davinci" in f for f in a["files"]),
+                         "kein Umbau von EA03, DA01 oder DA02")
+
+    def test_series_sheet(self):
+        """DA03 kommt allein über das Register in Serienbau und Website; der Blattadapter kennt das Spähergewehr als Typ 03 (0.80)."""
+        from formgen.models.weapons import design_sheets
+        from formgen.models.weapons.authored import SERIES
+        self.assertEqual(SERIES["DaVinci"], ("DA01", "DA02", "DA03"))
+        info = design_sheets.DAVINCI["DA03"].author(SNAP)["INFO"]
+        self.assertEqual((info["num"], info["type"], info["type_de"], info["source_id"], info["signature_skin"]),
+                         ("03", "scout_rifle", "Spähergewehr", "DAVINCI-03", "bronzo"))
+        nums = {sid: design_sheets.DAVINCI[sid].author(SNAP)["INFO"]["num"] for sid in ("DA01", "DA02")}
+        self.assertEqual(nums, {"DA01": "01", "DA02": "02"}, "bisherige Nummern unverändert")
+        from unittest import mock
+        odd = copy.deepcopy(self.data)
+        odd["META"]["type"] = "sniper_rifle"   # Gegenprobe: unbekannter Typ hat keine Nummer
+        with mock.patch.object(design_sheets.DesignSheet, "make", return_value=odd):
+            with self.assertRaises(KeyError):
+                design_sheets.DAVINCI["DA03"].author(SNAP)
+
+    def test_snapshot_released(self):
+        self.assertFalse(any(n == "basic" or n.startswith("basic.") for n in sys.modules))
+        self.assertNotIn(str(SNAP), sys.path)
+
+
+@unittest.skipIf(SNAP is None, REASON)
+class TestBronzo(unittest.TestCase):
+    """Signature-Skin von DA03 (Kanon › 5 wie Sfumato/Sanguigna): Bronze mit Grünspan-Patina; Hauptfarbe dominiert, Sekundärfarbe
+    deutlich, Akzent sparsam, Leuchte hebt sich ab, eigener Ton gegen alle übrigen Skins, deutlich anders als Sfumato und Sanguigna."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parts = davinci.load("d03", SNAP)["PARTS"]
+        with (davinci.ROOT / "skins.toml").open("rb") as stream:
+            cls.skins = tomllib.load(stream)["skins"]
+        cls.style = cls.skins["bronzo"]
+
+    def test_declared(self):
+        self.assertTrue(self.style["formgen"])
+        self.assertIn("bronzo", extended_lines.skins(), "auch als Finish frei wählbar")
+        self.assertEqual(len(set(davinci.SKINS.values())), len(davinci.SKINS), "je Modell ein eigener Signature-Skin")
+
+    def test_shares_and_contrast(self):
+        shares = extended_lines.role_shares(self.parts)
+        self.assertGreaterEqual(shares["shell"], 0.5, "Hauptfarbe dominiert")
+        self.assertGreaterEqual(shares["graphite"] + shares.get("anodized", 0), 0.15, "Sekundärfarbe Patina deutlich")
+        self.assertLessEqual(shares.get("accent", 0) + shares.get("trim", 0), 0.05, "Akzent sparsam")
+        r = self.style["roles"]
+        self.assertGreaterEqual(extended_lines.delta_e(r["shell"], r["graphite"]), 10)
+        self.assertGreaterEqual(extended_lines.delta_e(r["energy"], r["shell"]), 25)
+        others = [s["roles"]["shell"] for k, s in self.skins.items() if k != "bronzo" and "shell" in s.get("roles", {})]
+        self.assertGreaterEqual(min(extended_lines.delta_e(r["shell"], o) for o in others), 10, "eigener Schalenton")
+        for name in ("sfumato", "sanguigna"):   # die beiden Signature-Skins der Serie: Haupt- und Sekundärfarbe deutlich anders
+            o = self.skins[name]["roles"]
+            self.assertGreaterEqual(extended_lines.delta_e(r["shell"], o["shell"]), 20, name)
+            self.assertGreaterEqual(extended_lines.delta_e(r["graphite"], o["graphite"]), 20, name)
+        shell_mag = [dict(p, mat="shell") if p["id"] == "magazine" else p for p in self.parts]   # Gegenprobe: Magazin in der Schale (r0)
+        shares = extended_lines.role_shares(shell_mag)
+        self.assertLess(shares["graphite"] + shares.get("anodized", 0), 0.15)
+
+    def test_finish(self):
+        s = davinci.skin("bronzo")
+        self.assertEqual(s["shell"]["color"], self.style["roles"]["shell"])
+        self.assertGreater(s["trim"]["metal"], 0.9)
+        self.assertLess(s["trim"]["rough"], s["shell"]["rough"], "Messingringe glänzen mehr als die Bronzeschale")
 
 
 @unittest.skipIf(SNAP is None, REASON)

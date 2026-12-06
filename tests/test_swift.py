@@ -343,7 +343,7 @@ class SwiftTests(unittest.TestCase):
         with patch.object(pipeline, "run") as run:
             self.assertEqual(pipeline.main(["--all-weapons"]), 0)
         self.assertEqual(set(run.call_args.args[0]), set(variants.sheets()) | set(AUTHORED))
-        for sid, number in (("ZA01", "01"), ("ZA02", "01"), ("ZA03", "02"), ("DA01", "01"), ("DA02", "02")):
+        for sid, number in (("ZA01", "01"), ("ZA02", "01"), ("ZA03", "02"), ("DA01", "01"), ("DA02", "02"), ("DA03", "03")):
             author = AUTHORED[sid].author(None)
             self.assertEqual((author["INFO"]["id"], author["INFO"]["num"]), (sid, number))
 

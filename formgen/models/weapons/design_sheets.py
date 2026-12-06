@@ -27,7 +27,7 @@ class DesignSheet:
         doc, _ = extended_lines.author(raw, self.id)
         meta = raw["META"]
         # ZERO-Modellnummer und BASIC-Waffenart haben eigenständige Nummern.
-        type_num = {"auto_rifle": "01", "pulse_rifle": "02"}[meta["type"]]
+        type_num = {"auto_rifle": "01", "pulse_rifle": "02", "scout_rifle": "03"}[meta["type"]]
         doc["INFO"].update(num=type_num, type=meta["type"], type_de=meta["type_de"],
                            nick=meta["name"], variant=self.id[1], source_id=meta["id"],
                            signature_skin=self.skin, name_de=f'{meta["id"]} · {meta["name"]}',

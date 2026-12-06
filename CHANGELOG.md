@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.80.0 Vantage
+
+- DaVinci-03 „Cannocchiale“ (`DA03`) ist das dritte Modell der Serie DaVinci: ein Spähergewehr, dessen Front wie ein Auszugsfernrohr in drei Stufen unter der geraden Oberkante zurücktritt, mit zwei blanken Auszugsringen, einer Stufenlinse als Blickfang und Daumenlochschleife. Es trägt den neuen Signature-Skin „Bronzo“ (Bronze mit Grünspan-Patina). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.80.md), [DaVinci](docs/davinci.md#davinci-03-cannocchiale)
+
 ## 0.79.0 Triplet
 
 - DaVinci-02 „Terzina“ (`DA02`) ist das zweite Modell der Serie DaVinci: ein Impulsgewehr mit tiefer Laufkassette unter der geraden Oberkante, drei offenen Taktfenstern als Salvenanzeige und Daumenlochschleife. Es trägt den neuen Signature-Skin „Sanguigna“ (Rötel auf Papier). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.79.md), [DaVinci](docs/davinci.md#davinci-02-terzina)
