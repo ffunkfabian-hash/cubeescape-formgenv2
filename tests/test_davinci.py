@@ -814,7 +814,7 @@ class TestDaVinci03(unittest.TestCase):
         self.assertEqual(SERIES["DaVinci"], ("DA01", "DA02", "DA03"))
         info = design_sheets.DAVINCI["DA03"].author(SNAP)["INFO"]
         self.assertEqual((info["num"], info["type"], info["type_de"], info["source_id"], info["signature_skin"]),
-                         ("03", "scout_rifle", "Spähergewehr", "DAVINCI-03", "bronzo"))
+                         ("03", "scout_rifle", "Scout-Gewehr", "DAVINCI-03", "bronzo"))
         nums = {sid: design_sheets.DAVINCI[sid].author(SNAP)["INFO"]["num"] for sid in ("DA01", "DA02")}
         self.assertEqual(nums, {"DA01": "01", "DA02": "02"}, "bisherige Nummern unverändert")
         from unittest import mock

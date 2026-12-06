@@ -173,7 +173,7 @@ Finish wählbar). Gewählt am Raster.
 
 ## DaVinci-03 „Cannocchiale“
 
-Spähergewehr (BALLON-Typ 03, Einzelschuss mit Zielfernrohr), Blatt `DA03`, Modul `formgen/models/davinci/d03_davinci.py`, Kurzname `d03`.
+Spähergewehr (BALLON-Typ 03, Einzelschuss mit Zielfernrohr; `type_de` „Scout-Gewehr“ wie EA03 und die Swift-Blätter), Blatt `DA03`, Modul `formgen/models/davinci/d03_davinci.py`, Kurzname `d03`.
 
 ### Auswahl unter drei Formstudien
 

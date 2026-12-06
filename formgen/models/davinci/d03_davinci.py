@@ -34,7 +34,7 @@ from basic.common import (part, prof, box, cyl, cut_box, screws, mirror, rail, s
                           scope_tropfen, rifle_mag, R_BODY, R_MID, R_SMALL, R_FINE)
 from basic.variant import collect
 
-META = dict(id='DAVINCI-03', num='D03', sheet_id='DA03', series='DaVinci', type='scout_rifle', type_de='Spähergewehr',
+META = dict(id='DAVINCI-03', num='D03', sheet_id='DA03', series='DaVinci', type='scout_rifle', type_de='Scout-Gewehr',
             type_en='Scout Rifle', family='BASIC', name='DaVinci', nick='Cannocchiale', skin='bronzo', ammo='primary', fire='semi',
             reference_length_m=0.997, reference_length_source='G: Hülle des Netzes (extended.bounds), BASIC-03 0,99 m (V)',
             inspired_by='BASIC-Familie (Materialrollen, Schichtung, Radien); DaVinci-01/-02 (Oberkante, Schrägwinkel, Schleife)',
