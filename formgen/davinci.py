@@ -34,9 +34,9 @@ from . import ballon, extended
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "formgen/models/davinci"
-MODELS = {"d01": "d01_davinci", "d02": "d02_davinci"}   # Kurzname → Modul; IDs ewig (META.id)
-SHEETS = {"d01": "DA01", "d02": "DA02"}   # Blatt-ID (Nutzerentscheid 27.11.2026: eigene Serie), ewig wie BA01/EA01/RA01
-SKINS = {"d01": "sfumato", "d02": "sanguigna"}   # Signature-Skin je Modell (skins.toml)
+MODELS = {"d01": "d01_davinci", "d02": "d02_davinci", "d03": "d03_davinci"}   # Kurzname → Modul; IDs ewig (META.id)
+SHEETS = {"d01": "DA01", "d02": "DA02", "d03": "DA03"}   # Blatt-ID (Nutzerentscheid 27.11.2026: eigene Serie), ewig wie BA01/EA01/RA01
+SKINS = {"d01": "sfumato", "d02": "sanguigna", "d03": "bronzo"}   # Signature-Skin je Modell (skins.toml)
 SHEET_PATTERN = r"D[A-HJ-NP-Z]\d{2}"      # Linienbuchstabe nach der Variantenregel (ohne I/O)
 OUT = Path.home() / "Library/Caches/CubeEscapeFormgen2/0.52/davinci"
 PREVIEW_VIEWS = ("side_left", "side_right", "front", "back", "top", "iso")

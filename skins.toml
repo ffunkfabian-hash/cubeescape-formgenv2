@@ -744,6 +744,37 @@ graphite = { metal = 0.0, rough = 0.45 }
 trim = { metal = 1.0, rough = 0.28 }
 accent = { metal = 0.6, rough = 0.35 }
 
+# 0.80 „Vantage“: Signature-Skin von DaVinci-03 „Cannocchiale“ – Bronze, Leonardos Werkstoff für den Gran Cavallo: dunkle Bronze mit
+# Grünspan-Patina, blanke Messingringe wie an einem Fernrohr
+[skins.bronzo]
+de = "Bronzo"
+kind = "Farbe"
+formgen = true
+wear = 0.25
+[skins.bronzo.roles]
+shell = "#4D3B26"
+graphite = "#8DB3A0"
+anodized = "#8DB3A0"
+sight_anod = "#2A2622"
+ring_anod = "#2A2622"
+dark_metal = "#302A24"
+metal = "#8E8A84"
+trim = "#D4AE6A"
+accent = "#C9A05C"
+rubber = "#1D1B19"
+decal = "#D4AE6A"
+energy = "#C8FFF0"
+charge_core = "#C8FFF0"
+pin_glow = "#C8FFF0"
+draw_light = "#C8FFF0"
+sight_line = "#C8FFF0"
+[skins.bronzo.finish]
+shell = { metal = 0.0, rough = 0.45 }
+anodized = { metal = 0.0, rough = 0.38 }
+graphite = { metal = 0.0, rough = 0.45 }
+trim = { metal = 1.0, rough = 0.28 }
+accent = { metal = 0.6, rough = 0.35 }
+
 [render]
 background_mid = "#808080"
 clay = "#B9BBBE"   # 0.52: einfarbige Formvorschau (formgen.davinci); Wert wie BALLON kit.material Modus clay

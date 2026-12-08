@@ -1,14 +1,16 @@
 # Serie DaVinci
 
-DA01 erscheint als DAVINCI-Serie auf der Website. DA02 ist über das Register eingetragen (`design_sheets.DAVINCI`, Test
-`test_series_sheet`); Blatt und Website mit DA02 sind noch nicht gebaut und gesichtet (offen, am Mac). Der Blattbau läuft mit
+DA01 erscheint als DAVINCI-Serie auf der Website. DA02 und DA03 sind über das Register eingetragen (`design_sheets.DAVINCI`, Tests
+`test_series_sheet`). Blatt und Website mit DA02 und DA03 sind noch nicht gebaut und gesichtet (offen, am Mac). Der Blattbau läuft mit
 `python -m formgen.pipeline --series DaVinci`.
 
 
 Eigene Serie neben BASIC und EXTENDED (Nutzerentscheid 27.11.2026): seltene, exklusive Spitzenmodelle der BASIC-Familie, je Modell mit
 eigenem Signature-Skin. Reine Spiel-Assets für Cube Escape / KYBOS; „Funktion“ heißt Lesbarkeit im Spiel. Erstes Modell: **DaVinci-01
 „Linea“**, Automatikgewehr, Blatt `DA01`, Skin **Sfumato** (0.52 „Atelier“, [Bericht](versions/0.52.md)); zweites Modell: **DaVinci-02
-„Terzina“**, Impulsgewehr, Blatt `DA02`, Skin **Sanguigna** (0.79 „Triplet“, [Bericht](versions/0.79.md)).
+„Terzina“**, Impulsgewehr, Blatt `DA02`, Skin **Sanguigna** (0.79 „Triplet“, [Bericht](versions/0.79.md)); drittes Modell: **DaVinci-03
+„Cannocchiale“**, Spähergewehr, Blatt `DA03`, Skin **Bronzo** (0.80 „Vantage“, [Bericht](versions/0.80.md)). Der Blattadapter
+(`design_sheets.DesignSheet.author`) nummeriert die Typen auto_rifle 01, pulse_rifle 02, scout_rifle 03.
 
 ## Register und Befehle
 
@@ -169,11 +171,87 @@ Finish wählbar). Gewählt am Raster.
 - Grenzen wie Sfumato: am Raster gewählt; AgX bleicht warme Töne und machte ein Lackrot lachsfarben (LESSONS). Vor einem AAA-Render das Rötel
   am Cycles-Bild prüfen.
 
+## DaVinci-03 „Cannocchiale“
+
+Spähergewehr (BALLON-Typ 03, Einzelschuss mit Zielfernrohr; `type_de` „Scout-Gewehr“ wie EA03 und die Swift-Blätter), Blatt `DA03`, Modul `formgen/models/davinci/d03_davinci.py`, Kurzname `d03`.
+
+### Auswahl unter drei Formstudien
+
+Drei grobe Formstudien teilen Griff BGM-1, das Magazin wie BASIC-03 (BMW-R, 36 × 72, 4°), das Zielfernrohr Z1 „Tropfen“ mit dem Sitz wie
+EA03 und die Laufachse u 96. Verglichen wurden sie neutral (Clay) im gleichen Maßstab von links, als schwarze Silhouette, schräg und im
+Inventarbild (160 px). DA01 und DA02 standen als Familienreferenz daneben. Quellen und Bilder liegen außerhalb des Repos (Bericht).
+
+| | S1 Cannocchiale | S2 Bilancia | S3 Riga |
+|---|---|---|---|
+| Idee | Front tritt unter der geraden Oberkante wie ein Auszugsfernrohr in drei Stufen zurück, zwei blanke Auszugsringe, Nase 18° | Waage: ein offener Rahmen um den freien Lauf spiegelt die Daumenlochschleife, beide Fenster im 18°-Winkel | Lineal: Ober- und Unterkante gerade und parallel von der Ferse bis zur Nase, Daumenloch als Schlitz |
+| Seiten-IoU (G) BA03 / EA03 / K03 / DA01 / DA02 | 0,64 / 0,65 / 0,61 / 0,76 / 0,74 | 0,57 / 0,57 / 0,54 / 0,63 / 0,67 | 0,68 / 0,71 / 0,63 / 0,62 / 0,58 |
+
+Empfohlen war S2 Bilancia: Sie hat die kleinste Seiten-IoU gegen alle Nachbarn, und ihre zwei Schleifen lesen sich auch schwarz und bei
+160 px. **Nutzerwahl 06.12.2026: S1 Cannocchiale.** Das Fernrohr als Bild für „Spähen“ lässt sich auch einfarbig erkennen, und die
+Familie bleibt sichtbar: gerade Oberkante, ein Winkel und die Schleife. Die hohe IoU gegen DA01/DA02 stammt vom gemeinsamen Schaft. Darum
+prüft der Ausbau die Front getrennt.
+
+### Form
+
+- **Cannocchiale (Leitmerkmal 1):** Vor dem Gehäuse schiebt sich die Front in drei Auszügen aus. Jeder Auszug ist schmaler (46/42/38 mm) und
+  hat eine höhere Unterkante (u 48/66/82). Die Stufen messen 18 und 16 mm, das sind im 160-px-Inventarbild knapp 3 px. Die erste Stufe endet
+  bei f 280, die zweite bei f 420, die Stirn liegt bei f 600. Jeder Auszug beginnt 6 mm im vorigen unter einem blanken Auszugsring
+  (10 mm lang, Querschnitt des Auszugs 1 mm größer). Rückenleiste und Goldlinie laufen über alle Stufen. So bleibt die Oberkante TOP = 128
+  von der Schaftkappe bis zur Stirn eine gerade Linie. Test: Breite je Stufe ≥ 3 mm kleiner, Unterkante ≥ 15 mm höher. Die Stufen sind in der
+  Silhouette nachgemessen.
+- **Obiettivo (Leitmerkmal 2, Blickfang):** Links auf dem ersten Auszug (f 210, u 86) sitzt eine Stufenlinse. Drei konzentrische Stufen
+  (r 16/12/8) treten je weiter heraus: ein blanker Ring, ein Tubus in der Sekundärfarbe und innen die Fokusanzeige (eine Leuchtfunktion).
+  Die Linse wiederholt das Fernrohr im Kleinen. Sie sitzt vorn auf dem Fernrohrteil, nicht am Gehäuse wie der Oculus von DA01.
+- **Ein Winkel:** 18° wie DA01/DA02, gespiegelt um den Griff. Die Nase des dritten Auszugs steigt ab f 560 nach vorn (Kante 42 mm), die
+  Schaftstrebe steigt vom Griffboden nach hinten, das Unterteil hinten im selben Winkel. Alle übrigen langen Kanten sind waagerecht oder
+  senkrecht (Test).
+- **Negativraum:** Der Daumenlochschaft ist eine geschlossene Schleife (19 599 mm²).
+- **Querschnitte:** Schulterfasen 7 × 10 mm an der Schale, an allen Auszügen (am dritten 6 × 9 mm) und am Schaft. Kielfasen an den Auszügen,
+  am Unterteil und an der Griffleiste. In der Draufsicht verjüngt sich die Front in den drei Stufen.
+- **Familie:** Laufachse 96 wie BASIC-03 (Lauf r 7,5), Visierlinie 64 mm über dem Lauf. Zielfernrohr Z1 „Tropfen“ (Scout-Standard) mit dem
+  Sitz wie EA03: Ringstirn f 74, Rohrsattel auf der Schiene f −54 … −20, Klemmfuß auf der Schiene f 40 … 78, beide Schienen BRI-22 in die
+  Rückenleiste versenkt. Griff BGM-1, Magazin wie BASIC-03 (Schacht f 92, frei vom Abzugsbügel bei f 82,7), Kompensator BMZ-15. Budgets wie
+  DA02 (1 Blickfang, 2 Leuchten ohne Visier, 1 Grafikband, 1 Schrift, 3 Akzent-Bedienfunktionen).
+- **Netz:** 34 444 Dreiecke im Export (G; DA02 29 196, Grenze 50 k). Allein das Zielfernrohr Z1 (Schnittstelle) bringt rund 9 000 mit.
+
+Messzeile (G, `formgen.kanon`, Klasse Langwaffe): Länge 997, Höhe 258, Breite 53 mm, L/H 3,9, Füllgrad 0,42, Visierlinie 64, 62 Teile,
+90 Formen, Rundkörper 0,46, Quader 0,10, 14 Materialrollen, 11 blanke Teile, Klarheit Achsen 0,85 / Richtungen 0,95; kein Wert außerhalb des
+Bands. Nächster Nachbar nach Kanon-Maß ist EA12 mit 0,68. `extended.side_iou` ergibt DA01 0,755, DA02 0,753, EA03 0,64, BA03 0,63. Nur die
+Front vor f 140 gemessen: DA01 0,68, DA02 0,64. Der Schaft allein (hinter f −120): DA01 0,75, DA02 0,84.
+
+### Skin „Bronzo“
+
+Benannt nach der Bronze, Leonardos Werkstoff für den Gran Cavallo: dunkle Bronze mit hellgrüner Grünspan-Patina und blanken Messingringen
+wie an einem alten Fernrohr. Farben stehen nur in `skins.toml` (`[skins.bronzo]`, `formgen = true`, auch als Finish wählbar). Der Skin
+wurde am Raster gewählt.
+
+| Rolle | Farbe | Oberfläche (`finish`) | trägt |
+|---|---|---|---|
+| shell | dunkle Bronze `#4D3B26` (Hauptfarbe, 66 % der Seite) | seidenmatt beschichtet, rauh 0,45 | Schale, drei Auszüge, Schaft |
+| graphite | Patina `#8DB3A0` (Sekundär, 14 %, mit `anodized` 15 %) | seidenmatt, rauh 0,45 | Unterteil, Griffleiste, Magazin, Wangenpolster |
+| anodized | Patina `#8DB3A0` | rauh 0,38 | Linsentubus, Schienen, Anzeigenrahmen |
+| dark_metal / sight_anod | dunkle Bronze, fast schwarz, `#302A24` / `#2A2622` | Rolle | Rückenleiste, Schaftverbindung, Kompensator, Zielfernrohr |
+| trim | blankes Messing `#D4AE6A` | Metall 1,0, rauh 0,28 | Auszugsringe, Linsenring, Leistenkappe, Schachtlippe, Zwischenlage, Mündungskrone, Schrauben |
+| decal | Messing `#D4AE6A` (Druck) | Rolle | Goldlinie, Schrift |
+| accent | Champagnergold `#C9A05C` (Serie) | Metall 0,6, rauh 0,35 | nur Bedienung: Feuerwahlhebel, Magazinhalter, Ladehebel |
+| rubber | warmes Schwarz `#1D1B19` | Rolle | Griff, Schaftkappe, Griffpolster |
+| energy | Grünspanweiß `#C8FFF0` | leuchtend | Fokusanzeige, Munitionsanzeige, Absehen |
+
+- Kontraste (G, `extended_lines.delta_e`): Bronze/Patina ΔE 50, Leuchte/Bronze 76, Bronze/Gummi 22, Messing/Bronze 53. Die nächsten
+  Schalenfarben anderer Skins sind Carbon 21, Nachtwache 21, Nacht 22 und Sanguigna 23. Gegen Sfumato: Schale 30, Sekundär 25. Gegen
+  Sanguigna: Schale 23, Sekundär 26. Der Test verlangt je ≥ 20. Dunkle Blautöne (Silberstift auf blauem Papier) schieden aus, weil sie
+  Kobalt zu nahe lagen (ΔE 2–10).
+- In der Messung vor dem ersten Rendern (r0) trug das Magazin die Schalenfarbe, und die Sekundärfarbe lag bei 14,4 %. Mit dem Magazin in Patina und der Griffleiste 16,5 mm
+  tief (wie DA02) sind es 15,3 % (Grenze 15 %).
+- Kennzeichnung: Die Schrift „DAVINCI-03  ED.I“ steht rechts auf dem ersten Auszug. Die Goldlinie ist das einzige Grafikband,
+  `wear = 0.25`.
+- Grenzen wie bei Sfumato: am Raster gewählt. Vor einem AAA-Render die Bronze und die Patina am Cycles-Bild prüfen (AgX bleicht warme Töne).
+
 ## Grenzen
 
-- DA01 ist über Serienbau und Website verfügbar; DA02 steht im Register, Blatt und Website sind am Mac zu bauen und zu sichten. Weitere
+- DA01 ist über Serienbau und Website verfügbar; DA02 und DA03 stehen im Register, Blatt und Website sind am Mac zu bauen und zu sichten. Weitere
   Linien erfordern eine Auswahl.
-- Der Kanon-Messblock misst nur BASIC und EA; DA01 und DA02 stehen dort nicht, damit der Block für die Familie bleibt, wie er ist.
+- Der Kanon-Messblock misst nur BASIC und EA; DA01–DA03 stehen dort nicht, damit der Block für die Familie bleibt, wie er ist.
 - Export ohne AAA-Bake und ohne Ansichten aus Blender; Prüfung der Form nur am Raster.
 - `extended.side_mask` zeichnet Querzylinder als volle Scheiben und zählt Zylinderschnitte nicht als Durchbruch; die Taktfenster von DA02
   prüft deshalb ein eigener Geometrietest (`port_open`), die Seiten-IoU zählt die Fenster als gefüllt.
