@@ -775,6 +775,35 @@ graphite = { metal = 0.0, rough = 0.45 }
 trim = { metal = 1.0, rough = 0.28 }
 accent = { metal = 0.6, rough = 0.35 }
 
+[skins.porpora]
+de = "Porpora"
+kind = "Farbe"
+formgen = true
+wear = 0.25
+[skins.porpora.roles]
+shell = "#4A2140"
+graphite = "#9198A0"
+anodized = "#9198A0"
+sight_anod = "#2A2428"
+ring_anod = "#2A2428"
+dark_metal = "#2E282C"
+metal = "#8E8C90"
+trim = "#D6B46A"
+accent = "#C9A05C"
+rubber = "#1E1A1D"
+decal = "#D6B46A"
+energy = "#FFD9F0"
+charge_core = "#FFD9F0"
+pin_glow = "#FFD9F0"
+draw_light = "#FFD9F0"
+sight_line = "#FFD9F0"
+[skins.porpora.finish]
+shell = { metal = 0.0, rough = 0.45 }
+anodized = { metal = 0.0, rough = 0.38 }
+graphite = { metal = 0.0, rough = 0.45 }
+trim = { metal = 1.0, rough = 0.28 }
+accent = { metal = 0.6, rough = 0.35 }
+
 [render]
 background_mid = "#808080"
 clay = "#B9BBBE"   # 0.52: einfarbige Formvorschau (formgen.davinci); Wert wie BALLON kit.material Modus clay

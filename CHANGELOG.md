@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.81.0 Signet
+
+- DaVinci-04 „Anello“ (`DA04`) ist das vierte Modell der Serie DaVinci und ihre erste Handkanone: Die Schleife der Serie wird zum geschlossenen Fingerring vom Griffboden zum Laufmantel, vorn trägt der Ring wie ein Siegelring eine Fassung mit Leuchtstein; gerade Oberkante, freie silberne Trommel. Es trägt den neuen Signature-Skin „Porpora“ (Silberstift auf Purpur). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.81.md), [DaVinci](docs/davinci.md#davinci-04-anello)
+
 ## 0.80.0 Vantage
 
 - DaVinci-03 „Cannocchiale“ (`DA03`) ist das dritte Modell der Serie DaVinci: ein Spähergewehr, dessen Front wie ein Auszugsfernrohr in drei Stufen unter der geraden Oberkante zurücktritt, mit zwei blanken Auszugsringen, einer Stufenlinse als Blickfang und Daumenlochschleife. Es trägt den neuen Signature-Skin „Bronzo“ (Bronze mit Grünspan-Patina). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.80.md), [DaVinci](docs/davinci.md#davinci-03-cannocchiale)
