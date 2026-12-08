@@ -1,7 +1,7 @@
 # Serie DaVinci
 
-DA01 erscheint als DAVINCI-Serie auf der Website. DA02 und DA03 sind über das Register eingetragen (`design_sheets.DAVINCI`, Tests
-`test_series_sheet`). Blatt und Website mit DA02 und DA03 sind noch nicht gebaut und gesichtet (offen, am Mac). Der Blattbau läuft mit
+DA01 erscheint als DAVINCI-Serie auf der Website. DA02, DA03 und DA04 sind über das Register eingetragen (`design_sheets.DAVINCI`,
+Tests `test_series_sheet`). Blatt und Website mit DA02–DA04 sind noch nicht gebaut und gesichtet (offen, am Mac). Der Blattbau läuft mit
 `python -m formgen.pipeline --series DaVinci`.
 
 
@@ -9,8 +9,9 @@ Eigene Serie neben BASIC und EXTENDED (Nutzerentscheid 27.11.2026): seltene, exk
 eigenem Signature-Skin. Reine Spiel-Assets für Cube Escape / KYBOS; „Funktion“ heißt Lesbarkeit im Spiel. Erstes Modell: **DaVinci-01
 „Linea“**, Automatikgewehr, Blatt `DA01`, Skin **Sfumato** (0.52 „Atelier“, [Bericht](versions/0.52.md)); zweites Modell: **DaVinci-02
 „Terzina“**, Impulsgewehr, Blatt `DA02`, Skin **Sanguigna** (0.79 „Triplet“, [Bericht](versions/0.79.md)); drittes Modell: **DaVinci-03
-„Cannocchiale“**, Spähergewehr, Blatt `DA03`, Skin **Bronzo** (0.80 „Vantage“, [Bericht](versions/0.80.md)). Der Blattadapter
-(`design_sheets.DesignSheet.author`) nummeriert die Typen auto_rifle 01, pulse_rifle 02, scout_rifle 03.
+„Cannocchiale“**, Spähergewehr, Blatt `DA03`, Skin **Bronzo** (0.80 „Vantage“, [Bericht](versions/0.80.md)); viertes Modell:
+**DaVinci-04 „Anello“**, Handkanone, Blatt `DA04`, Skin **Porpora** (0.81 „Signet“, [Bericht](versions/0.81.md)). Der Blattadapter
+(`design_sheets.DesignSheet.author`) nummeriert die Typen auto_rifle 01, pulse_rifle 02, scout_rifle 03, hand_cannon 04.
 
 ## Register und Befehle
 
@@ -247,13 +248,93 @@ wurde am Raster gewählt.
   `wear = 0.25`.
 - Grenzen wie bei Sfumato: am Raster gewählt. Vor einem AAA-Render die Bronze und die Patina am Cycles-Bild prüfen (AgX bleicht warme Töne).
 
+## DaVinci-04 „Anello“
+
+Handkanone (BALLON-Typ 04, Revolver mit Trommel, Double Action; `type_de` „Handfeuerwaffe“ wie BA04 und EA04), Blatt `DA04`, Modul
+`formgen/models/davinci/d04_davinci.py`, Kurzname `d04`. Klasse Kompakt im Kanon.
+
+### Auswahl unter drei Formstudien
+
+Drei grobe Formstudien teilen Griff BGM-1, Trommel und Kran mit den Maßen von BASIC-04 (Achse u 57, r 22,5), die Laufachse u 71, die gerade
+Oberkante u 96 mit Rückenleiste, Kimme und Korn K1 „Klammer“, den Winkel 18° und den Energiekern links. Verglichen wurden sie neutral (Clay)
+im gleichen Maßstab von links (2200 px/m), als schwarze Silhouette, schräg und im Inventarbild (160 px); BASIC-04, EA04 „Sledge“ und Volt-04
+Service (K04) standen als Referenz daneben, DA01–DA03 in einer Serienleiste. Quellen und Bilder liegen außerhalb des Repos (Bericht).
+
+| | S1 Anello | S2 Tamburo | S3 Scalpello |
+|---|---|---|---|
+| Idee | Die Schleife der Serie als geschlossener Fingerring vom Griffboden zum Laufmantel, gerade Oberkante, Nase 18°, freie Trommel | große freie Trommel (r 26) in einem offenen Rahmen, der Lauf liegt frei im Fenster; Nase und Fensterecke 18° | Meißelblock mit paralleler Ober- und Unterkante, Schneide 18°, Bullauge über der verborgenen Trommel, Schlitz als Schleife |
+| Seiten-IoU (G) BA04 / EA04 / K04 | 0,76 / 0,70 / 0,70 | 0,70 / 0,76 / 0,63 | 0,83 / 0,83 / 0,74 |
+| Front-IoU vor f 80 (G) BA04 / EA04 / K04 | 0,69 / 0,51 / 0,61 | 0,47 / 0,51 / 0,37 | 0,70 / 0,64 / 0,58 |
+
+Gegen DA01–DA03 liegen alle drei bei 0,21–0,25 (Gewehre). Empfohlen war S1 Anello: Die Schleife der Serie wird zur Form, der Ring ist auch
+schwarz und bei 160 px zu lesen, und keine Handfeuerwaffe der Familie hat ihn. S2 war nach den Zahlen am eigenständigsten, las sich aber als
+langer Kasten; S3 lag zu nah an BA04 und EA04. **Nutzerwahl 07.12.2026: S1 Anello.**
+
+### Form
+
+- **Anello (Leitmerkmal 1):** Ein geschlossener Ring (Stab 12 mm, Breite 24) läuft auf der Höhe der Griffkappe (u −79) waagerecht nach vorn
+  bis f 160 und senkrecht hinauf in den Laufmantel; die untere Vorderecke ist 14 mm gefast. Die Öffnung misst rund 11 100 mm² (Test
+  > 8 000). Ihre Innenkante hinten folgt der Vorderkante des Griffs BGM-1 (15°): Vor dem Griff liegt kein Ringmaterial, die Finger der
+  Griffhand haben Platz (Test mit Gegenprobe). Mantel und Ring bilden eine Farbfläche.
+- **Castone (Leitmerkmal 2, Blickfang):** Mitten auf dem Ringpfosten (f 154, u −14) sitzt wie der Kopf eines Siegelrings ein runder
+  Siegelkopf (r 12,5, quer durch den Pfosten, Sekundärfarbe). Links trägt er eine blanke Fassung (r 10) mit Leuchtstein (r 6,8,
+  Ladeanzeige, eine Leuchtfunktion). Kopf und Fassung sind größer als der halbe Pfosten und stehen vor. In der Ego-Ansicht liegt der Stein
+  links unten im Bild. Runde 1 hatte den Kopf nur links; rechts stand dann ein halber Kreis über dem Pfosten.
+- **Ein Winkel:** 18° wie DA01–DA03. Die Nase des Laufmantels steigt ab f 222 zur Stirn f 262 (Kante 42 mm). Alle übrigen langen
+  Außenkanten an Mantel, Ring und Rahmen sind waagerecht oder senkrecht (Test).
+- **Gerade Oberkante:** u 96 vom Hahn bis zur Stirn, darauf die dunkle Rückenleiste (bis u 98, trägt Kimme, Kammeranzeige und Korn) mit
+  blanker Kappe; darunter die einzige Goldlinie vom Trommelfenster bis vor die Nase.
+- **Negativraum:** der Ring und das Trommelfenster mit der freien Trommel.
+- **Querschnitte:** Schulterfasen 5 × 7 mm am Laufmantel, Kielfasen an Mantel, Ring und Rahmen.
+- **Familie:** Griff BGM-1, Trommel und Kran mit den Maßen von BASIC-04 und den Bewegungen von EA04 (Kran schwenkt links aus, Trommel
+  dreht 60° je Schuss), Laufachse u 71 (Lauf r 7,5), Visier K1 „Klammer“ (Visierlinie 38 über der Laufachse wie EA04), Hahn, Trommelriegel,
+  Ego-Griffe und Hülsenauswurf wie EA04. Budgets: 1 Blickfang, 2 Leuchten ohne Visier (Leuchtstein, Kammeranzeige), 1 Grafikband,
+  1 Schrift, 2 Akzent-Bedienfunktionen in Champagnergold (Trommelriegel, Hahn).
+- **Netz:** 16 138 Dreiecke im Export (G).
+
+Messzeile (G, `formgen.kanon`, Klasse Kompakt): Länge 305, Höhe 190, Breite 45 mm, L/H 1,6, Visierlinie 38, 3 Akzente, 30 Teile, 45 Formen,
+Rundkörper 0,38, Quader 0,29, 11 Materialrollen, 5 blanke Teile, Klarheit Achsen 0,84 / Richtungen 0,90; nächster Nachbar nach Kanon-Maß
+BA04 mit 0,54. Außerhalb des Bands liegt nur der Füllgrad: 0,67 (Band 0,29–0,40). Der Kanon misst die Hülle ohne Booleans, die Öffnung
+des Rings zählt dort als gefüllt; die Seitensilhouette mit Schnitten ergibt 0,47 (BA04 0,40, EA04 0,38). Der Rest über dem Band ist das
+Konzept: Der Ring spannt das Rechteck unter dem Lauf auf. `extended.side_iou` ergibt BA04 0,78, K04 0,72, EA04 0,71, EA05 0,46,
+EA06 0,43, DA01–DA03 0,24–0,25. Nur die Front vor der Trommel (f 80): BA04 0,67, EA04 0,50, K04 0,60.
+
+### Skin „Porpora“
+
+Benannt nach Leonardos Silberstiftzeichnungen auf farbig grundiertem Papier: Purpur als Grund, silbergraue Linien, Gold an Fassung und
+Kanten – dazu passt der Siegelring. Farben stehen nur in `skins.toml` (`[skins.porpora]`, `formgen = true`, auch als Finish wählbar). Der
+Skin wurde am Raster gewählt.
+
+| Rolle | Farbe | Oberfläche (`finish`) | trägt |
+|---|---|---|---|
+| shell | Purpur `#4A2140` (Hauptfarbe, 65 % der Seite) | seidenmatt beschichtet, rauh 0,45 | Laufmantel, Ring |
+| graphite | Silberstift `#9198A0` (Sekundär, 9 %, mit `anodized` 18 %) | seidenmatt, rauh 0,45 | Rahmen |
+| anodized | Silberstift `#9198A0` | rauh 0,38 | Trommel, Siegelkopf, Abzugsbügel, Griffboden, Anzeigenrahmen |
+| dark_metal / sight_anod | dunkles Titan `#2E282C` / `#2A2428` | Rolle | Rückenleiste, Kran, Visier |
+| trim | blankes Gold `#D6B46A` | Metall 1,0, rauh 0,28 | Steinfassung, Mündungsring, Leistenkappe, Schrauben |
+| decal | Gold `#D6B46A` (Druck) | Rolle | Goldlinie, Schrift |
+| accent | Champagnergold `#C9A05C` (Serie) | Metall 0,6, rauh 0,35 | nur Bedienung: Trommelriegel, Hahn |
+| rubber | warmes Schwarz `#1E1A1D` | Rolle | Griff |
+| energy | Rosenweiß `#FFD9F0` | leuchtend | Leuchtstein, Kammeranzeige, Visier |
+
+- Kontraste (G, `extended_lines.delta_e`): Purpur/Silber ΔE 50, Leuchte/Purpur 71, Purpur/Gummi 26, Gold/Purpur 79. Die nächsten
+  Schalenfarben anderer Skins sind Kobalt 24, Nacht 25, Carbon 26 und Eisgrau 26. Gegen Sfumato: Schale 35, Sekundär 30; gegen Sanguigna:
+  32/31; gegen Bronzo: 34/20. Der Test verlangt je ≥ 20.
+- In der Messung vor dem ersten Rendern (r0) war die Trommel dunkel (`dark_metal`), und die Sekundärfarbe lag bei 10,5 %. Mit der Trommel in
+  Silber (`anodized`) sind es 17,6 % (Grenze 15 %); die silberne Trommel hebt zugleich das Typmerkmal der Handkanone hervor.
+- Kennzeichnung: Die Schrift „DAVINCI-04  ED.I“ steht rechts auf dem Laufmantel vor dem Rahmen. Die Goldlinie ist das einzige Grafikband,
+  `wear = 0.25`.
+- Grenzen wie bei Sfumato: am Raster gewählt. Vor einem AAA-Render Purpur und Gold am Cycles-Bild prüfen (AgX bleicht warme Töne).
+
 ## Grenzen
 
-- DA01 ist über Serienbau und Website verfügbar; DA02 und DA03 stehen im Register, Blatt und Website sind am Mac zu bauen und zu sichten. Weitere
+- DA01 ist über Serienbau und Website verfügbar; DA02–DA04 stehen im Register, Blatt und Website sind am Mac zu bauen und zu sichten. Weitere
   Linien erfordern eine Auswahl.
-- Der Kanon-Messblock misst nur BASIC und EA; DA01–DA03 stehen dort nicht, damit der Block für die Familie bleibt, wie er ist.
+- Der Kanon-Messblock misst nur BASIC und EA; DA01–DA04 stehen dort nicht, damit der Block für die Familie bleibt, wie er ist.
 - Export ohne AAA-Bake und ohne Ansichten aus Blender; Prüfung der Form nur am Raster.
 - `extended.side_mask` zeichnet Querzylinder als volle Scheiben und zählt Zylinderschnitte nicht als Durchbruch; die Taktfenster von DA02
   prüft deshalb ein eigener Geometrietest (`port_open`), die Seiten-IoU zählt die Fenster als gefüllt.
 - Leuchtbudget: gezählt werden die Lichter der Waffe ohne die Visierbaugruppe; das Kastenvisier H4 bringt als Schnittstelle eigene
   Leuchten mit (DA02: Salvenanzeige und Munitionsanzeige = 2).
+- Die Abdeckungsmaske des Rasters (`coverage_mask`) lässt eine Trommel mit Kammerschnitten aus (auch bei BA04). Schwarze Silhouetten für
+  Vergleiche kommen darum aus `extended.side_mask`, derselben Maske wie die IoU (0.81).
