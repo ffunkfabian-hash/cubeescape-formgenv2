@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.79.0 Triplet
+
+- DaVinci-02 „Terzina“ (`DA02`) ist das zweite Modell der Serie DaVinci: ein Impulsgewehr mit tiefer Laufkassette unter der geraden Oberkante, drei offenen Taktfenstern als Salvenanzeige und Daumenlochschleife. Es trägt den neuen Signature-Skin „Sanguigna“ (Rötel auf Papier). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.79.md), [DaVinci](docs/davinci.md#davinci-02-terzina)
+
 ## 0.78.0 Full Circle
 
 - Die freigegebenen Studien der Typen 06–17 ergänzen das Swift-Familienregister um 144 Blätter. Jede der zwölf Familien ist jetzt vom Automatikgewehr bis zur Pennant-Glefe vertreten. [Versionsbericht](docs/versions/0.78.md)
