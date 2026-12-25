@@ -427,7 +427,7 @@ class TestRenderAdditions(unittest.TestCase):
 
     def test_e01_defaults_unchanged(self):
         """Die 0.15-Vorgaben bleiben: Standardordner 0.15, Ansichten, Wrapper (Stempel von e01 gelten weiter)."""
-        self.assertTrue(str(self.er.OUT).endswith("0.15/belege"))
+        self.assertTrue(self.er.OUT.as_posix().endswith("0.15/belege"))
         self.assertEqual(self.er.VIEWS, ("hero", "hero_p", "side_left", "side", "top", "front", "rear"))
         import contextlib
         import io

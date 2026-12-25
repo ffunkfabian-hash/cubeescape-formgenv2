@@ -48,7 +48,7 @@ BUILDERS = ("formgen/pipeline.py", "formgen/build.py")
 def code_hash(rel: str) -> str:
     """SHA256 over the stage module's static local import closure plus the builder files (relative names, content only)."""
     hashes = build.source_hashes(ROOT / rel)
-    relative = {str(Path(k).relative_to(ROOT)): v for k, v in hashes.items()}
+    relative = {Path(k).relative_to(ROOT).as_posix(): v for k, v in hashes.items()}
     relative.update({f"builder:{b}": file_hash(ROOT / b) for b in BUILDERS})
     return hashlib.sha256(canonical(relative)).hexdigest()
 
@@ -73,7 +73,7 @@ def geometry_plan(selection, snap, commit):
             module = AUTHORED[sid]
             doc = module.author(snap)
             path = module.source_path if hasattr(module, "source_path") else Path(module.__file__)
-            doc["source"] = {"path": str(path.relative_to(ROOT)), "sha256": file_hash(path),
+            doc["source"] = {"path": path.relative_to(ROOT).as_posix(), "sha256": file_hash(path),
                              "ballon_commit": commit}
             source = hashlib.sha256(canonical(doc)).hexdigest()
             artifacts.append(Artifact(sid, "geometry", source,

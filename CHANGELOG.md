@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch windows-lauf — Pipeline läuft unter Windows
+
+- Cache-Sperren nutzen unter Windows `msvcrt` statt `fcntl` und warten wie bisher, bis der Halter fertig ist.
+- Pfade in Quellhashes, Specs und Manifest stehen auf jedem System mit `/`; auf Mac und Linux ändert sich kein Schlüssel.
+- Tests für Sperre und Pfadprüfung; `./check` unter Windows grün (1026 Tests, 32 übersprungen).
+
 ## 0.81.0 Signet
 
 - DaVinci-04 „Anello“ (`DA04`) ist das vierte Modell der Serie DaVinci und ihre erste Handkanone: Die Schleife der Serie wird zum geschlossenen Fingerring vom Griffboden zum Laufmantel, vorn trägt der Ring wie ein Siegelring eine Fassung mit Leuchtstein; gerade Oberkante, freie silberne Trommel. Es trägt den neuen Signature-Skin „Porpora“ (Silberstift auf Purpur). Ausgewählt aus drei Formstudien. [Versionsbericht](docs/versions/0.81.md), [DaVinci](docs/davinci.md#davinci-04-anello)

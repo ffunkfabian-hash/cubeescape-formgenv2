@@ -66,7 +66,7 @@ def blender_version(binary: str) -> str:
 @functools.lru_cache(maxsize=None)
 def code_hash() -> str:
     files = {rel: file_hash(ROOT / rel) for rel in ("formgen/asset.py", "formgen/ballon_kit.py", "formgen/blender/asset_build.py")}
-    files.update({str(Path(k).relative_to(ROOT)): v for k, v in build.source_hashes(ROOT / "formgen/generator.py").items()})
+    files.update({Path(k).relative_to(ROOT).as_posix(): v for k, v in build.source_hashes(ROOT / "formgen/generator.py").items()})
     return hashlib.sha256(canonical(files)).hexdigest()
 
 

@@ -28,7 +28,7 @@ def _source(document):
     if source.get('path'):
         path=Path(source['path'])
         if path.is_absolute():
-            source['path']=str(path.relative_to(root)) if path.is_relative_to(root) else path.name
+            source['path']=path.relative_to(root).as_posix() if path.is_relative_to(root) else path.name
     return source
 
 

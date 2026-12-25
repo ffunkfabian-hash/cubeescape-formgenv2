@@ -368,7 +368,7 @@ def geometry_plan(sources: Mapping[str, Path]) -> list[Artifact]:
         if path.suffix == ".py":
             hashes[str(FONT_PATH)] = file_hash(FONT_PATH)
         # Relative dependency names make relocation of the repository harmless.
-        relative = {str(Path(name).relative_to(ROOT)) if Path(name).is_relative_to(ROOT)
+        relative = {Path(name).relative_to(ROOT).as_posix() if Path(name).is_relative_to(ROOT)
                     else str(Path(name).name): digest for name, digest in hashes.items()}
         source = hashlib.sha256(canonical(relative)).hexdigest()
         names = ("MODEL", "GEOM") if path.suffix == ".py" else ("GEO",)

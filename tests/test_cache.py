@@ -205,6 +205,38 @@ class CacheTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_build([replace(artifact, output="escape/outside")])
 
+    def test_output_paths_are_posix_on_every_system(self):
+        """Artefaktpfade stehen mit / im Manifest, auch unter Windows; Laufwerk, Wurzel und Rückstrich bleiben gesperrt."""
+        from pathlib import PureWindowsPath
+        from unittest import mock
+        from formgen import cache
+        for kind in (cache.Path, PureWindowsPath):
+            with self.subTest(kind=kind.__name__), mock.patch.object(cache, "Path", kind):
+                self.assertEqual(cache._relative("a/b.txt").as_posix(), "a/b.txt")
+                for bad in ("/a", "../a", "a/../b", "a//b", "./a", "", "manifest.json", ".locks/x"):
+                    with self.assertRaises(ValueError, msg=bad):
+                        cache._relative(bad)
+        with mock.patch.object(cache, "Path", PureWindowsPath):
+            for bad in ("C:x", "C:/x", "a\\b", "//host/share/x"):
+                with self.assertRaises(ValueError, msg=bad):
+                    cache._relative(bad)
+
+    def test_lock_waits_until_the_holder_is_done(self):
+        from threading import Event, Thread
+        from formgen.cache import _lock
+        path, entered = self.root / "locks" / "x", Event()
+
+        def second():
+            with _lock(path):
+                entered.set()
+
+        with _lock(path):
+            thread = Thread(target=second, daemon=True)
+            thread.start()
+            self.assertFalse(entered.wait(0.4), "zweiter Halter kam trotz Sperre hinein")
+        self.assertTrue(entered.wait(5), "Sperre wurde nicht freigegeben")
+        thread.join(5)
+
 
 if __name__ == "__main__":
     unittest.main()

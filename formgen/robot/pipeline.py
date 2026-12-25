@@ -27,10 +27,10 @@ CODE = ('formgen/robot/pipeline.py', 'formgen/robot/bevel.py', 'formgen/robot/gl
 def source_hash(entry) -> str:
     """Modul und Closure des Typs, seine DATA_FILES und der Registereintrag; ein zweiter Typ lässt die Schlüssel des ersten unberührt."""
     module = lines.module_of(entry)
-    hashes = {str(Path(k).relative_to(ROOT)): v for k, v in build.source_hashes(Path(module.__file__)).items()}
-    hashes.update({str(Path(f).relative_to(ROOT)): file_hash(Path(f)) for f in module.DATA_FILES})
+    hashes = {Path(k).relative_to(ROOT).as_posix(): v for k, v in build.source_hashes(Path(module.__file__)).items()}
+    hashes.update({Path(f).relative_to(ROOT).as_posix(): file_hash(Path(f)) for f in module.DATA_FILES})
     for engine in ('formgen/geom.py', 'formgen/model.py'):      # wie der Waffenschlüssel: Auswertung gehört zur Geometrie
-        hashes.update({str(Path(k).relative_to(ROOT)): v for k, v in build.source_hashes(ROOT / engine).items()})
+        hashes.update({Path(k).relative_to(ROOT).as_posix(): v for k, v in build.source_hashes(ROOT / engine).items()})
     return hashlib.sha256(canonical({'files': hashes, 'entry': entry})).hexdigest()
 
 
