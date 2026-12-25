@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: requirements-lock.txt
       - name: BALLON (gepinnter Commit aus config.toml, nur gelesen)
         run: |
           commit=$(sed -n 's/^commit = "\(.*\)"/\1/p' config.toml | head -1)
@@ -43,7 +43,7 @@ jobs:
       - name: Abhängigkeiten (.venv wie check.quick erwartet)
         run: |
           python -m venv .venv
-          .venv/bin/pip install -r requirements.txt
+          .venv/bin/pip install -r requirements-lock.txt
       - name: Syntax aller .py (wie ./check)
         run: .venv/bin/python -c "import pathlib; [compile(p.read_text(), str(p), 'exec') for d in ('formgen', 'tests') for p in pathlib.Path(d).rglob('*.py')]"
       - name: Testklassen für Teil ${{ matrix.shard }}

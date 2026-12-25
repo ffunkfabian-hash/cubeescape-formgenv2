@@ -1,5 +1,10 @@
 # Changelog
 
+## Patch ci-lock — PR-Check mit festen Paketversionen
+
+- Der PR-Check installiert `requirements-lock.txt` statt offener Mindestversionen; `manifold3d` 4.0.0 (ohne `FillRule`, anderer Statustext) hatte `main` am 25.12.2026 ohne Codeänderung rot gemacht.
+- `requirements.txt` begrenzt `manifold3d` auf unter 4; der Umstieg auf 4 ist eine eigene Änderung.
+
 ## Patch windows-lauf — Pipeline läuft unter Windows
 
 - Cache-Sperren nutzen unter Windows `msvcrt` statt `fcntl` und warten wie bisher, bis der Halter fertig ist.
