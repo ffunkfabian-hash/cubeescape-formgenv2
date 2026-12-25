@@ -1,5 +1,6 @@
-"""Serie DaVinci: DaVinci-01 „Linea“ (0.52 „Atelier“, Skin „Sfumato“), DaVinci-02 „Terzina“ (0.79 „Triplet“, Skin „Sanguigna“) und
-DaVinci-03 „Cannocchiale“ (0.80 „Vantage“, Skin „Bronzo“), eigene Modelle im BALLON-Kit-Vokabular mit je einem Signature-Skin.
+"""Serie DaVinci: DaVinci-01 „Linea“ (0.52 „Atelier“, Skin „Sfumato“), DaVinci-02 „Terzina“ (0.79 „Triplet“, Skin „Sanguigna“),
+DaVinci-03 „Cannocchiale“ (0.80 „Vantage“, Skin „Bronzo“) und DaVinci-04 „Anello“ (0.81 „Signet“, Skin „Porpora“), eigene Modelle im
+BALLON-Kit-Vokabular mit je einem Signature-Skin.
 
 DA02 prüft dieselben Familienregeln wie DA01, dazu die Kassette als eine Farbfläche und die drei offenen Taktfenster (eigene Geometrie-
 prüfung, weil `extended.side_mask` Querzylinder als Scheiben zeichnet). Für DA01:
@@ -811,7 +812,7 @@ class TestDaVinci03(unittest.TestCase):
         """DA03 kommt allein über das Register in Serienbau und Website; der Blattadapter kennt das Spähergewehr als Typ 03 (0.80)."""
         from formgen.models.weapons import design_sheets
         from formgen.models.weapons.authored import SERIES
-        self.assertEqual(SERIES["DaVinci"], ("DA01", "DA02", "DA03"))
+        self.assertIn("DA03", SERIES["DaVinci"])   # die volle Reihe prüft der DA04-Test (0.81)
         info = design_sheets.DAVINCI["DA03"].author(SNAP)["INFO"]
         self.assertEqual((info["num"], info["type"], info["type_de"], info["source_id"], info["signature_skin"]),
                          ("03", "scout_rifle", "Scout-Gewehr", "DAVINCI-03", "bronzo"))
@@ -869,6 +870,305 @@ class TestBronzo(unittest.TestCase):
         self.assertEqual(s["shell"]["color"], self.style["roles"]["shell"])
         self.assertGreater(s["trim"]["metal"], 0.9)
         self.assertLess(s["trim"]["rough"], s["shell"]["rough"], "Messingringe glänzen mehr als die Bronzeschale")
+
+
+BAND_K = dict(axis=0.62, dirs=0.82, parts=20, forms=29, round=0.15, mats=10, boxy=0.39)   # Kanon-Messblock 0.42.2, Klasse Kompakt
+VISIER_K = (29.0, 72.0)        # Kanon-Messblock 0.42.2, Klasse Kompakt: Visierlinie über der Laufachse (min / max)
+
+
+def front_mask(parts, f0):
+    """Seitensilhouette nur vor f0, Rahmen wie FRAME."""
+    return extended.side_mask(parts, **FRAME)[:, int(f0 - FRAME["lo"][0]):]
+
+
+def enclosed(parts):
+    """Größte geschlossene Öffnung der Seitensilhouette (mm²)."""
+    labels, n = ndimage.label(~extended.side_mask(parts))
+    border = set(labels[0]) | set(labels[-1]) | set(labels[:, 0]) | set(labels[:, -1])
+    return max([int((labels == i).sum()) for i in range(1, n + 1) if i not in border] or [0])
+
+
+@unittest.skipIf(SNAP is None, REASON)
+class TestDaVinci04(unittest.TestCase):
+    """DaVinci-04 „Anello“ (0.81 „Signet“): Handkanone, die Schleife der Serie als geschlossener Fingerring, Siegelfassung als Blickfang."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = davinci.load("d04", SNAP)
+        cls.parts = cls.data["PARTS"]
+        cls.ids = {p["id"]: p for p in cls.parts}
+        cls.basic = extended.load_basic("04", SNAP)
+        sys.path.insert(0, str(SNAP))
+        try:
+            cls.mod = importlib.import_module(davinci.module_name("d04"))
+            cls.c = {k: getattr(cls.mod, k) for k in ("TOP", "SLOPE", "BORE", "CYL_F", "SH_LOW", "RING_F", "RING_B", "RT", "RW",
+                                                       "CASTONE", "CAST_R", "GRIP_TOP", "HOLE")}
+        finally:
+            sys.path.remove(str(SNAP))
+            extended._purge((davinci.module_name("d04"),))
+        cls.f_front = cls.c["CYL_F"][1] + 1.5   # Front = vor der Trommelstirn (Rahmenfenster vorn)
+
+    def test_fields_ids_and_sheet(self):
+        for k in ("META", "PARTS", "ASSEMBLIES", "ANCHORS", "POINTS", "ACTIONS"):
+            self.assertIn(k, self.data)
+        meta = self.data["META"]
+        self.assertEqual((meta["id"], meta["series"], meta["type"], meta["type_de"], meta["sheet_id"], meta["skin"]),
+                         ("DAVINCI-04", "DaVinci", "hand_cannon", "Handfeuerwaffe", "DA04", "porpora"))
+        self.assertEqual(meta["type_de"], self.basic["META"]["type_de"], "type_de wie BASIC-04 und EA04")
+        self.assertEqual((davinci.sheet_id("d04"), davinci.SKINS["d04"]), ("DA04", "porpora"))
+        self.assertEqual(len(self.ids), len(self.parts), "Teil-IDs doppelt")
+        asms = {a["id"] for a in self.data["ASSEMBLIES"]}
+        self.assertEqual({p["asm"] for p in self.parts} - asms, set())
+        self.assertEqual(kanon.klasse("DA04"), "Kompakt")
+        self.assertEqual(len({davinci.load(k, SNAP)["META"]["id"] for k in davinci.MODELS}), len(davinci.MODELS), "Modell-IDs eindeutig")
+        self.assertEqual(len(set(davinci.SHEETS.values())), len(davinci.SHEETS), "Blatt-IDs eindeutig")
+
+    def test_anchors_points_actions(self):
+        A = self.data["ANCHORS"]
+        for name in ("Socket_Hand", "Socket_SupportHand", "Socket_Muzzle", "Socket_MagWell", "Socket_Eye"):
+            self.assertIn(name, A)
+            self.assertIn(A[name]["part"], self.ids, name)
+        self.assertEqual(tuple(A["Socket_Hand"]["at"]), (0, 0, 0))
+        for k, v in self.data["ACTIONS"].items():
+            for pid in v["keys"]:
+                self.assertIn("move", self.ids[pid], f"{k}: {pid} ohne Bewegung")
+        self.assertEqual([e for e in self.data["ACTIONS"]["fire_da"]["events"] if e[1] == "shot"], [(7, "shot")], "Double Action")
+        sys.path.insert(0, str(SNAP))
+        try:
+            variant = importlib.import_module("basic.variant")
+            self.assertEqual(variant.problems(variant.as_module(copy.deepcopy(self.data))), [])
+        finally:
+            sys.path.remove(str(SNAP))
+            extended._purge()
+
+    def test_family_interfaces(self):
+        """Griff BGM-1, Kimme/Korn K1 „Klammer“, Trommel mit den Maßen von BASIC-04 (Achse, Radius, Länge), Laufachse u 71."""
+        self.assertEqual((self.ids["grip"]["mat"], self.ids["grip"]["iface"]), ("rubber", "BGM-1"))
+        self.assertTrue({"sight_mount", "sight_rear", "sight_front", "sight_status"} <= set(self.ids), "Visier K1")
+        own, basic = self.ids["cylinder"], next(p for p in self.basic["PARTS"] if p["id"] == "cylinder")
+        self.assertEqual([own[k] for k in ("c", "r", "a0", "a1")], [basic[k] for k in ("c", "r", "a0", "a1")], "Trommel wie BASIC-04")
+        self.assertEqual(self.ids["barrel"]["c"][0], 71, "Laufachse wie BASIC-04")
+        for pid in ("upper", "anello"):
+            self.assertEqual(self.ids[pid]["mat"], "shell", pid)
+        self.assertEqual(self.ids["frame"]["mat"], "graphite")
+
+    def test_budgets(self):
+        weapon = [p for p in self.parts if p["asm"] != "sight"]   # Visier als Schnittstelle zählt nicht mit (0.79)
+        self.assertEqual(lights(weapon), ["ammo_counter", "castone_glow"])
+        self.assertEqual(accent_functions(self.parts), ["cylinder_latch", "hammer"])
+        self.assertEqual([p["id"] for p in self.parts if p["shape"] == "text"], ["text_r"])
+        self.assertEqual(self.ids["text_r"]["text"], "DAVINCI-04  ED.I")
+        self.assertEqual(graphics(self.parts), ["linea_band"])
+        extra = weapon + [dict(self.ids["castone_glow"], id="second_glow")]   # Gegenprobe: dritte Leuchte
+        self.assertEqual(len(lights(extra)), 3)
+
+    def test_sight_line(self):
+        """Visierlinie 38 über der Laufachse wie EA04 (Sattel 98 + K1), im Band der Kompakten."""
+        bore = self.ids["barrel"]["c"][0]
+        eye = self.data["ANCHORS"]["Socket_Eye"]["at"][1]
+        self.assertEqual(eye - bore, 38)
+        self.assertTrue(VISIER_K[0] <= eye - bore <= VISIER_K[1])
+
+    def test_own_silhouette(self):
+        """Eigene Form gegen BASIC-04, Volt-04 Service, alle kompakten EXTENDED und DA01–DA03 (Kanon › 2). Die Front vor der Trommel
+        unterscheidet sich von BASIC-04 und EA04 deutlicher als das Ganze, das Griff, Rahmen und Trommel der Familie teilt.
+        Gegenprobe: DA04 mit der Front von BASIC-04 fällt durch."""
+        from formgen.models.weapons.volt04 import SHEETS as VOLT04
+        refs = {"BA04": self.basic["PARTS"], "K04": VOLT04["K04"].make(SNAP)["PARTS"]}
+        refs.update({davinci.sheet_id(k): davinci.load(k, SNAP)["PARTS"] for k in ("d01", "d02", "d03")})
+        for key in extended.MODELS:
+            if kanon.klasse(extended.sheet_id(key)) == "Kompakt":
+                refs[extended.sheet_id(key)] = extended.load(key, SNAP)["PARTS"]
+        own = {k: extended.side_iou(v, self.parts, **FRAME) for k, v in refs.items()}
+        self.assertLess(max(own.values()), IOU_MAX, max(own.items(), key=lambda kv: kv[1]))
+        self.assertIn("EA04", own)
+        for key in ("BA04", "EA04"):
+            front = front_iou(refs[key], self.parts, self.f_front)
+            self.assertLess(front, 0.72, key)
+            self.assertLess(front, own[key] - 0.05, f"{key}: Front unterscheidet stärker als das Ganze")
+        start = self.f_front
+        borrowed = [p for p in self.parts if (b := extended.bounds(p)) is None or b[0][0] < start]             + [p for p in self.basic["PARTS"] if (b := extended.bounds(p)) and b[1][0] > start]
+        self.assertGreaterEqual(front_iou(self.basic["PARTS"], borrowed, start), 0.72)
+
+    def test_no_floating_parts(self):
+        self.assertEqual(len(extended.components(self.parts)), 1, extended.components(self.parts)[1:])
+        moved = copy.deepcopy(self.parts)   # Gegenprobe: Steinfassung 40 mm nach außen → eigene Gruppe
+        next(p for p in moved if p["id"] == "castone_bezel").update(a0=60, a1=63)
+        self.assertGreater(len(extended.components(moved)), 1)
+
+    def test_proportions(self):
+        f = [b for p in self.parts if (b := extended.bounds(p))]
+        length = max(b[1][0] for b in f) - min(b[0][0] for b in f)
+        self.assertAlmostEqual(length / 1000, self.data["META"]["reference_length_m"], delta=0.005)
+
+    def test_top_line_and_one_angle(self):
+        """Gerade Oberkante des Laufmantels; genau ein Schrägwinkel (18°, Nase) an Mantel, Ring und Rahmen. Gegenprobe: ein zweiter
+        Winkel (Ringpfosten oben 20 mm zurückgesetzt) wird gemeldet."""
+        top = self.c["TOP"]
+        self.assertEqual(max(u for _, u in self.ids["upper"]["pts"]), top)
+        self.assertLessEqual(max(u for _, u in self.ids["anello"]["pts"]), top)
+        main = [self.ids[pid] for pid in ("upper", "anello", "frame")]
+        self.assertEqual(slant_angles(main), {round(SLOPE_DEG)})
+        self.assertAlmostEqual(math.degrees(math.atan(self.c["SLOPE"])), SLOPE_DEG)
+        bent = copy.deepcopy(main)
+        rf = self.c["RING_F"]
+        bent[1]["pts"] = [(f - 20 if f == rf and u > 0 else f, u) for f, u in bent[1]["pts"]]
+        self.assertNotEqual(slant_angles(bent) - slant_angles(main), set())
+
+    def test_anello_ring(self):
+        """Leitmerkmal 1: Der Ring ist geschlossen (Öffnung > 8 000 mm² in der Seitensilhouette), sitzt unten auf der Höhe der
+        Griffkappe und oben am Laufmantel; vor dem Griff liegt kein Ringmaterial (Innenkante folgt dem Griff BGM-1). Gegenproben:
+        offener Pfosten, Innenkante 15 mm weiter vorn."""
+        self.assertGreater(enclosed(self.parts), 8000)
+        ring = self.ids["anello"]
+        self.assertEqual(min(u for _, u in ring["pts"]), min(u for _, u in self.ids["grip_cap"]["pts"]), "Boden auf Höhe der Griffkappe")
+        self.assertGreater(max(u for _, u in ring["pts"]), self.c["SH_LOW"], "steckt im Laufmantel")
+
+        def ahead_of_grip(r):
+            """Zeilen zwischen Ringboden und Griffoberkante mit Ringmaterial bis 30 mm vor der Griffvorderkante (Finger der Griffhand)."""
+            mr = extended.side_mask([r], **FRAME)
+            mg = extended.side_mask([self.ids["grip"]], **FRAME)
+            top_u = FRAME["lo"][1] + FRAME["size"][1] - 1
+            hits = 0
+            for i in np.nonzero(mg.any(axis=1))[0]:
+                if self.c["RING_B"] + self.c["RT"] + 2 <= top_u - i <= self.c["GRIP_TOP"] - 2:
+                    j = int(np.nonzero(mg[i])[0].max())
+                    hits += int(mr[i, j + 1:j + 30].any())
+            return hits
+        self.assertEqual(ahead_of_grip(ring), 0)
+        moved = copy.deepcopy(ring)
+        moved["cuts"][0]["pts"] = [(f + 15 if f < 40 else f, u) for f, u in moved["cuts"][0]["pts"]]
+        self.assertGreater(ahead_of_grip(moved), 0)
+        post_cut = dict(shape="prof", pts=[(self.c["RING_F"] - 20, -40), (self.c["RING_F"] + 5, -40), (self.c["RING_F"] + 5, -30),
+                                           (self.c["RING_F"] - 20, -30)], w=60)
+        opened = [dict(p, cuts=p["cuts"] + [post_cut]) if p["id"] == "anello" else p for p in self.parts]
+        self.assertLess(enclosed(opened), 8000)
+
+    def test_castone(self):
+        """Leitmerkmal 2 und Blickfang: Siegelkopf, Fassung und Leuchtstein konzentrisch auf dem Ringpfosten; der Kopf ist größer als
+        der Pfosten (steht vor wie ein Siegelring), Fassung und Stein nur links (Ego-Seite). Gegenproben: in den Mantel verschoben,
+        Kopf kleiner als der Pfosten."""
+        seat, bezel, glow = (self.ids[pid] for pid in ("castone_seat", "castone_bezel", "castone_glow"))
+        c = tuple(self.c["CASTONE"])
+        self.assertTrue(all(tuple(p["c"]) == c for p in (seat, bezel, glow)))
+        self.assertEqual(lights([seat, bezel, glow]), ["castone_glow"])
+        self.assertEqual((bezel["mat"], bezel["r"], glow["r"]), ("trim",) + tuple(self.c["CAST_R"]))
+        self.assertTrue(bezel["a0"] > 0 and glow["a0"] > 0, "Fassung und Stein links")
+        self.assertLess(seat["a0"], 0, "Kopf quer durch den Pfosten")
+        ring = self.ids["anello"]   # Pfosten und Öffnung aus der Geometrie des Rings (Richter 0.81, 4a)
+        hole = ring["cuts"][0]["pts"]
+        post = (max(f for f, _ in hole), max(f for f, _ in ring["pts"]))
+        low, high = min(u for _, u in hole), max(u for _, u in hole)
+        self.assertEqual(post[1] - post[0], self.c["RT"])
+
+        def on_post(p):
+            (fc, uc), r = p["c"], p["r"]
+            return post[0] <= fc <= post[1] and low < uc - r and uc + r < high and r > (post[1] - post[0]) / 2
+        self.assertTrue(on_post(seat))
+        self.assertFalse(on_post(dict(seat, c=(c[0], 60))), "Gegenprobe: in den Laufmantel verschoben")
+        self.assertFalse(on_post(dict(seat, c=(c[0] - 40, c[1]))), "Gegenprobe: in die Öffnung verschoben")
+        self.assertFalse(on_post(dict(seat, r=5.0)), "Gegenprobe: kleiner als der Pfosten")
+
+    def test_one_colour_field(self):
+        """Eine große Farbfläche: Laufmantel und Ring in `shell` sind die größte Rolle der Seite (≥ 50 %)."""
+        shares = extended_lines.role_shares(self.parts)
+        self.assertEqual(max(shares, key=shares.get), "shell")
+        self.assertGreaterEqual(shares["shell"], 0.5)
+        split = [dict(p, mat="graphite") if p["id"] == "anello" else p for p in self.parts]   # Gegenprobe: Ring als Rahmen
+        self.assertLess(extended_lines.role_shares(split)["shell"], 0.5)
+
+    def test_shaped_sections(self):
+        ids = ("upper", "anello", "frame")
+        self.assertEqual([pid for pid in ids if boxy(self.ids[pid])], [])
+        self.assertTrue(boxy(dict(self.ids["anello"], cuts=self.ids["anello"]["cuts"][:1])))   # Gegenprobe: Ring ohne Fasen
+
+    def test_detail_and_clarity_in_band(self):
+        row = {**kanon.detail(self.parts), **kanon.clarity(self.parts)}
+        problems = [k for k in ("axis", "dirs", "parts", "forms", "round", "mats") if row[k] < BAND_K[k]]
+        problems += ["boxy"] if row["boxy"] > BAND_K["boxy"] else []
+        self.assertEqual(problems, [], row)
+
+    def test_fill_with_opening(self):
+        """Füllgrad aus der Seitensilhouette mit Schnitten (der Kanon misst ohne Booleans und zählt die Ringöffnung als gefüllt, 0,67):
+        über dem Band der Kompakten (≤ 0,40) nur um den Ring selbst, ≤ 0,50 (Richter 0.81, 4b). Gegenprobe: Ring ohne Öffnung."""
+        def fill(parts):
+            m = extended.side_mask(parts)
+            rows, cols = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0))
+            return m.sum() / ((rows[-1] - rows[0] + 1) * (cols[-1] - cols[0] + 1))
+        self.assertLessEqual(fill(self.parts), 0.50)
+        self.assertGreater(fill([dict(p, cuts=[]) if p["id"] == "anello" else p for p in self.parts]), 0.50)
+
+    def test_source_hash(self):
+        a = davinci.source("d04", SNAP)
+        self.assertEqual(a, davinci.source("d04", SNAP))
+        self.assertIn("formgen/models/davinci/d04_davinci.py", a["files"])
+        self.assertNotIn("basic/pilot/w04_hand_cannon_v21.py", a["files"], "kein Umbau von BASIC-04")
+        self.assertFalse(any("models/extended" in f or any(f"d0{n}_davinci" in f for n in (1, 2, 3)) for f in a["files"]),
+                         "kein Umbau von EA04 oder DA01–DA03")
+
+    def test_series_sheet(self):
+        """DA04 kommt allein über das Register in Serienbau und Website; der Blattadapter kennt die Handkanone als Typ 04 (0.81)."""
+        from formgen.models.weapons import design_sheets
+        from formgen.models.weapons.authored import SERIES
+        self.assertEqual(SERIES["DaVinci"], ("DA01", "DA02", "DA03", "DA04"))
+        info = design_sheets.DAVINCI["DA04"].author(SNAP)["INFO"]
+        self.assertEqual((info["num"], info["type"], info["type_de"], info["source_id"], info["signature_skin"]),
+                         ("04", "hand_cannon", "Handfeuerwaffe", "DAVINCI-04", "porpora"))
+        nums = {sid: design_sheets.DAVINCI[sid].author(SNAP)["INFO"]["num"] for sid in ("DA01", "DA02", "DA03")}
+        self.assertEqual(nums, {"DA01": "01", "DA02": "02", "DA03": "03"}, "bisherige Nummern unverändert")
+        from unittest import mock
+        odd = copy.deepcopy(self.data)
+        odd["META"]["type"] = "side_arm"   # Gegenprobe: unbekannter Typ hat keine Nummer
+        with mock.patch.object(design_sheets.DesignSheet, "make", return_value=odd):
+            with self.assertRaises(KeyError):
+                design_sheets.DAVINCI["DA04"].author(SNAP)
+
+    def test_snapshot_released(self):
+        self.assertFalse(any(n == "basic" or n.startswith("basic.") for n in sys.modules))
+        self.assertNotIn(str(SNAP), sys.path)
+
+
+@unittest.skipIf(SNAP is None, REASON)
+class TestPorpora(unittest.TestCase):
+    """Signature-Skin von DA04 (Kanon › 5 wie Sfumato/Sanguigna/Bronzo): Silberstift auf purpurn grundiertem Papier; Hauptfarbe
+    dominiert, Sekundärfarbe deutlich, Akzent sparsam, Leuchte hebt sich ab, eigener Ton gegen alle übrigen Skins, deutlich anders als
+    die drei Signature-Skins der Serie."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parts = davinci.load("d04", SNAP)["PARTS"]
+        with (davinci.ROOT / "skins.toml").open("rb") as stream:
+            cls.skins = tomllib.load(stream)["skins"]
+        cls.style = cls.skins["porpora"]
+
+    def test_declared(self):
+        self.assertTrue(self.style["formgen"])
+        self.assertIn("porpora", extended_lines.skins(), "auch als Finish frei wählbar")
+        self.assertEqual(len(set(davinci.SKINS.values())), len(davinci.SKINS), "je Modell ein eigener Signature-Skin")
+
+    def test_shares_and_contrast(self):
+        shares = extended_lines.role_shares(self.parts)
+        self.assertGreaterEqual(shares["shell"], 0.5, "Hauptfarbe dominiert")
+        self.assertGreaterEqual(shares["graphite"] + shares.get("anodized", 0), 0.15, "Sekundärfarbe Silber deutlich")
+        self.assertLessEqual(shares.get("accent", 0) + shares.get("trim", 0), 0.05, "Akzent sparsam")
+        r = self.style["roles"]
+        self.assertGreaterEqual(extended_lines.delta_e(r["shell"], r["graphite"]), 10)
+        self.assertGreaterEqual(extended_lines.delta_e(r["energy"], r["shell"]), 25)
+        others = [s["roles"]["shell"] for k, s in self.skins.items() if k != "porpora" and "shell" in s.get("roles", {})]
+        self.assertGreaterEqual(min(extended_lines.delta_e(r["shell"], o) for o in others), 10, "eigener Schalenton")
+        for name in ("sfumato", "sanguigna", "bronzo"):   # die Signature-Skins der Serie: Haupt- und Sekundärfarbe deutlich anders
+            o = self.skins[name]["roles"]
+            self.assertGreaterEqual(extended_lines.delta_e(r["shell"], o["shell"]), 20, name)
+            self.assertGreaterEqual(extended_lines.delta_e(r["graphite"], o["graphite"]), 20, name)
+        dark_drum = [dict(p, mat="dark_metal") if p["id"] == "cylinder" else p for p in self.parts]   # Gegenprobe: Trommel dunkel (r0)
+        shares = extended_lines.role_shares(dark_drum)
+        self.assertLess(shares["graphite"] + shares.get("anodized", 0), 0.15)
+
+    def test_finish(self):
+        s = davinci.skin("porpora")
+        self.assertEqual(s["shell"]["color"], self.style["roles"]["shell"])
+        self.assertGreater(s["trim"]["metal"], 0.9)
+        self.assertLess(s["trim"]["rough"], s["shell"]["rough"], "Goldfassung glänzt mehr als die Beschichtung")
 
 
 @unittest.skipIf(SNAP is None, REASON)
