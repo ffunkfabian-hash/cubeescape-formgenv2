@@ -176,6 +176,6 @@ def load(path_or_module):
     d = normalize(module)
     root = Path(__file__).resolve().parents[1]
     resolved = path.resolve()
-    source_name = str(resolved.relative_to(root)) if resolved.is_relative_to(root) else path.name
+    source_name = resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else path.name
     d['source'] = {'path': source_name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
     return d

@@ -4,7 +4,6 @@ from __future__ import annotations
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
-import fcntl
 import hashlib
 import importlib
 import json
@@ -12,9 +11,16 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+import time
 from typing import Any, Iterable
 
 from .versions import CACHE as VERSION
+
+try:
+    import fcntl
+except ImportError:                       # Windows
+    fcntl = None
+    import msvcrt
 
 
 def canonical(value: Any) -> bytes:
@@ -58,7 +64,7 @@ class Result:
 
 def _relative(output: str) -> Path:
     path = Path(output)
-    if (path.is_absolute() or not path.parts or str(path) != output or
+    if (path.anchor or not path.parts or path.as_posix() != output or      # anchor: auch C:x und /x unter Windows
             any(p in ("..", ".") for p in path.parts)):
         raise ValueError(f"Artefaktpfad muss relativ und sicher sein: {output!r}")
     if path.parts[0] in ("manifest.json", ".locks"):
@@ -66,15 +72,37 @@ def _relative(output: str) -> Path:
     return path
 
 
+def _flock(stream) -> None:
+    """Exklusive Sperre, wartet unbegrenzt. msvcrt.LK_LOCK gäbe nach rund zehn Sekunden mit OSError auf."""
+    if fcntl:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        return
+    while True:
+        try:
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            return
+        except PermissionError:           # von einem anderen Prozess gehalten
+            time.sleep(0.05)
+
+
+def _funlock(stream) -> None:
+    if fcntl:
+        fcntl.flock(stream, fcntl.LOCK_UN)
+    else:
+        stream.seek(0)
+        msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 @contextmanager
 def _lock(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX)
+        _flock(stream)
         try:
             yield
         finally:
-            fcntl.flock(stream, fcntl.LOCK_UN)
+            _funlock(stream)
 
 
 def atomic_write(path: Path, data: bytes) -> None:

@@ -31,7 +31,7 @@ class DesignSheet:
         doc["INFO"].update(num=type_num, type=meta["type"], type_de=meta["type_de"],
                            nick=meta["name"], variant=self.id[1], source_id=meta["id"],
                            signature_skin=self.skin, name_de=f'{meta["id"]} · {meta["name"]}',
-                           provenance={"kind": "Vorgabe", "source": str(self.source_path.relative_to(extended.ROOT))})
+                           provenance={"kind": "Vorgabe", "source": self.source_path.relative_to(extended.ROOT).as_posix()})
         return doc
 
 
